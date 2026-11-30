@@ -1089,10 +1089,10 @@
 		$$\int_Xf\dif \mu = \lim_{n\to\infty}\int_X f_n\dif \mu.$$
 	\end{theorem}
 	\begin{proof}
-		Dalla monotoni dell'integrale abbiamo che il limite scritto nella tesi esiste. Sempre dalla monotonia abbiamo che
+		Dalla monotonia dell'integrale abbiamo che il limite scritto nella tesi esiste. Sempre dalla monotonia abbiamo che
 		$$\int_Xf\dif \mu \ge \lim_{n\to\infty}\int_X f_n\dif \mu$$
 		quindi ci basta mostrare la disuguaglianza inversa. Questo equivale a mostrare che per ogni $0\le \varphi\le f$ semplice e misurabile si ha
-		$$\int_X\varphi \dif \mu \le \lim_{n\to\infty}\int_Xf\dif \mu.$$
+		$$\int_X\varphi \dif \mu \le \lim_{n\to\infty}\int_Xf_n\dif \mu.$$
 		Stiamo cercando di dimostrare una disuguaglianza "upstream" e quindi avremo bisogno di tirare in ballo un $\varepsilon>0$ e poi di farlo tendere a $0$. Consideriamo allora 
 		$$E_\varepsilon^n:=\left\{x\in X:f_n(x)\ge (1-\varepsilon)\varphi(x)\right\}$$
 		che esiste come sempre per definizione operativa di sup. Allora chiaramente avremo che $E_\varepsilon^{n+1}\supseteq E_{\varepsilon}^n$ e quindi dato che la convergenza puntuale è ovunque 
@@ -1336,36 +1336,6 @@
 		Si dimostri che il punto $2$ del teorema precedente implica che $f$ è finita $\mu$-quasi ovunque, se $\mu$ non ha atomi. Una misura si dice \textit{non avere atomi} se per ogni $A\in \mathcal{A}$ con $\mu(A)>0$ esiste un $A\supseteq B\in\mathcal{A}$ tale che 
 		$$0<\mu(B)<\mu (A).$$
 	\end{exercise}
-	Consideriamo infine una funzione problematica:
-	\begin{example}[Scala del diavolo]
-		Prendiamo un insieme di Cantor $\mathcal{C}$ in $[0,1]$. Consideriamo la seguente funzione definita per ricorsione: la funzione iniziale è $f_0(x)=x$, e poi 
-		$$
-		f_{n+1}(x):=
-		\begin{cases}
-			\frac{f_n(3x)}{2} & \text{se $x\in [0,1/3)$} \\
-			1/2 & \text{se $x\in [1/3,2/3)$} \\
-			\half + \frac{f_n(3x-2)}{2} & \text{se $x\in [2/3,1]$.}
-		\end{cases}
-		$$
-		questa successione soddisfa
-		$$\abs{\abs{f-f_n}}_\infty<\varepsilon$$
-		definitivamente, inoltre dato che ogni $f_n$ è continua, anche il limite dovrà essere continuo, e quindi il limite dovrà effettivamente esistere in $\mathcal{C}([0,1])$, questa $f\in \mathcal{C}([0,1])$ si chiama \textit{funzione di Cantor}, o \textit{scala del diavolo} (vedi la figura \ref{fig:scala di cantor}). La scala del diavolo ha la proprietà non ovvia che
-		\begin{gather*}
-			f(0)=0 \\
-			f(1)=1
-		\end{gather*}
-		e cresce quasi come una retta, però $f'(x)=0$ quasi ovunque, in effetti l'insieme dei punti in cui $f$ non è derivabile è proprio $\mathcal{C}$ (questo è anche un esempio di funzione monotona che ha un insieme di punti massimale in cui non è derivabile). Da questo si ha che, non importa come definiamo il valore di $f'$ nei punti dell'insieme di Cantor, dovremo avere che 
-		$$\int_{[0,1]} f'(x)\dif x =0$$
-		ma 
-		$$f(1)-f(0)=1$$
-		e quindi non funziona il teorema fondamentale del calcolo.
-	\end{example}
-	\begin{figure}[h]
-		\centering
-		\includegraphics[width=\textwidth]{cantor.png}
-		\caption{La scala del diavolo, o funzione di Cantor, realizzata in MATLAB.}
-		\label{fig:scala di cantor}
-	\end{figure}
 	
 	\subsection{Convergenza in misura e Borel-Cantelli}
 	
@@ -1679,6 +1649,39 @@
 	\begin{example}[Delta]
 		La delta $\delta_x$ e $\mathscr{L}^1$ sono mutuamente singolari, scegliendo come insieme $E=\left\{x\right\}$.
 	\end{example}
+	Consideriamo orauna funzione problematica:
+	\begin{example}[Scala del diavolo]
+		Prendiamo un insieme di Cantor $\mathcal{C}$ in $[0,1]$. Consideriamo la seguente funzione definita per ricorsione: la funzione iniziale è $f_0(x)=x$, e poi 
+		$$
+		f_{n+1}(x):=
+		\begin{cases}
+			\frac{f_n(3x)}{2} & \text{se $x\in [0,1/3)$} \\
+			1/2 & \text{se $x\in [1/3,2/3)$} \\
+			\half + \frac{f_n(3x-2)}{2} & \text{se $x\in [2/3,1]$.}
+		\end{cases}
+		$$
+		questa successione soddisfa
+		$$\abs{\abs{f-f_n}}_\infty<\varepsilon$$
+		definitivamente, inoltre dato che ogni $f_n$ è continua, anche il limite dovrà essere continuo, e quindi il limite dovrà effettivamente esistere in $\mathcal{C}([0,1])$, questa $f\in \mathcal{C}([0,1])$ si chiama \textit{funzione di Cantor}, o \textit{scala del diavolo} (vedi la figura \ref{fig:scala di cantor}). La scala del diavolo ha la proprietà non ovvia che
+		\begin{gather*}
+			f(0)=0 \\
+			f(1)=1
+		\end{gather*}
+		e cresce quasi come una retta, però $f'(x)=0$ quasi ovunque, in effetti l'insieme dei punti in cui $f$ non è derivabile è proprio $\mathcal{C}$ (questo è anche un esempio di funzione monotona che ha un insieme di punti massimale in cui non è derivabile). Da questo si ha che, non importa come definiamo il valore di $f'$ nei punti dell'insieme di Cantor, dovremo avere che 
+		$$\int_{[0,1]} f'(x)\dif x =0$$
+		ma 
+		$$f(1)-f(0)=1$$
+		e quindi non funziona il teorema fondamentale del calcolo.
+	\end{example}
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{cantor.png}
+		\caption{La scala del diavolo, o funzione di Cantor, realizzata in MATLAB.}
+		\label{fig:scala di cantor}
+	\end{figure}
+	Il punto della scala di Cantor è soprattutto che ci permette di definire una misura mutualmente singolare con $\mathscr{L}^1$, ma che non abbia atomi! Infatti se $f$ è la funzione di Cantor, la misura di Borel associata a $f$ 
+	$$\mu_f([a,b)):=f(b)-f(a)$$
+	è ben definita su tutto $[0,1]$, e non ha atomi, perché $f$ è continua ovunque. D'altra parte $\mathscr{L}^1$ sull'insieme di Cantor è identicamente nulla, mentre sull'insieme complementare $\mu$ è identicamente nulla, questo vuol dire proprio che sono mutualmente singolari.
 	\begin{example}[Cantor]
 		La misura di Borel generata dalla scala di Cantor, $\mu_C$ è perpendicolare sia a $\delta_x$ che a $\mathscr{L}^1$.
 	\end{example}
@@ -2629,7 +2632,7 @@
 		e dunque abbiamo la tesi dall'arbitrarietà di $\varepsilon$. Dunque tutti i plurirettangoli sono misurabili, ma dato che ogni aperto può essere scritto come unione numerabile di plurirettangoli per \ref{Rn:scomponibilità degli aperti} abbiamo proprio che tutti i boreliani sono misurabili.
 	\end{proof}
 	
-	\subsection{Foglio 2: Teoria dell'integrale}
+	\subsection{Foglio 2: Teoria dell'integrale 1}
 	
 	\begin{exercise}[Misure assolutamente continue]
 		Sia $f:(X,\mathcal{A},\mu)\to [0,\infty]$ una funzione misurabile. Mostrare che la mappa $f\mu:\mathcal{A}\to [0,\infty]$ definita come
@@ -2677,7 +2680,58 @@
 		\end{gather*}
 		ma allora mettendo insieme tutte le condizioni e usando il fatto che $\int_X\mathbbm{1}_Af\dif \mu$ è semplicemente una costante (e quindi il suo liminf o limsup è la costante stessa) abbiamo
 		$$\int_X\mathbbm{1}_Af\dif \mu \le \liminf_{n\to\infty}\int_X\mathbbm{1}_Af_n\dif\mu \le\limsup_{n\to\infty} \int_X\mathbbm{1}_Af_n\dif \mu \le \int_X\mathbbm{1}_Af\dif\mu$$
-		ovvero abbiamo proprio che il limsup è uguale al liminf, ed entrambi sono uguali a $\abs{\abs{\mathbbm{1}_Af}}_{L^1}$, che era la tesi.
+		ovvero abbiamo proprio che il limsup è uguale al liminf, ed entrambi sono uguali a $\abs{\abs{\mathbbm{1}_Af}}_{L^1}$, che era la tesi. \\
+		L'ipotesi che $\abs{\abs{f}}_{L^1}<\infty$ è necessaria (in particolare nella dimostrazione è stata usata quando abbiamo usato il fatto che il limite della differenza è la differenza dei limiti), infatti se per esempio consideriamo
+		$$f_n:=n\mathbbm{1}_{[0,1]}+\mathbbm{1}_{[n,n+1]}$$
+		abbiamo che la funzione limite è quella che vale infinito in $[0,1]$ e $0$ altrove, dunque abbiamo per ogni $n$:
+		$$\int_Xf\dif \mu=\infty \qquad \int_Xf_n\dif \mu = n+1$$
+		da cui chiaramente si ha che vale
+		$$\lim_{n\to\infty}\int_Xf_n\dif \mu = \int_X f\dif \mu$$
+		tuttavia la tesi non è vera, infatti per $A=\RR\setminus [0,1]$ abbiamo
+		$$\int_Af\dif \mu = 0 \qquad \int_Af_n\dif \mu = 1$$
+		e quindi chiaramente non avremo la tesi. 
 	\end{proof}
+	\begin{exercise}[Convergenza monotona rivisitata]
+		Mostrare la seguente generalizzazione del teorema di convergenza monotona: dato $(X,\mathcal{A},\mu)$ spazio di misura con $\mu$ completa e $f_n:X\to [0,\infty]$ per $n\in\NN$ misurabili tali che $f_n(x)\to f(x)$ per $\mu$-q.o. $x\in X$ e $0\le f_n\le f$, mostrare che 
+		$$\lim_{n\to\infty}\int_Xf_n\dif \mu = \int_X f \dif \mu.$$
+	\end{exercise}
+	\begin{proof}[Soluzione]
+		Se $f\in L^1(X,\mathcal{A},\mu)$ abbiamo la tesi semplicemente dal teorema di convergenza dominata. Rimane da mostrare che se 
+		$$\int_Xf \dif \mu =\infty$$
+		allora
+		$$\lim_{n\to\infty}\int_Xf_n\dif\mu=\infty.$$
+		D'altra parte per Fatou abbiamo che 
+		$$\liminf_{n\to\infty}\int_Xf_n\dif\mu\ge \int_Xf\dif \mu=\infty$$
+		che implica immediatamente $\limsup \int f_n\dif \mu =\infty$, da cui la tesi.
+	\end{proof}
+	\begin{exercise}[Convergenza dominata e teorema di Vitali]
+		Il seguente esercizio è articolato in $3$ punti:
+		\begin{enumerate}
+			\item Dedurre il teorema di convergenza dominata dal teorema di Vitali, ovvero mostrare che una successione di funzioni $(f_n)_{n\in\NN}$ misurabili con $\abs{f_n}\le g\in L^1(X,\mu)$ è uniformemente integrabile e soddisfa la seguente proprietà: per ogni $\varepsilon>0$ esiste un $X_\varepsilon\in \mathcal{A}$ di misura finita $\mu(X_\varepsilon)<\infty$ e tale che
+			$$\sup_{n\in\NN}\int_{X\setminus X_\varepsilon}\abs{f_n}\dif \mu \le \varepsilon$$
+			o equivalentemente che quella disuguaglianza vale per ogni $n\in\NN$.
+			\item Mostrare che il teorema di convergenza dominata può fallire: ovvero mostrare una successione di funzioni misurabili $f_n:\RR\to [0,\infty]$ tale che $f_n\to f$ quasi ovunque rispetto a $\mu$ e inoltre 
+			$$\lim_{n\to\infty}\int_Xf_n\dif \mu = \int_Xf\dif \mu,$$
+			ma non esiste $g\in L^1(\RR,\mathscr{L}^1)$ tale che che $f_n\le g$ per ogni $n\in\NN$. \`E possibile avere un esempio analogo per funzioni $f_n:[0,1]\to[0,\infty]$?
+			\item Mostrare che per ogni successione di funzioni misurabili $f_n:X\to[0,\infty]$ tale che $f_n\to f$ quasi ovunque rispetto a $\mu$, e 
+			$$\lim_{n\to\infty}\int_X f_n\dif \mu = \int_X f\dif \mu$$
+			esiste una sottosuccessione $f_{n_k}$ e una funzione $g\in L^1$ tale che $f_{n_k}\le g$ per ogni $k\in\NN$, in altre parole il teorema di convergenza dominata vale sempre per sottosuccessioni.
+		\end{enumerate}
+	\end{exercise}
+	\begin{proof}[Soluzione punto 1]
+		L'uniforme integrabilità segue molto semplicemente dall'assoluta continuità di $\int g$, infatti per ogni $\varepsilon>0$ esisterà un $\delta>0$ tale che 
+		$$\mu(A)<\delta \implies \int_A \abs{g}\dif \mu <\varepsilon$$
+		e dunque $\mu(A)<\delta$ implica che
+		$$\int_A \abs{f_n}\dif \mu \le \int_A \abs{g}\dif \mu <\varepsilon$$
+		da cui $\left\{f_n\right\}$ è uniformemente integrabile, e includere $f$ non è difficile perché 
+	\end{proof}
+	\begin{proof}[Soluzione punto 2]
+		contenuto...
+	\end{proof}
+	\begin{proof}[Soluzione punto 3]
+		contenuto...
+	\end{proof}
+	
+	\subsection{Foglio 3: Teoria dell'integrale 2}
 	
 \end{document}

@@ -1,4 +1,4 @@
-% !TeX spellcheck = en_US
+  % !TeX spellcheck = en_US
 
 \documentclass[11pt]{scrartcl}
 \usepackage[sexy]{evan} %BLBLBLBLBLBLBLBLBLBLBLB EVANCHEN
@@ -599,6 +599,7 @@
 	\end{proof}
 	Putting together theese two results we have that if $A$ is a finite abelian group, then for any representation $V$ we can pick a basis of $V$ where all $\rho(a)$ are diagonal matrices! A fun little application is:
 	\begin{corollary}[Representation of finite ciclyc groups]
+		\label{representation of finite cyclic groups}
 		For any $r\in\NN$ and $d\in \NN$ we have that if
 		$$C_d^r\cong \left(\faktor{\ZZ}{d\ZZ}\right)^r \hookrightarrow \GL_n(\CC)$$
 		is an injective morphism then $r\le n$.
@@ -1121,7 +1122,10 @@
 			C_M:M_n(k) & \to M_n(k) \\
 			A & \mapsto M^2AM^{-2}
 		\end{align*}
-		we know from the previous step that $U^{n-1}$ is an eigenvector of this operator, whilst $2^{n-1}$ is its associated eigenvalue. But this means that if $\lambda$ is an eigenvalue of $U^{n-1}$ (as a matrix, not as an eigenvector) then also $2^{n-1}\lambda$ is an eigenvalue of $U^{n-1}$, because we have that $U^{n-1}$ and $2^{n-1}U^{n-1}$ are conjugated. Since there are only finitely many eigenvalues of $U^{n-1}$ the only possibility is $U^{n-1}=0$. This argument reiterates, and by infinite descent we must have $U=0$, which means that
+		we know from the previous step that $U^{n-1}$ is an eigenvector of this operator, whilst $2^{n-1}$ is its associated eigenvalue. 
+%		But this means that if $\lambda$ is an eigenvalue of $U^{n-1}$ (as a matrix, not as an eigenvector) then also $2^{n-1}\lambda$ is an eigenvalue of $U^{n-1}$, because we have that $U^{n-1}$ and $2^{n-1}U^{n-1}$ are conjugated. Since there are only finitely many eigenvalues of $U^{n-1}$ the only possibility is $U^{n-1}=0$.
+		BBBBBBBBBBBBBBBBBBBBB 
+		This argument reiterates, and by infinite descent we must have $U=0$, which means that
 		$$N^s=I$$
 		which implies that $\rho$ is not injective.
 	\end{proof}
@@ -1132,14 +1136,191 @@
 		any homomorphism $H\to \GL_n(k)$ is trivial. 
 	\end{theorem}
 	In particular one has a stronger condition: any group of the form
-	$$B(k,s)=\land a,t\mid ta^kt^{-1}=a^s\rangle $$
+	$$BS(k,s)=\langle a,t\mid ta^kt^{-1}=a^s\rangle $$
 	with $k,s\in\ZZ^+$ and $k+s\ge 3$, is not linearly representable. To prove this result we will prove the following result
 	\begin{definition}[Residually finite]
-		A group $G$ is called \textit{residually finite} if for any $g\ne e$ exists a finite group $F$ and a homomorphism $\rho:G\to F$ such that $\rho(g)=1_F$.
+		A group $G$ is called \textit{residually finite} if for any $g\ne e$ exists a finite group $F$ and a homomorphism $\rho:G\to F$ such that $\rho(g)\ne 1_F$.
 	\end{definition}
 	\begin{theorem}[Mal'cev's Theorem]
 		Every finitely generated subgroup of $\GL_n(k)$ is residually finite.
 	\end{theorem}
+	\begin{example}[$BS(2,3)$]
+		Let's consider the group $B(2,3)$ with the presentation given above, this is not residually finite.
+	\end{example}
+	\begin{proof}[Solution]
+		Let's consider and embedding in a finite group $F$, and let's call the images of the two generators $x,y$. It follows from the presentation that
+		$$yx^2y^{-1}=x^3$$
+		and because $x,y\in F$ have finite order and conjugate elements have all the same order we must have
+		$$\frac{\abs{x}}{\gcd(2,\abs{x})}=\frac{\abs{x}}{\gcd(3,\abs{x})}$$
+		which implies $\gcd(\abs{x},2)=\gcd(\abs{x},3)=1$. From this we have that $d:=\abs{x}$ must be odd, and hence we write it as
+		$$d=2k+1$$
+		raising then both sides of the equation to the $k+1$ we have
+		$$yxy^{-1}=x^{k+2}$$
+		DIDN'T FINISH?
+	\end{proof}
 	
+	\subsection{Representations of $\SL_n(\CC)$}
 	
+	The true object of representation theory is big groups, not finite ones. The first such example is $\SL_n(\CC)$. From \ref*{representation of finite cyclic groups} we see that having a faithful homomorphism 
+	$$\varphi:\SL_n(\CC)\inj \GL_k(\CC)$$
+	implies having a faithful injection of the diagonal matrices 
+	$$
+	\begin{pmatrix}
+		\zeta_1 & 0 & \dots & 0 \\
+		0 & \zeta_2 & \dots & 0 \\
+		\vdots & \vdots & \ddots & \vdots \\
+		0 & 0 & \dots & \frac{1}{\zeta_1\zeta_2\dots \zeta_{n-1}}
+	\end{pmatrix}
+	$$
+	into $\GL_n(\CC)$. Since the group of such matrices is isomorphic to $C_n^{n-1}$. From \ref*{representation of finite cyclic groups} we immediately get that $n-1\le k$, that is, we cannot embed faithfully $\SL_n(\CC)$ in $\GL_k(\CC)$ for any $k< n-1$. In fact this is true for any representation, not just faithful ones:
+	\begin{lemma}[Almost simplicity]
+		Any normal subgroup of $\SL_n(\CC)$ is a subgroup of the center $Z(\SL_n(\CC))$, the set of diagonal matrices havin all the eigenvalues equal to a root of unity.
+	\end{lemma}
+	Since for any non trivial representation $\varphi:\SL_n(\CC)\to \GL_n(\CC)$ the kernel of $\varphi$ is a normal subgroup of $\SL_n(\CC)$ from the above lemma, it must be contained in $Z(\SL_n(\CC))$. But since we can generate all diagonal matrices with $\text{diag}[1,\dots,\zeta,\dots,\zeta^{-1},1]$, we have that these are not in the center, and hence $\varphi$ restricted to them is faithful, which again like before implies $k-1\le n$.
+	\begin{lemma}[Perfectness]
+		For any $n\in\NN$ we have that
+		$$\SL_n(\CC)=[\SL_n(\CC),\SL_n(\CC)]$$
+		and likewise
+		$$\SL_n(\CC)=[\GL_n(\CC),\GL_n(\CC)]$$
+		the first condition is the definition of \textit{perfectness} for a group.
+	\end{lemma}
+	\begin{proof}
+		Omitted: the idea is to first prove explicitly that $[\GL_n(\CC),\GL_n(\CC)]$ first contains all the elements of the upper triangular Heisenberg group, and analogously all the elements of the lower triangular Heisenberg group, then from that we get that their product is also in the group of commutators, and is easy to show that they generate all of $\SL_n(\CC)$.
+	\end{proof}
+	Returning to the representation $\rho$ this means that
+	$$\varphi(\SL_n)=[\varphi(\SL_n),\varphi(\SL_n)]$$
+	from which we conclude that $k\ge n$ (WHY?).
+	\begin{definition}[Rational representation]
+		A finite dimensional \textit{rational representation} of $\SL_n(\CC)$ is a finitely generated complex vector space $V$ equipped with a group homomorphism $\rho:\SL_n\to\GL(V)$ such that for any $g\in \SL_n(\CC)$ the matrix $\rho(g)\in \GL(V)$ has entries given by a certain polynomial function of the entries of $g$ (in $\SL_n$).
+	\end{definition}
+	Basically a rational representation is something of the form
+	$$
+	\begin{pmatrix}
+		a & b \\
+		c & d
+	\end{pmatrix}=
+	\begin{pmatrix}
+		f_1(a,b,c,d) & f_2(a,b,c,d) \\
+		f_3(a,b,c,d) & f_4(a,b,c,d)
+	\end{pmatrix}
+	$$
+	\begin{theorem}[Maschke for Important groups]
+		Every finite dimensional representation of $\SL_n(\CC)$ is a direct sum of irreducible representations.
+	\end{theorem}
+	\begin{example}[Dimension 2]
+		In dimension $2$ let's consider the identity map $\varphi:\SL_2\to\GL_2$. From this we can define an action of $\SL_2\acts \CC[x,y]$  the free algebra of polynomials in the variables $x$ and $y$. We restrict this action to the homogeneous polynomials of degree $k$ on $\CC[x,y]_k$. This is irreducible.
+	\end{example}
+	\begin{proof}
+		First of all we have
+		$$\dim \CC[x,y]_k=k+1$$
+		because this is generated by $x^k,yx^{k-1},\dots$ and so on. The Heisenberg group here is quite simple:
+		$$
+		U:=
+		\left\{
+		\begin{pmatrix}
+			1 & a \\
+			0 & 1
+		\end{pmatrix}:a\in \CC
+		\right\}\cong (\CC,+)
+		$$ 
+		restricting the action to just the the elements of $U$ we see that the set of fixed points
+		$$\CC[x,y]_k^U=\langle y^k\rangle_\CC$$
+		because the only possibility for $p(x,y)=p(x+ay,y)$ is to have $p$ independent of $x$. This is already a good clue, because we know that if $V$ is irreducible then $V^U=\langle v \rangle_\CC$ is of dimension $1$ (from Schur). \\
+		This is finally finitely generated because
+		$$\langle \SL_n \circ v\rangle = \CC[x,y]_k.$$
+	\end{proof}
+	A vector such the one shown above, such that
+	$$\begin{pmatrix}
+		t^{-1} & 0 \\
+		0 & t
+	\end{pmatrix}
+	\circ y^k=t^ky^k
+	$$
+	is called an \textit{highest weight vector} and $k$ is called its weight.
+	\begin{theorem}[Representations of $\SL_2$]
+		Any irreducible representation of $\SL_2$ is isomorphic to $\CC[x,y]_k$ for some $k$.
+	\end{theorem}
+	\begin{example}[A non rational representation of $\SL_n$]
+		We consider the following chain of field morphisms
+		$$\CC\inj \CC(x) \inj \overline{\CC(x)}$$
+		since $\CC$ is the unique continuous algebraically closed field with characteristic $0$, this gives us $\overline{\CC(x)}\cong \CC$, from which we get an embedding of $\SL_n(\CC)$ into itself:
+		$$\SL_n(\CC)\inj \SL_n(\overline{\CC(x)})\cong \SL_n(\CC)\inj \GL_n(\CC)$$
+		this gives us a non rational representation of $\SL_n(\CC)$.
+	\end{example}
+	\begin{definition}[Unipotent subgroup]
+		For any $n\in\NN$ we define the \textit{maximal unipotent subgroup} $u_n$ to be the group of upper triangular matrices having eigenvalues all equal to $1$.
+	\end{definition}
+	Let's take $\SL_n(\CC)$ and let's make it act onto $V$. We wish to study the set of fixed points through the action of $u_n$, which is a subgroup of $\SL_n(\CC)$. We wish to show that
+	$$V^{u_n}=\langle u \rangle_\CC.$$
+	the other group we will need is the following:
+	\begin{definition}[Maximal thorus]
+		For any $n\in\NN$ the subset of diagonal matrices in $\SL_n(\CC)$ is denoted as $T_n$, is isomorphic to $(\CC^*)^{n-1}$ and is said to be a \textit{maximal thorus}.
+	\end{definition}
+	It's easy to prove now that:
+	$$u_n\rtimes T\cong \SL_n(\CC)$$
+	with the conjugation action. We are then again interested in studying the way $T$ acts on the fixed points of $u_n$, that is $V^{u_n}$. Since $T$ is a maximal subthorus and we have
+	$$V^{u_n}\cong \langle u\rangle_\CC$$
+	for some $u\in V$ then the action of $T$ onto $V^{u_n}$ is just a morphism of the form
+	$$\left(\CC^*\right)^{n-1}\cong T \to \CC^*$$
+	it's easy to show, (IDK WHY) that for this to be a rational representation this has to be of the form
+	$$\left(d_1,d_2,\dots,d_n\right)\mapsto d_1^{\mu_1}d_2^{\mu_2}\dots d_{n}^{\mu_n}$$
+	and it turns out that the weights $\mu_i$ determine uniquely $V$, in fact we get
+	$$\dim V =\prod_{1\le i<j \le n}\frac{\left(\mu_i+\mu_{i+1}+\dots+\mu_{j}\right)+(j-i)}{j-i}.$$
+	
+	The theorem we are going to prove holds in much more general contest, but we will prove just for $\SL_n(\ZZ)$:
+	\begin{theorem}[Superrigidity theorem]
+		Let $k$ be an algebraically closed field with characteristic $0$. If $V$ is a finitely generated representation of $\SL_n(\ZZ)$ on the field $k$ then there exists a representation 
+		$$f:\SL_n(k)\to \GL(V)$$
+		and a finite index subgroup $H\le \SL_n(\ZZ)$\footnote{Remember that a field of characteristic $0$ always contains $\ZZ$.} such that
+		$$f_{\mid H}=\rho_{\mid H}.$$
+	\end{theorem}
+	
+	\section{More wild groups}
+	
+	\subsection{Induction and restriction}
+	
+	  % !TeX spellcheck = it_IT
+	
+	\begin{definition}[Restriction]
+		Data una rappresentazione $\rho:G\to\GL(V)$ e un sottogruppo $H\le G$ possiamo considerare la rappresentazione ristretta ad $H$ come
+		$$\text{Res}_H^G(V):=\rho_{\mid H}$$
+		sullo spazio $V$.
+	\end{definition}
+	L'idea dell'induzione è che vogliamo fare il processo inverso: vogliamo andare da rappresentazioni su sottogruppi a rappresentazioni su gruppi più grandi.
+	\begin{definition}[Induction]
+		Dato un $H\le G$ e una rappresentazione $W$ di $H$ definiamo la \textit{rappresentazione indotta} di $H$ rispetto a $G$ come
+		$$\text{Ind}_H^GW:=\left\{f:G\to W:f(hg)=hf(g),\forall h\in H,\forall g\in G\right\}$$
+		questa è uguale in effetti a $\text{Hom}_H(kG_{\mid H}W)$, cioè sono le funzioni equivarianti da $kH$ a $W$. Vogliamo equipaggiare questo spazio vettoriale con un'azione, e questa è
+		$$(g\circ f)(g'):=f(g'g)$$
+		che si verifica facilmente essere un'azione.
+	\end{definition}
+	La prima cosa che possiamo osservare è che su tutti i laterali destri di $H$ la rappresentazione indotta si comporta bene: scrivendo
+	$$G=\bigsqcup_{g\in T}Hg$$
+	dove $T$ è un certo trasversale di $H$, allora per ogni $f\in \text{Ind}_H^GW$ ci basta conoscere $f(g)$ per ogni $g\in T$ (oltre all'azione su $H$) per determinare univocamente $f$. Un altro modo per determinare univocamente $f$ è prendere una certa base $(w_j)_{j\in I}$ di $W$, se indicizziamo allora gli elementi del trasversale come $(g_i)_{i\in I}$ definiamo
+	$$f_{ij}(g):=
+	\begin{cases}
+		0 & \text{se $g\in Hg_i$} \\
+		h\circ w_j & \text{se $g=hg_i$ per qualche $h\in H$}
+	\end{cases}
+	$$
+	allora queste funzioni costituiscono una \textbf{base} di $\text{Ind}_H^G(W)$, da cui troviamo che
+	$$\dim \text{Ind}_H^GW=\abs{G:H}\dim W$$
+	\begin{example}
+		Sia $G=S_3$ e $H:=\langle(1,2)\rangle$. Se $W$ è la rappresentazione del segno di $H$, allora $\dim \text{Ind}_H^GW=\abs{G:H}\cdot 1=3$.
+	\end{example}
+	Quello che ci preme capire ora è come è fatto il carattere. Denotiamo con $\text{Ind}_H^G\chi_W$ il carattere della rappresentazione indotta, allora
+	\begin{remark}
+		Per ogni $g\in G$, l'azione $g\circ W_i$ permuta i blocchi $W_i$, ovvero i blocchi
+		$$W_i:=\left\{f\in \text{Ind}_H^GW:f(g)=0 \text{se $g\not\in Hg_i$}\right\}$$
+		questo segue dal fatto che se $f\in W_i$ allora
+		$$(g\circ f)(g')=f(g'g)$$
+		e se $g'g\not\in Hg_i$ allora $g'\not\in Hg_ig^{-1}$.
+	\end{remark}
+	Allora abbiamo che
+	$$\text{Ind}_H^G\chi_W=\sum_{i\in I,g_igg_i^{-1}\in H}\tr{g}_{W_i}$$
+	QUALCOSA QUALCOSA NON HO CAPITO e da questa abbiamo la prima versione della formula di McKay:
+	\begin{theorem}[Formula di McKay]
+		Abbiamo che
+		$$\text{Ind}_H^G\chi_W(g)=\sum_{i\in I g_igg_i^{-1}\in H}\chi_W(g_ig_i^{-1})$$
+	\end{theorem}
 \end{document}

@@ -2061,7 +2061,7 @@
 	Ricordiamo la seguente definizione:
 	
 	\begin{definition}[Polinomio primitivo]
-		contenuto...
+		Un polinomio a coefficienti interi si dice \textit{primitivo} se tutti i suoi coefficienti sono coprimi.
 	\end{definition}
 	
 	\begin{theorem}[Criterio di Eisenstein]
@@ -2091,7 +2091,9 @@
 		è irriducibile in $\ZZ[x]$.
 	\end{proposition}
 	\begin{proof}
-		L'idea principale è che invece di applicare eisenstein a $f(x)$ lo applichiamo a $f(x+1)$, ovvero abbiamo che $f(x)$ è irriducibile se e solo se $f(x+1)$ lo è.
+		L'idea principale è che invece di applicare Eisenstein a $f(x)$ lo applichiamo a $f(x+1)$, ovvero abbiamo che $f(x)$ è irriducibile se e solo se $f(x+1)$ lo è. Tramite quest'idea ci riduciamo a fattorizzare il polinomio
+		$$f(x)=\frac{(x+1)^{p}-1}{(x+1)-1}=\sum_{k=0}^{p-1}x^k\binom{p}{k}$$
+		a questo possiamo finalmente applicare Eisenstein, perché il coefficiente direttore è $1$, il coefficiente finale è $p+1$
 	\end{proof}
 	E un'altro fatto ancora che ci torna utile è
 	\begin{proposition}[Irriducibile in un quoziente implica irriducibile nell'anello di partenza]
@@ -2100,11 +2102,247 @@
 	\begin{proof}
 		Per contronominale: se $f$ è riducibile in $\ZZ[x]$ allora semplicemente applicando l'omomorfismo
 		$$\sum_i a_ix^i \mapsto \sum \overline{a}_ix^i$$
+		otteniamo che è riducibile anche in $\faktor{\ZZ}{n\ZZ}[x]$, da cui la tesi.
 	\end{proof}
 	Purtroppo il criterio di Eisenstein non è perfetto:
 	\begin{example}[Un polinomio per cui Eisenstein fallisce]
 		Il polinomio
 		$$f(x)=x^4-10x^2+1\in \ZZ[x]$$
+		è irriducibile, ma non c'è nessun primo che soddisfi le ipotesi di Eisenstein.
 	\end{example}
+	\begin{proof}
+		contenuto...
+	\end{proof}
+	
+	\subsection{Polinomi ciclotomici}
+	
+	\begin{definition}[Polinomio ciclotomico]
+		Per ogni $n\in\NN$ se denotiamo con $\zeta_1,\zeta_2,\dots,\zeta_{\varphi(n)}$ le radici $n$-esime dell'unità con ordine massimo, dette radici \textit{primitive} dell'unità. Allora definiamo
+		$$\Phi_n(x):=\prod_{k=1}^{\varphi(n)}(x-\zeta_k)$$
+		l'$n$-esimo \textit{polinomio ciclotomico}. 
+	\end{definition}
+	
+	\newpage
+	
+	\section{Campi ed estensioni}
+	\begin{definition}[Estensione]
+		Dato un campo $F$ un campo $E$ tale che $E\supseteq F$ si dice una sua \textit{estensione}.
+	\end{definition}
+	
+	\begin{definition}[Numeri algebrici e trascendenti]
+		Un $z\in E\supseteq F$ si dice \textit{algebrico} sul campo $F$ se esiste un polinomio $p\in F[x]$ tale che $p(z)=0$. Un numero non algebrico si dice \textit{trascendente}. Per ogni $z$ algebrico, il polinomio di grado minimo tale che $p(z)=0$ si dice il \textit{polinomio minimo} di $z$.
+	\end{definition}
+	
+	\begin{theorem}[Funzioni da un campo a se stesso]
+		Per un campo finito $F$ tutti gli elementi dell'insieme $F^F$ sono funzioni polinomiali.
+	\end{theorem}
+	\begin{proof}
+		contenuto...
+	\end{proof}
+	Estendere un campo $E\supseteq F$ genera in $E$ una struttura di spazio vettoriale (in particolare è una struttura di algebra). Da questo possiamo allora dare la seguente definizione:
+	\begin{definition}[Grado di un'estensione]
+		Per ogni $E\supseteq F$ definiamo il \textit{grado} di $E$ in $F$ come
+		$$\dim_FE=:\abs{E:F}.$$
+	\end{definition}
+	\begin{definition}[Estensioni da elementi]
+		Per ogni $u\in E\supseteq F$ definiamo l'\textit{estensione di $F$} rispetto a $u$, e la denotiamo con $F[u]$, come il più piccolo anello tale che $u\in F[u]$. Allo stesso modo per ogni $F \subseteq S\subseteq E$ denotiamo con $F[S]$ il più piccolo anello contenente l'insieme $S$. In modo analogo definiamo i campi $F(u)$ e $F(S)$: i più piccoli che contengano $u$ e $S$ rispettivamente.
+	\end{definition}
+	In realtà lavorando su campi avremo sempre che se $u\in E$ un certo campo, allora $F(u)=F[u]$ (perché tutti i polinomi in $u$ staranno sempre in $E$, e quindi saranno invertibili).
+	Ricordiamo quanto mostrato da algebra $1$:
+	\begin{proposition}[Struttura dell'estensione rispetto ad un certo elemento]
+		Per ogni $u\in E\supseteq F$ algebrico abbiamo che 
+		$$F[u]\cong \faktor{F[x]}{(f(x))}$$
+		dove $f$ è il polinomio minimo di $u$. 
+	\end{proposition}
+	\begin{proof}
+		Segue semplicemente dal primo teorema d'omomorfismo applicato al morfismo
+		\begin{align*}
+			\eta: F[x] & \to F[u] \\
+			x & \mapsto u
+		\end{align*}
+		esteso a tutto $F[x]$ nel modo chiaro. Questo è suriettivo per definizione di $F[u]$.
+	\end{proof}
+	\begin{theorem}[Caratterizzazione dell'algebricità]
+		Per ogni $u\in E\supseteq F$ abbiamo che $u$ è algebrico su $F$ se e solo se 
+		$$\abs{F[u]:F}<\infty$$
+		e se quella quantità esiste finita coincide con il grado del polinomio minimo di $u$.
+	\end{theorem}
+	\begin{proof}
+		Semplicemente se $u$ è algebrico abbiamo che 
+		$$F[u]\cong \faktor{F[x]}{(f(x))}$$
+		dove $f$ è il polinomio minimo di $u$. Ma allora questo sarà uno spazio vettoriale su $F$ con dimensione uguale al grado di $f$ (per la divisione euclidea per esempio). D'altra parte anche il verso opposto è facile: se $\abs{F[u]:F}=n<\infty$ allora abbiamo che l'insieme 
+		$$1,u,u^2,\dots,u^n$$
+		è linearmente dipendente, cioè esisteranno coefficienti $a_i\in F$ tali che
+		$$a_0+a_1u+a_2u^2+\dots+a_{n-1}u^{n-1}+a_nu^n=0$$
+		ovvero $u$ è algebrico. In particolare il polinomio minimo deve essere proprio di grado $n$, in quanto di nuovo $F[u]$ si può scrivere come quoziente.
+	\end{proof}
+	
+	\begin{theorem}[I gradi si comportano come indici]
+		Se $K\supseteq E \supseteq F$ sono campi allora
+		$$\abs{K:F}=\abs{K:E}\abs{E:F}.$$
+	\end{theorem}
+	\begin{proof}
+		contenuto...
+	\end{proof}
+	\begin{exercise}
+		Consideriamo l'estensione $E:=\QQ[\sqrt{2},\sqrt{3}]$. 
+		\begin{itemize}
+			\item Qual è il grado $\abs{E:\QQ}$?
+		\end{itemize}
+	\end{exercise}
+	\begin{proof}[Soluzione]
+		Semplicemente dato che 
+		$$\QQ[\sqrt{2},\sqrt{3}]\ge \QQ[\sqrt{2}]\ge \QQ$$
+		possiamo applicare la formula sopra. Il grado di $\abs{\QQ[\sqrt{2}:\QQ]}$ è semplicemente $2$, e ok, il problema è l'altro grado. D'altra parte notiamo facilmente che il polinomio che stiamo cercando è
+		$$x^4-10x^2+1$$
+		che è irriducibile di grado $4$ e ha le radici che cerchiamo, e quindi abbiamo che il grado è proprio $4$.
+	\end{proof}
+	\begin{exercise}
+		Dimostrare che se $u$ è algebrico su $F$ allora anche $\frac{1}{u}$ è algebrico su $F$.
+	\end{exercise}
+	\begin{proof}
+		Segue invertendo l'ordine dei coefficienti del polinomio minimo.
+	\end{proof}
+	\begin{exercise}
+		Siano $a,b$ algebrici su $F$. Mostrare che anche $a+b$ e $ab$ sono algebrici. 
+	\end{exercise}
+	\begin{proof}
+		Considerando la catena di inclusioni
+		$$F[a,b]\ge F[a+b]\ge F$$
+		e dato che $\abs{F[a,b]:F}<\infty$ abbiamo anche che $F[a+b]<\infty$, da cui la tesi. Analogamente si ha con $ab$.
+	\end{proof}
+	
+	\subsection{Formula dei gradi}
+	
+	Ricordiamo la definizione di caratteristica:
+	\begin{definition}[Caratteristica di un campo $F$]
+		L'ordine additivo dell'elemento $1\in F$ si dice \textit{caratteristica} del campo $F$. 
+	\end{definition}
+	\begin{proposition}[La caratteristica è prima]
+		La caratteristica di un campo è sempre o infinita o prima.
+	\end{proposition}
+	Possiamo sicuramente costruire campi con potenza di un primo $p$ per ogni $p$, basti pensare al noto fatto che, dato un qualunque campo $F$, definendo
+	$$E:=\faktor{F[x]}{(f(x))}$$
+	questo è un campo se e solo se $f$ è irriducibile, e se partivamo con $F$ un campo con $p$ elementi (per esempio $\faktor{\ZZ}{p\ZZ}$) il polinomio ciclotomico $\Phi_p$ è semplicemente irriducibile, e quindi $E$ avrà ordine $p^2$.
+	\begin{proposition}[Grado del sup]
+		Consideriamo $T=\sup(E_1,E_2)$ e $F:=\inf(E_1,E_2)$ allora abbiamo
+		$$\abs{T:F}\le \abs{E_1:F}\abs{E_2:F}.$$
+	\end{proposition}
+	\begin{proof}
+		Prendiamo due basi di $E_1$ ed $E_2$ in $F$, ovvero gli insiemi $v_i$ e $w_i$ di cardinalità $n$ e $m$. Consideriamo allora l'insieme
+		$$X:=\left\{v_iw_j:i,j\right\}$$
+		vogliamo capire chi sia l'insieme $S:=F[X]$. Se dimostrassimo che $F[X]$ è un campo avremmo finito, dato che $T$ è definito come il sup di $E_1$ ed $E_2$, e $F[X]$ contiene sia $E_1$ che $E_2$. D'altra parte tutti gli elementi di $X$ sono algebrici su $F$, e quindi abbiamo proprio $F[X]=F(X)$ da cui la tesi.
+	\end{proof}
+	E ancora come nel caso degli indici non possiamo fare di meglio, infatti
+	\begin{example}[Un caso in cui la disuguaglianza è stretta]
+		Consideriamo $\varepsilon$ una radice terza dell'unità, definiamo allora
+		$$\alpha_1=\sqrt[3]{2} \qquad \alpha_2=\varepsilon\sqrt[3]{2}$$
+	\end{example}
+	E di nuovo esattamente come gli indici abbiamo che
+	\begin{proposition}[Se sono coprimi si ha uguaglianza]
+		Se $\abs{E_1:F}$ ed $\abs{E_2:F}$ sono coprimi allora si ha che
+		$$\abs{\sup(E_1,E_2):F}=\abs{E_1:F}\abs{E_2:F}$$
+	\end{proposition}
+	\begin{proof}
+		Segue dal fatto che 
+		\begin{gather*}
+			\abs{T:F}=\abs{T:E_1}\abs{E_1:F} \\
+			\abs{T:F}=\abs{T:E_2}\abs{E_2:F}
+		\end{gather*}
+		e quindi abbiamo che
+		\begin{gather*}
+			\abs{E_1:F}\mid \abs{T:F} \\
+			\abs{E_2:F}\mid \abs{T:F}
+		\end{gather*}
+		ma per coprimalità questo vuol dire che anche il loro prodotto divide $\abs{T:F}$, da cui otteniamo la disuguaglianza inversa a quella mostrata prima.
+	\end{proof}
+	
+	\subsection{Campo di spezzamento}
+	
+	\begin{definition}[Campo di spezzamento]
+		Dato un $f(x)\in F[X]$ diciamo che l'estensione $E$ di $F$ è il \textit{campo di spezzamento} di $f$ se esistono $\alpha_1,\dots,\alpha_n\in E$ tali che
+		$$f(x)=(x-\alpha_1)\dots(x-\alpha_n)$$
+		e inoltre $E=F(\alpha_1,\dots,\alpha_n)$.
+	\end{definition}
+	Abbiamo già visto che se $f$ è irriducibile allora $(f(x))$ è massimale, e quindi
+	$$E:=\faktor{F[x]}{(f(x))}$$
+	è un campo. Questo è proprio il nostro candidato campo di spezzamento, infatti è chiaro che $F\subseteq E$, dato che $a+(f(x))\in E$ per ogni $a\in F$. D'altra parte è chiaro che questo contenga anche almeno una radice di $f$, ovvero 
+	$$u:=x+(f(x))$$
+	che si può verificare esplicitamente essere radice di $f$.
+	\begin{proposition}[Esistenza e unicità del campo di spezzamento]
+		Per ogni $f\in F[x]$ esiste il campo di spezzamento $E$.
+	\end{proposition}
+	\begin{proof}
+		Scomponiamo $f$ in fattori irriducibili
+		$$f(x)=f_1(x)\dots f_k(x)$$
+		e sia inoltre $n$ il grado di $f$. Procediamo per induzione su $n-k$. Il caso base è $n=k$, ovvero quando $f$ si fattorizza in termini lineari in $F$, cioè $E=F$. Supponiamo ora $n-k>0$, allora esisterà almeno un $f_i$ di grado positivo, assumiamo WLOG sia $f_1$. Se $u$ è una radice di $f_1$ definiamo 
+		$$J:=F(u)$$
+		ma allora lavorando in $J[x]$ notiamo che il grado $n$ chiaramente rimane uguale, ma il numero di fattori irriducibili $k$ aumenta di almeno $1$, ovvero $n-k$ è diventato più piccolo, questo ci permette di invocare l'induzione estesa per chiudere.  \\
+		La parte difficile è l'unicità.
+		\begin{lemma}[Estensione di isomorfismo di campi]
+			Consideriamo $F_1,F_2$ due campi e $\gamma$ un isomorfismo tra questi
+			\begin{center}
+				\begin{tikzcd}
+					E_1\arrow[d,no head] &  \\
+					F_1(\alpha)\arrow[d,no head]\arrow[r,dashed,"\gamma^*"] & E_2\arrow[d,no head] \\
+					F_1\arrow[r,"\gamma"] & F_2
+				\end{tikzcd}
+			\end{center}
+			sia $\alpha\in E_1$ un elemento algebrico su $F_1$. Sia
+			$$f(x):=x^n+a_{n-1}x^{n-1}+\dots+a_0$$
+			il polinomio minimo di $\alpha$ su $F_1$, e sia 
+			$$f_\eta(x):=x^n+\gamma(a_{n-1})x^{n-1}+\dots+\gamma(a_0)$$
+			allora esiste $\gamma^*$ un isomorfismo come in figura tale che $\gamma^*(a)=\gamma(a)$ per ogni $a$ se e solo se $f_\eta(x)$ ammette almeno una radice in $E_2$.
+		\end{lemma}
+		\begin{subproof}[Sottodimostrazione]
+			Un verso è facile: se $\gamma^*$ è definita come sopra allora dobbiamo avere che $\gamma^*$ manda lo $0$ in $0$, quindi dobbiamo avere che 
+			$$0=\gamma^*\left(0\right)=\gamma^*\left(\sum_{i}a_i\alpha^i\right)$$
+			dove $\alpha$ è una certa radice di $f$. Ma allora usando il fatto che quello è un morfismo di campi abbiamo
+			$$0=f_\eta(\gamma^*(\alpha))$$
+			cioè abbiamo trovato una radice di $f_\eta$. L'altro verso è un po' più pedante e non lo dimostreremo.
+		\end{subproof}
+		Una conseguenza immediata di ciò è che se
+		consideriamo ora $f(x)\in F_1[x]$ ed $E_1$ il suo campo di spezzamento. Allora se $E_2$ è il campo di spezzamento di $f_\eta$ abbiamo che $\gamma$ si estende a $\gamma^*$. Finalmente da questo abbiamo unicità, perché se $F_1$ ed $F_2$ sono campi isomorfi anche i campi di spezzamento $E_1$ ed $E_2$ saranno isomorfi, e quindi abbiamo finito.
+	\end{proof}
+	\begin{proposition}[Dimensione del campo di spezzamento]
+		Per ogni $f(x)$ di grado $n$ sul campo $F$ abbiamo che 
+		$$\abs{E:F}\le n!.$$
+	\end{proposition}
+	\begin{proof}
+		Procediamo per induzione su $n$. Il caso base è chiaro. Se $f$ ha grado $n>1$ allora possiamo trovare una radice $\alpha$, e quindi estendiamo $F$ come
+		$$F\le F(\alpha)$$
+		d'altra parte il grado di $\abs{F(\alpha):F}\le n$ e quindi applicando l'ipotesi induttiva al campo $F(\alpha)$ e al polinomio $\frac{f(x)}{(x-\alpha)}$ abbiamo un campo di spezzamento $E$ tale che
+		$$E\ge F(\alpha)\ge F$$
+		e quindi per la formula dei gradi abbiamo
+		$$\abs{E:F}=\abs{E:F(\alpha)}\abs{F(\alpha):F}\le (n-1)!n=n!$$
+		che era la tesi.
+	\end{proof}
+	La cosa davvero sorprendente di questo fatto è che quel limite in generale è sharp: ci sono campi di spezzamento che hanno bisogno di essere grandi almeno $n!$.
+	\begin{example}[Un campo di spezzamento grande]
+		Consideriamo il polinomio
+		$$f(x)=x^5-2$$
+		sul campo $\QQ$. Dato che questo ha radici della forma $\varepsilon^k\sqrt[5]{2}$ (dove $\varepsilon$ è una radice quinta primitiva dell'unità) il campo di spezzamento sarà esattamente
+		$$\QQ(\sqrt[5]{2},\varepsilon)$$
+		allora abbiamo
+		\begin{center}
+			\begin{tikzcd}
+				&\QQ(\sqrt[5]{2},\varepsilon)\arrow[dl]\arrow[dr] & \\
+				\QQ(\sqrt[5]{2})\arrow[dr,"5",swap]	& & \QQ(\varepsilon)\arrow[dl,"4"] \\
+				&\QQ&
+			\end{tikzcd}
+		\end{center}
+		e visto che i gradi delle due estensioni intermedie sono $4$ e $5$, e questi sono coprimi, dobbiamo avere che il campo di spezzamento ha grado $20$.
+	\end{example}
+	\begin{example}
+		Sul campo con $2$ elementi $\FF_2$ troviamo il campo di spezzamento di 
+		$$f(x)=x^3+x+1.$$
+	\end{example}
+	\begin{proof}[Soluzione]
+		Facciamo un conto un po' strano: se $\alpha$ è una radice allora
+		$$f(\alpha^2)=\alpha^6+\alpha^2+1=(\alpha^3)^2+\alpha^2+1=(\alpha+1)^2+\alpha^2+1=0$$
+		ma allora anche $\alpha^2$ e $\alpha^4$ sono radici, ma dato che
+	\end{proof}
+	
+	
 	
 \end{document}

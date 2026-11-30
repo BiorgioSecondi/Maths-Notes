@@ -18,7 +18,7 @@
 \usepackage{caption}
 \usepackage{lmodern}
 \usepackage{faktor}
-\usepackage{bbm} %oer fare gli insiemi indicatori
+\usepackage{bbm} %per fare gli insiemi indicatori
 \usepackage{leftindex} %per gli ideali e gli indici a sinistra
 \usepackage{hyperref}
 \usepackage{epigraph} 
@@ -3048,8 +3048,130 @@
 		$$
 		dove $\alpha$ è una certa condizione iniziale reale.
 	\end{example}
+	\begin{example}
+		Si risolva il seguente problema di Cauchy:
+		$$
+		\begin{cases}
+			y'=y-x^2 \\
+			y(0)=\alpha.
+		\end{cases}
+		$$
+	\end{example}
+	Per risolvere questo ci torna utile il seguente:
+	\begin{theorem}[Teorema di monotonia]
+		Per il problema di Cauchy 
+		$$y'=f(x,y)$$
+		con la condizione iniziale $y(0)=\alpha$ se abbiamo 
+		$$\frac{\partial f}{\partial x}(x_0,y_0)>0\qquad f(x_0,y_0)=0$$
+		allora esiste un $\delta$ tale che $y'<0$ in $(x_0-\delta,x_0)$ e $y'>0$ in $(x_0,x_0+\delta)$.
+	\end{theorem}
+	\begin{proof}
+		Un conto esplicito, abbiamo
+		$$y''(x_0)=\left[f(x,y(x))\right]'_{x=x_0}$$
+		ovvero per la chain rule
+		$$\dots = f_x(x_0,y_0)+f_y(x_0,y_0)y'(x_0)$$
+		ma dato che $0=f(x_0,y_0)=y'(x_0)$ è nullo abbiamo che il secondo addendo è nullo, mentre il primo è positivo, da cui la tesi.
+	\end{proof}
 	
+	\subsection{Il teorema di Peano}
+	Abbiamo visto che per avere esistenza e unicità l'ipotesi di lipschitzianità è necessaria. Per avere solo esistenza basta molto meno:
+	\begin{theorem}[Peano]
+		Sia $\Omega\subseteq\RR\times\RR^n$ un aperto e $f:\Omega\to\RR^n$ una funzione continua. Allora per ogni $(x_0,y_0)\in \Omega$ esiste un $\delta>0$ tale che il problema di Cauchy:
+		$$
+		\begin{cases}
+			y'=f(x,y) \\
+			y(x_0)=y_0
+		\end{cases}
+		$$
+		ammette almeno una soluzione $C^1([x_0-\delta,x_0+\delta],\RR^n)$.
+	\end{theorem}
+	\begin{proof}
+		Supponiamo per semplicità $x_0=0$. Costruiamo una soluzione in $[0,\delta]$, poi in $[-\delta,0]$ la cosa seguirà considerando il sistema
+		$$
+		\begin{cases}
+			z'=-f(-t,z(t)) \\
+			z(0)=y_0
+		\end{cases}
+		$$
+		e osservando che, se questo ha soluzione in $[0,\delta_1]$ allora $y(x):=z(-x)$ è soluzione del problema $y'=f(x,y)$ in $[-\delta_1,0]$. \\
+		Procediamo a costruire una soluzione in $[0,\delta]$ allora: fissiamo $r>0$ e $\varepsilon>0$ tali che
+		$$H:=[0,r]\times \overline{B^n(y_0,\varepsilon)}\subseteq \Omega$$
+		definiamo inoltre 
+		$$M:=\max_{H}\abs{f}$$
+		ovvero è il massimo della derivata di $y$ nell'insieme $H$ (compatto, per questo quello è un max). Scegliamo allora 
+		$$\delta:=\min\left\{r,\frac{\varepsilon}{M}\right\}$$
+		costruiamo una soluzione del sistema dentro a $\delta$: cominciamo dividendo $[0,\delta]$ in $j$ intervalli di uguale ampiezza $[x_i,x_{i+1}]$, con $x_i:=\frac{i}{j}\delta$. Definiamo allora in ogni $[x_i,x_{i+1}]$ una funzione affine $y_{ij}$, poi incolleremo tutte le $y_{ij}$ in una $y_j$ che sia affine a tratti, procediamo per ricorsione nel seguente modo:
+		$$
+		\begin{cases}
+			y_{0j}:=y_0+xf'(0,y_0) \\
+			y_{ij}:=y_{i-1,j}(x_{i})+xf'(x_i,y_{i-1,j}(x_{i}))
+		\end{cases}
+		$$ 
+		insomma ad ogni passo $x_i$ controlliamo quale dovrebbe essere il valore della derivata di $y'$ in $x_i$, e teniamo quel valore costantemente fino a $x_{i+1}$. Chiaramente per ogni $j$ abbiamo che $y_j$ è continua, ma non solo, abbiamo anche che per ogni $x\in [0,\delta]$ si ha:
+		$$\abs{y_j(x)-y_0}\le Mx$$
+		e questo si verifica facilmente per induzione. Questo implica che $y_j$ per ogni $j\in \NN$ è lipschitziana, con costante di Lipschitz $\le M$ per ogni $j$, in particolare tutte le $y_j$ sono equicontinue. D'altra parte quel bound con $M$ implica anche l'equilimitatezza, infatti $Mx$ assume massimo sul compatto $H$, e questo massimo va bene per tutte le $y_j$. \textbf{Evochiamo Ascoli-Arzelà} allora esisterà una sottosuccessione (assumiamo la denotiamo sempre con $y_j$) tale che $y_j$ tende uniformemente a una certa funzione $y$. Rimane da mostrare che $y$ soddisfa
+		$$y=y_0+\int_{0}^{x}f(t,y(t))\dif t$$
+		(da cui dedurremo che $y$ è $C^1$, perché se $f$ è continua allora il suo integrale ha derivata continua). Se $t\in [x_i^j,x_{i+1}^j)$ scriveremo che $\text{est}_j(t)=x_i^j$ allora per definizione abbiamo che
+		$$y_i(x)=y_0+\int_0^xf(\text{est}_j(t),y_j(\text{est}_j(t)))\dif t$$
+		ora prendendo il limite per $j\to\infty$ vorremmo dire che entrambi i lati convergono a quello che vogliamo.\footnote{In realtà usando l'integrale di Lebesgue basta invocare a destra il teorema della convergenza dominata.} D'altra parte chiaramente il LHS converge a $y$, mentre per il RHS ci basterebbe dire che 
+		$$\abs{\int f(\text{est}_j(t),y_j(\text{est}_j(t)))\dif t - \int f(t,y(t))\dif t}\le \int\abs{\left[f(\text{est}_j(t),y_j(\text{est}_j(t)))-f(t,y(t))\right]\dif t}$$
+		ma dato che quei due input per $j\to\infty$ tendono l'uno all'altro, ci basterebbe dire che $f$ è uniformemente continua. D'altra parte questo è vero per Heine-Cantor perché $f$ è continua ed è definita sul compatto $H$, e quindi abbiamo finito.
+	\end{proof}
 	
+	\subsection{Equazioni lineari di nuovo}
+	Specializziamo quanto appena visto in generale per alcune classi notevoli di equazioni:
+	\begin{corollary}[Le equazioni lineari hanno sempre soluzione]
+		Sia $I\subseteq\RR$ un intervallo aperto e $x_0\in I$. Se $\bar{y}_0,\bar{y}_1,\dots,\bar{y}_{n-1}\in\RR$ e $a_0,a_1,\dots, a_{n-1},f\in C^0(I)$ allora il problema di Cauchy
+		$$
+		\begin{cases}
+			y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_1y'+a_0y=f(x) \\
+			y(x_0)=\bar{y}_0 \\
+			y'(x_0)=\bar{y}_0 \\
+			\vdots \\
+			y^{(n-1)}(x_0)=\bar{y}_{n-1}
+		\end{cases}
+		$$ 
+		ha soluzione globale unica.
+	\end{corollary}
+	\begin{proof}
+		Segue dai teoremi di unicità locale e di esistenza globale.
+	\end{proof}
+	Nel seguito denotiamo con $(EDL)_f$ l'equazione differenziale lineare con termine noto $f$.
+	\begin{proposition}[Le soluzioni dell'omogenea sono uno spazio vettoriale]
+		Sia 
+		$$S_0:=\left\{y\in C^n(I):y \text{risolve $f$}\right\}$$
+		questo è uno spazio vettoriale di dimensione $n$.
+	\end{proposition}
+	\begin{proof}
+		Il fatto che quello sia uno spazio vettoriale è una verifica semplice lasciata al lettore. D'altra parte la dimensione di $S_0$ è proprio $n$, perché per esistenza e unicità abbiamo che la mappa
+		$$S_0\ni y\mapsto \left(y(x_0),y'(x_0),\dots,y^{(n-1)}(x_0)\right)\in \RR^n$$ 
+		è biettiva, ma essendo anche lineare questo ci dà che $S_0$ è isomorfo a $\RR^n$, da cui la tesi.
+	\end{proof}
+	\begin{proposition}[Le soluzioni della non omogenea sono uno spazio affine]
+		Se $y_1$ risolve $(EDL)_f$ e $y_2$ risolve $(EDL)_0$ allora $y_1+y_2$ risolve $(EDL)_f$. Viceversa, se $y_1$ e $y_2$ sono soluzioni di $(EDL)_f$ allora $y_1-y_2$ risolve $EDL_0$. \\
+		Questo implica in particolare che lo spazio $S_f$ delle soluzioni di $(EDL)_f$ è uno spazio affine sullo spazio vettoriale $S_0$, e quindi ha dimensione $n$.
+	\end{proposition}
+	\begin{proof}
+		Chiaro.
+	\end{proof}
+	\begin{example}[Secondo ordine]
+		Trovare tutte le soluzioni dell'equazione omogenea del secondo ordine
+		$$y''+ay'+by=0.$$
+	\end{example}
+	\begin{proof}[Soluzione]
+		si risolve imponendo che 
+		$$y(x)=e^{\lambda x}$$
+		da cui troviamo, sostituendo, che
+		$$e^{\lambda x}\left(\lambda^2+a\lambda+b\right)=0$$
+		cioè se il determinante di quell'equazione è positivo abbiamo due soluzioni linearmente indipendenti, e quindi le abbiamo trovate tutte. \\
+		Il problema sorge se $\Delta<0$, in questo caso abbiamo due soluzioni $\lambda_{1,2}=\alpha\pm i\beta$ complesse, che corrispondono a due soluzioni
+		$$e^{\left(\alpha\pm i \beta\right)x}.$$
+		In questa forma non vanno bene, perché sono complesse, tuttavia usando il fatto che $\overline{e^z}=e^{\overline{z}}$ abbiamo
+		$$y_1:=\frac{e^{\left(\alpha+ i \beta\right)x}+e^{\left(\alpha- i \beta\right)x}}{2} \qquad y_2:=\frac{e^{\left(\alpha+ i \beta\right)x}-e^{\left(\alpha- i \beta\right)x}}{2} $$ 
+		che sono reali, e linearmente indipendenti, e quindi abbiamo di nuovo finito. Rimane solo $\Delta=0$, in questo caso $\lambda=-\frac{a}{2}$ è una radice doppia e si ha
+		$$y_1(x)=e^{\lambda x} \qquad y_2(x)=xe^{\lambda x}$$
+		sono indipendenti e sono soluzioni dell'equazione, quindi abbiamo finito.
+	\end{proof}
 	
 	\newpage
 	
