@@ -2622,6 +2622,123 @@
 	
 	\newpage
 	
+	\section{Curve differenziabili}
+	Abbiamo già visto alcuni esempi di curve differenziabili, e di loro parametrizzazioni. Da qui in poi assumeremo 
+	\begin{definition}[Parametrizzazione]
+		Sia $I\subseteq \mathbb{E}^1$ un intervallo aperto, e $\alpha:I\to \mathbb{E}^n$ una funzione differenziabile, allora $C:=\alpha(I)\subseteq \mathbb{E}^n$ è detta una \textit{curva parametrizzata} in $\mathbb{E}^n$, e $\alpha$ è detta una \textit{parametrizzazione} di $C$.
+	\end{definition}
+	Possiamo anche scrivere 
+	$$\alpha(t)=\left(x_1(t),x_2(t),\dots,x_n(t)\right)$$
+	dove $x_i$ è la composizione di $\alpha$ con l'$i$-esima proiezione canonica. Queste sono le cosiddette \textit{equazioni parametriche} di $C$. Useremo questa terminologia:
+	\begin{definition}[Differenziabilità]
+		Diremo che una funzione $F:X\to \mathbb{E}^n$ è \textit{differenziabile} di ordine $k$ in $p$ se un intorno $U_p$ di $p$ e una funzione $\tilde{F}\in C^k(U_p)$ tale che $\tilde{F}_{\mid U_p}=F_{\mid U_p}$.
+	\end{definition}
+	\begin{definition}[Diffeomorfismo]
+		Un \textit{diffeomorfismo} è una funzione differenziabile invertibile e con inversa differenziabile.
+	\end{definition}
+	\begin{remark}[Le parametrizzazioni sono tante]
+		Una curva parametrizzata $\mathcal{C}$ ha sempre un numero infinito di parametrizzazioni, infatti se $\alpha:I\to\mathbb{E}^n$ è una parametrizzazione allora per ogni $h:I'\to I$ differenziabile abbiamo che $\beta=\alpha\circ h$ è un'altra parametrizzazione di $\mathcal{C}$.
+	\end{remark}
+	\begin{definition}[Parametrizzazioni equivalenti]
+		Siano $I,I'\subseteq \mathbb{E}^1$ intervalli e $h:I'\to I$ un diffeomorfismo. Allora due parametrizzazioni $\alpha$ e $\beta$ tali che
+		$$\beta=\alpha \circ h$$
+		sono dette \textit{equivalenti} di $\mathcal{C}$, $h$ si dice il \textit{cambiamento di parametro} e $\beta$ si dice una \textit{riparametrizzazione} di $\mathcal{C}$. Se $h$ è una funzione crescente $\alpha$ e $\beta$ si dicono \textit{concordi}, se $h$ è decrescente invece si dicono \textit{discordi}. 
+	\end{definition}
+	In un certo senso una parametrizzazione iniettiva definisce un \textit{senso di percorrenza} di $\mathcal{C}$: un osservatore che si muova lungo la curva $\mathcal{C}$ secondo la legge di moto $\alpha$ è al tempo $t$ in posizione $\alpha(t)$, e all'aumentare di $t$ cambia il verso di $\mathcal{C}$, andando sempre nella stessa direzione.
+	\begin{definition}[Parametrizzazione regolare]
+		Una parametrizzazione $\alpha:I\to\mathbb{E}^n$ è detta \textit{regolare} in $t_0\in I$ se il vettore $\alpha'(t_0)$ è non nullo. In tal caso il punto $\alpha(t_0)$ è detto un \textit{punto regolare} della curva parametrizzata $\mathcal{C}=\alpha(I)$. Il vettore $\alpha'(t_0)$ è detto \textit{vettore tangente} in $\alpha(t_0)$. Una parametrizzazione è detta \textit{regolare}, se è regolare rispetto a tutti i punti del dominio, in tal caso $\mathcal{C}$ si dice una \textit{curva parametrizzata regolarmente}.
+	\end{definition} 
+	\begin{proposition}[I diffeomorfismi preservano la regolarità]
+		Se $\alpha$ è regolare allora tutte le parametrizzazioni equivalenti ad essa sono equivalenti.
+	\end{proposition}
+	\begin{proof}
+		Se $h$ è un diffeomorfismo e $\alpha$ e $\beta$ sono due parametrizzazioni equivalenti tramite esso abbiamo per il teorema del differenziale della funzione composta che
+		$$\beta'(s_0)=\begin{pmatrix}
+			\left(x_1\circ h\right)'(s_0 )\\
+			\left(x_2\circ h\right)'(s_0 )\\
+			\vdots \\
+			\left(x_n\circ h\right)'(s_0 )\\
+		\end{pmatrix}=
+		\begin{pmatrix}
+			h'(s_0 )x_1'(t_0)\\
+			h'(s_0 )x_2'(t_0)\\
+			\vdots \\
+			h'(s_0 )x_n'(t_0)\\
+		\end{pmatrix}=h'(s_0)\alpha'(t_0)
+		$$
+		e visto che $h'(s_0)$ esiste finita in ogni punto (e non può essere $0$, altrimenti la sua inversa non sarebbe differenziabile in quel punto) abbiamo che $\alpha'(t_0)$ è non zero se e solo se $\beta'(t_0)$ è non zero.
+	\end{proof}
+	\begin{remark}
+		Notiamo che, dato che abbiamo definito una parametrizzazione come una funzione differenziabile, questa sarà derivabile con continuità in un intorno di $t_0$, per ogni $t_0$, in particolare avremo che se $\alpha$ è regolare in $t_0$ sarà regolare anche in un intorno di $t_0$. In particolare in tale intorno avremo che ogni componente $x_i$ è strettamente monotona.
+	\end{remark}
+	\begin{proposition}[Una parametrizzazione regolare è localmente un diffeomorfismo]
+		Se $P=\alpha(t_0)$ è un punto regolare di una curva parametrizzata $C=\alpha(I)$, allora esiste un intervallo aperto $I_0$ con $t_0\in I_0\subseteq I$ tale che $\alpha_{\mid I_0}:I_0\to \alpha(I_0)$ è un diffeomorfismo.  
+	\end{proposition}
+	\begin{proof}
+		Segue dal fatto che se $\alpha$ è regolare in $t_0$ allora esiste un intorno di $t_0$ in cui $\alpha'$ è non zero, ovvero la Jacobiana è invertibile, e quindi invocando il teorema di invertibilità locale abbiamo finito.
+	\end{proof}
+	\begin{definition}[Arco di curva regolare]
+		Una curva regolare parametrizzata $\mathcal{C}=\alpha(I)$ è detta \textit{arco di curva regolare} se la parametrizzazione $\alpha:I\to \mathbb{E}^n$ è un diffeomorfismo.
+	\end{definition}
+	\begin{example}[Funzioni $C^\infty$]
+		Per ogni lista di $n-1$ funzioni $C^\infty$ del tipo $f_2,\dots,f_n$ abbiamo che la seguente curva è un arco di curva regolare
+		$$\alpha(t):=
+		\begin{pmatrix}
+			t \\
+			f_2(t) \\
+			f_3(t) \\
+			\vdots \\
+			f_n(t)
+		\end{pmatrix}
+		$$
+		in particolare il supporto di questa curva è il grafico dell'applicazione differenziabile $F:I\to \mathbb{E}^{n-1}$ tale che
+		$$F(t)
+		=
+		\begin{pmatrix}
+			f_2(t) \\
+			f_3(t) \\
+			\vdots \\
+			f_n(t)
+		\end{pmatrix}.
+		$$
+	\end{example}
+	\begin{lemma}[diffeomorfismo]
+		Supponiamo che $\alpha:I\to \mathbb{E}^n$ sia una parametrizzazione regolare, allora $\alpha$ è un diffeomorfismo se e solo se è un'applicazione iniettiva e \textit{aperta}, ovvero che manda aperti in aperti.
+	\end{lemma}
+	\begin{proof}
+		Chiaramente se $\alpha$ è un diffeomorfismo allora sarà anche aperta e iniettiva. Viceversa supponiamo che $\alpha$ sia aperta e iniettiva, dobbiamo mostrare che l'inversa sinistra $\alpha^{-1}$ è differenziabile. Per la proposizione sopra abbiamo che per ogni $t_0\in I$ localmente $\alpha^{-1}$ è un diffeomorfismo, quindi è differenziabile in ogni $t_0$.+-
+	\end{proof}
+	\begin{example}[Curva nodale]
+		La parametrizzazione $\alpha:(-\infty,1)\to \mathbb{E}^n$.
+		$$\alpha(t):=
+		\begin{pmatrix}
+			t^2-1 \\
+			t^3-t
+		\end{pmatrix}
+		$$
+		è iniettiva ma non è aperta. Questa è detta \textit{curva nodale}.
+	\end{example}
+	Finalmente quindi possiamo definire l'oggetto del nostro studio:
+	\begin{definition}[Curva differenziabile]
+		Una \textit{curva differenziabile} di $\mathbb{E}^n$ è un sottoinsieme $\mathcal{C}$ di $\mathbb{E}^n$ munito della topologia indotta restringendo quella data dalla metrica di $\mathbb{E}^n$ tale che per ogni $p\in \mathcal{C}$  esista un intorno $\mathcal{C}_p$ di $p$ che sia un arco di curva regolare. Un intorno di $p$ nella topologia di $\mathcal{C}$ si dice un \textit{intorno coordinato} di $p$, e la parametrizzazione $\alpha_p:I_0\to \mathcal{C}_p$ che rende $\mathcal{C}_p$ un arco di curva regolare si dice una \textit{parametrizzazione regolare} di $\mathcal{C}$ nel punto $p$.
+	\end{definition}
+	\begin{definition}[Carta e atlante]
+		Per ogni $p$ in una curva differenziabile abbiamo che l'insieme delle parametrizzazioni locali di intorni di $p$ si dicono \textit{carte}, l'unione di tutte le carte si dice \textit{atlante}.
+	\end{definition}
+	La curva nodale è un esempio di curva regolare che non è una curva differenziabile. Tuttavia è chiaramente vero che ogni curva differenziabile è una curva regolare.
+	\begin{proposition}[Ogni curva differenziabile è localmente un grafico]
+		Se $\mathcal{C}\subseteq\mathbb{E}^n$ è una curva differenziabile allora per ogni $p\in \mathcal{C}$ esiste un intorno coordinato $U$ di $p$ e una funzione $F:I\to \mathcal{C}$ tale che $I$ è il grafico di $F$.
+	\end{proposition}
+	\begin{proof}
+		Essenzialmente di nuovo il teorema della funzione inversa.
+	\end{proof}
+	Questo teorema ci dice che ogni curva differenziabile può essere localmente scritta in modo esplicito, come un sistema di $f$.
+	\begin{theorem}
+		Se $F:$
+	\end{theorem}
+	
+	\newpage
+	
 	\part{Modulo B}
 	
 \end{document}

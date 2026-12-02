@@ -2065,7 +2065,7 @@
 	\end{definition}
 	
 	\begin{theorem}[Criterio di Eisenstein]
-		UN polinomio $f\in \ZZ[X]$ tale che
+		Un polinomio $f\in \ZZ[X]$ tale che
 		$$f(x)=a_nx^n+a_{n-1}x^{n-1}+\dots+a_0$$
 		allora se esiste un primo $p$ tale che
 		\begin{align*}
@@ -2221,6 +2221,9 @@
 	\begin{proposition}[La caratteristica è prima]
 		La caratteristica di un campo è sempre o infinita o prima.
 	\end{proposition}
+	\begin{proof}
+		contenuto...
+	\end{proof}
 	Possiamo sicuramente costruire campi con potenza di un primo $p$ per ogni $p$, basti pensare al noto fatto che, dato un qualunque campo $F$, definendo
 	$$E:=\faktor{F[x]}{(f(x))}$$
 	questo è un campo se e solo se $f$ è irriducibile, e se partivamo con $F$ un campo con $p$ elementi (per esempio $\faktor{\ZZ}{p\ZZ}$) il polinomio ciclotomico $\Phi_p$ è semplicemente irriducibile, e quindi $E$ avrà ordine $p^2$.
@@ -2343,6 +2346,87 @@
 		ma allora anche $\alpha^2$ e $\alpha^4$ sono radici, ma dato che
 	\end{proof}
 	
+	\subsection{Il lemma di Hensel}
+	
+	\begin{lemma}[Estensione della coprimalità]
+		Siano $f_1(x),f_2(x)\in F[x]$ e sia $E$ un'estensione di $F$. Se $f_1(x)$ e $f_2(x)$ sono coprimi in $F[x]$ allora sono coprimi anche in $E[x]$.
+	\end{lemma}
+	\begin{proof}
+		Per bezout abbiamo che esistono polinomi $g_1(x),g_2(x)\in F[x]$ tali che 
+		$$g_1(x)f_1(x)+g_2(x)f_2(x)=1$$
+		ma allora questa uguaglianza continua a valere anche in $E[x]$, e quindi se un $h(x)\in E[x]$ divide sia $f_1$ che $f_2$ deve dividere anche $1$, ovvero deve essere una costante in $E$, da cui segue la tesi.
+	\end{proof}
+	\begin{corollary}[La divisibilità si eredita]
+		Se due polinomi $f_1$ ed $f_2$ hanno una radice comune in $E[x]$ allora avranno un divisore comune anche in $F[x]$.
+	\end{corollary}
+	\begin{definition}[Derivata formale]
+		Per un polinomio $f(x)\in F[x]$ definiamo la sua \textit{derivata formale} come
+		$$\frac{\dif}{\dif x}\left[\sum_{k=0}^na_kx^k\right]=f'(x)=\sum_{k=1}^{n}ka_kx^{k-1}.$$
+	\end{definition}
+	Attraverso questa possiamo dedurre una caratterizzazione della presenza di radici multiple:
+	\begin{proposition}[Radici multiuple con la derivata]
+		Un polinomio $f(x)$ ha radici multiple se e solo se
+		$$\left(f(x),f'(x)\right)\ne 1.$$
+	\end{proposition}
+	\begin{proof}
+		Semplicemente se 
+		$$f(x)=(x-\alpha)^rg(x)$$
+		derivando da entrambi i lati se $r>1$ abbiamo che $f(x)$ e $f'(x)$ hanno un divisore comune. Viceversa, se $r=1$ abbiamo
+		$$f'(x)=g(x)+(x-\alpha)g'(x) \implies f'(\alpha)=g(\alpha)$$
+		ma visto che supponiamo $g(x)$ non divisibile per $\alpha$, dobbiamo avere che $f$ e $f'$ non hanno in comune la radice $\alpha$. Questo ragionamento si fa per tutte le radici di $f$, e quindi abbiamo proprio che $f$ ed $f'$ sono coprimi.
+	\end{proof}
+	Consideriamo ora un campo finito $F$. Sappiamo che tutti campi hanno caratteristica prima, e che sono spazi vettoriali rispetto al loro sottocampo fondamentale.
+	\begin{theorem}[Esistono campi per ogni potenza di primo]
+		Per ogni $q=p^n$, con $p$ un numero primo, esiste un campo con $q$ elementi. In particolare questo è il campo di spezzamento di 
+		$$x^q-x\in \faktor{\ZZ}{p\ZZ}[x].$$
+	\end{theorem}
+	\begin{proof}
+		Consideriamo $E$ il campo di spezzamento del polinomio 
+		$$f(x):=x^q-x\in \faktor{\ZZ}{p\ZZ}[x]$$
+		per prima cosa notiamo che 
+		$$f'(x)=qx^{q-1}-1=-1$$
+		e quindi tutte le radici di $f$ sono uniche. Sia $\Omega$ l'insieme degli zeri di tale polinomio, sicuramente $0,1\in \Omega$. Come si comporta la somma di tali elementi? Se $z_1,z_2\in \Omega$ abbiamo per il Freshman's dream che
+		$$\left(z_1+z_2\right)^q=z_1^q+z_2^q=z_1+z_2$$
+		dove l'ultima uguaglianza segue dal fatto che $z_1$ e $z_2$ soddisfano l'equazione $x^q-x=0$. Ma allora $\Omega$ è chiuso per somme. In modo molto più facile si mostra che $\Omega$ è anche chiuso per prodotti e inversi, e quindi $\Omega$ è proprio un campo! In particolare dato che il campo di spezzamento di $f$ è il più piccolo campo che contiene tutte le radici, abbiamo che $\Omega$ è proprio il campo di spezzamento.
+	\end{proof}
+	Vale tuttavia anche il viceversa
+	\begin{theorem}[Tutti i campi sono campi di spezzamento]
+		Se un campo finito $\abs{E}=q=p^n$ allora $E$ è il campo di spezzamento di $x^q-x$ a coefficienti nel sottocampo fondamentale $F$ di $E$.
+	\end{theorem}
+	\begin{proof}
+		Analoga alla precedente. 
+	\end{proof}
+	\begin{remark}[Polinomi irriducibili con radici multiple in caratteristica $0$]
+		In caratteristica $0$ siamo abituati a pensare che un polinomio irriducibile non abbia radici multiple. Questo è vero, e segue dal fatto che se $f$ è irriducibile e $f'(x)$ è non $0$ allora
+		$$(f(x),f'(x))$$
+		deve essere $1$, perché altrimenti $f'\mid f$. D'altra parte se $f'(x)$ è $0$ dobbiamo avere che $f$ è il polinomio costante, e quindi non ha radici.
+	\end{remark}
+	\begin{remark}[Polinomi irriducibili con radici multiple in caratteristica $p$]
+		In caratteristica finita possono esistere polinomi irriducibili con radici multiple, e questo è dovuto al fatto che $f'(x)=0$ non implica necessariamente $f$ costante. Per fare questo purtroppo non possiamo lavorare su campi finiti, e dobbiamo inventarci qualcosa di più strano. Consideriamo il campo $\FF_p$ finito con $p$ elementi, e sia $K:=\FF_p(t)$ il campo delle funzioni razionali nella variabile formale $t$. Allora il polinomio
+		$$f(x):=x^p-t\in K[x]$$
+		è irriducibile in $K$, infatti $t\in \FF_p[t]$ è un primo (si vede chiaramente dal fatto che se un polinomio $p$ ha radice $0$ allora $t\mid p=ab$ deve dividere almeno uno dei suoi fattori, ovvero $t\mid a $ oppure $t\mid b$) e quindi applicando il criterio di Eisenstein rispetto al primo $t$ abbiamo che $f$ è irriducibile. D'altra parte $f$ ha tutte le radici uguali, infatti se $\alpha$ è una radice di $f$ allora
+		$$\alpha^p-t=0 \implies t=\alpha^p$$
+		ovvero possiamo riscrivere $f$ usando il Freshman's dream come
+		$$f(x)=x^p-\alpha^p=\left(x-\alpha\right)^p$$
+		che vuol dire proprio che $f$ ha tutte le radici uguali ad $\alpha$.
+	\end{remark}
+	\begin{proposition}[Ogni campo finito ha polinomi irriducibili]
+		Per ogni campo finito $F$, esiste un polinomio irriducibile di grado maggiore di $1$ in $F[x]$. Questo vuol dire che un campo algebricamente chiuso è necessariamente infinito.
+	\end{proposition}
+	\begin{proof}
+		Se $a_1,\dots,a_n\in F$ sono gli elementi di $F$ ci basta considerare il polinomio
+		$$f(x):=\left(x-a_1\right)\left(x-a_2\right)\dots\left(x-a_n\right)-1$$
+		che soddisfa $f(a_k)=-1$ per ogni $k\le n$, ovvero non ha radici in $F$. Fattorizzando $f$ in qualche modo in $F[x]$ allora non possiamo trovare polinomi lineari (perché altrimenti avremmo radici in $F$) e dunque nella scomposizione appariranno soltanto polinomi irriducibili di grado maggiore di $1$.
+	\end{proof}
+	Una variante di ciò è quello che si ottiene se si considerano $a_k\in\ZZ$ invece di $a_k\in F$, in questo caso si ottiene che 
+	$$f(x):=\left(x-a_1\right)\left(x-a_2\right)\dots\left(x-a_n\right)-1$$
+	è irriducibile in $\ZZ[x]$. La dimostrazione di ciò segue dal considerare la scrittura 
+	$$f(x)=g_1(x)g_2(x)$$
+	allora per ogni $a_k$ abbiamo 
+	$$g_1(a_k)g_2(a_k)=-1 \implies g_1(a_k)+g_2(a_k)=0$$
+	ma dato che sia $g_1$ che $g_2$ hanno grado minore o uguale di $n$ abbiamo che $g_1(x)+g_2(x)$ deve essere il polinomio identicamente nullo, ovvero
+	$$f(x)=-[g_1(x)]^2$$
+	ma allora il coefficiente direttore del lato sinistro è $1$, e quello del lato destro è negativo, e dunque abbiamo un assurdo.
 	
 	
 \end{document}

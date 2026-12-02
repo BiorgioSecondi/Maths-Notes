@@ -1,4 +1,4 @@
-  % !TeX spellcheck = en_US
+
 
 \documentclass[11pt]{scrartcl}
 \usepackage[sexy]{evan} %BLBLBLBLBLBLBLBLBLBLBLB EVANCHEN
@@ -58,6 +58,7 @@
 \renewcommand{\AA}{\mathbb{A}}
 \newcommand{\LL}{\mathbb{L}}
 \newcommand{\SO}{\text{SO}}
+\newcommand{\SU}{\text{SU}}
 %----------------------------------
 
 %Fisica
@@ -135,10 +136,12 @@
 	
 	\newpage
 	
+	  % !TeX spellcheck = it_IT
+	
 	\section{Basics of Representation theory}
 	
 	\begin{definition}[Group representation]
-		A \textit{representation} of a group $G$ is a morphism $\rho:G\to \GL(V)$, where $V$ is a certain vector space. Commonly one refers to $V$ as being the representation of $G$, taking as granted from the context the mosphism $\rho$. 
+		A \textit{representation} of a group $G$ is a morphism $\rho:G\to \GL(V)$, where $V$ is a certain vector space. Commonly one refers to $V$ as being the representation of $G$, taking as granted from the context the morphism $\rho$. 
 	\end{definition}
 	Analogously a representation of a ring or a field is a morphism from it to an arbitrary $\GL(V)$. As it's usual with actions, if $\rho$ is clear from the context we write
 	$$\rho_V(g)v=g\circ v=gv$$
@@ -192,12 +195,12 @@
 		$$\rho_W(g)\circ T = T \circ \rho_V(g).$$
 		These are also called \textit{intertwined operators} or $G$-\textit{equivariant maps}, or $G$-\textit{morphisms}... they have a lot of names. Anyway we say that a morphism of representations is an \textit{isomorphism} if it is invertible.
 	\end{definition}
-	What we are saying essentially is, being that $\rho_V(g)$ and $\rho_W(g)$ are matrices, $T$ commutes with all such matrices in the way given above. The set of all intertwined operators is oftend denoted as
+	What we are saying essentially is, being that $\rho_V(g)$ and $\rho_W(g)$ are matrices, $T$ commutes with all such matrices in the way given above. The set of all intertwined operators is often denoted as
 	$$\text{Hom}(V,W)\ge \text{Hom}_G(V,W)$$
 	which is always a non empty vector space (!). \\
 	Let's now consider two representations $V$ and $W$, we can investigate what happens to the action of $G$ when we take $V\oplus W$, as we expected
 	$$g\circ (v,w)=\left(g\circ v,g\circ w\right)$$
-	and no one is surprised. As usual with vector spaces, given two finite dimensional representations $V,W$, if we choose basis $\mathcal{B}_V$, $\mathcal{B}_W$ theese induce a morphism of representations from $V$ and $W$ to
+	and no one is surprised. As usual with vector spaces, given two finite dimensional representations $V,W$, if we choose basis $\mathcal{B}_V$, $\mathcal{B}_W$ these induce a morphism of representations from $V$ and $W$ to
 	$$\rho_V:G\to \GL_n(k)$$
 	and
 	$$\rho_W:G\to \GL_m(k)$$
@@ -385,7 +388,7 @@
 		\end{itemize}
 		In particular Maschke's theorem tells us that the first condition is true, and so all the other ones must follow as well.
 	\end{corollary}
-	
+	Maschke's theorem basically states that for finite groups the notion of \textit{indecomposable} representations and irreducible representations coincide.
 	\subsubsection{Schur's Lemma}
 	
 	Another strong result about irreducible representations is Schur's lemma:
@@ -451,7 +454,7 @@
 		\end{enumerate}
 	\end{proposition}
 	\begin{proof}
-		The first formula is easy to see from the matrix interpretation of 
+		The first formula is easy to see from the matrix interpretation of $\oplus$. The second is also easy to see   
 	\end{proof}
 	Let's now specialize to the case where $k=\CC$, if we have that $\abs{G}<\infty$ this means that for $M:=\exp G$ we have 
 	$$g^M=1$$
@@ -775,12 +778,14 @@
 			\item $(rs)x=r(sx).$
 			\item $1\cdot x = x.$
 		\end{itemize} 
-		Basically we can think of a module as a vector space over a ring.
+		Basically we can think of a module as a vector space over a ring. The same definition holds for a \textit{right} $R$-\textit{module}.
 	\end{definition}
 	Clearly any $G$ abelian group has naturally a $\ZZ$-module structure. Modules are connected to representations in the sense that given any $\rho:G\to\GL(V)$ we are equipping the space $V$ with a module structure, in particular we are saying that $(V,\rho)$ is a $k[G]$-module (or shortly a $G$-module), where the multiplication by a scalar for any $v\in V$ is exactly the representation $\rho$, explicitly:
 	$$\left(\sum_{g\in G} a_g g\right)\cdot v:=\sum_{g\in G}a_g\rho_V(g)v.$$
-	
-	\subsection{Algebraic integers and Frobenius's divisibility theorem}
+	A lot of counterintuitive properties we had before can be restated in the language of modules: for example the notion of a $G$-equivariant map is simply the notion of a morphism of modules, that is a $k[G]$-linear map
+	$$T\left(\sum_{i}g_i\circ v_i\right)=\sum_{i}g_i\circ T(v_i)$$
+	and hence this is equivalent to ask for $T$ to be linear in $k$ and commute with every $g\in G$.
+	\subsection{Algebraic integers and Frobenius' divisibility theorem}
 	
 	\begin{definition}[Algebraic integer]
 		A comples number $\alpha$ is called an \textit{algebraic integer} if it is a root of some monic polynomial with integer coefficients.
@@ -892,6 +897,115 @@
 		is an algebraic integer, then either $\varepsilon_1=\dots =\varepsilon_n$ or $\varepsilon_1+\dots+\varepsilon_n=0$.
 	\end{lemma}
 	
+	\subsection{Induction and restriction}
+	
+	\begin{definition}[Restriction]
+		Data una rappresentazione $\rho:G\to\GL(V)$ e un sottogruppo $H\le G$ possiamo considerare la rappresentazione ristretta ad $H$ come
+		$$\text{Res}_H^G(V):=\rho_{\mid H}$$
+		sullo spazio $V$.
+	\end{definition}
+	L'idea dell'induzione è che vogliamo fare il processo inverso: vogliamo andare da rappresentazioni su sottogruppi a rappresentazioni su gruppi più grandi.
+	\begin{definition}[Induction]
+		Dato un $H\le G$ e una rappresentazione $W$ di $H$ definiamo la \textit{rappresentazione indotta} di $H$ rispetto a $G$ come
+		$$\text{Ind}_H^GW:=\left\{f:G\to W:f(hg)=hf(g),\forall h\in H,\forall g\in G\right\}$$
+		questa è uguale in effetti a $\text{Hom}_H(k[G],W)$, cioè sono le funzioni equivarianti da $kG$ a $W$. Vogliamo equipaggiare questo spazio vettoriale con un'azione, e questa è
+		$$(g\circ f)(x):=f(xg)$$
+		che si verifica facilmente essere un'azione.
+	\end{definition}
+	La prima cosa che possiamo osservare è che su tutti i laterali destri di $H$ la rappresentazione indotta si comporta bene: scrivendo
+	$$G=\bigsqcup_{g\in T}Hg$$
+	dove $T$ è un certo trasversale di $H$, allora per ogni $f\in \text{Ind}_H^GW$ ci basta conoscere $f(g)$ per ogni $g\in T$ (oltre all'azione su $H$) per determinare univocamente $f$. Un altro modo per determinare univocamente $f$ è prendere una certa base $(w_j)_{j\in I}$ di $W$, se indicizziamo allora gli elementi del trasversale come $(g_i)_{i\in I}$ definiamo
+	$$f_{ij}(g):=
+	\begin{cases}
+		0 & \text{se $g\in Hg_i$} \\
+		h\circ w_j & \text{se $g=hg_i$ per qualche $h\in H$}
+	\end{cases}
+	$$
+	allora queste funzioni costituiscono una \textbf{base} di $\text{Ind}_H^G(W)$, da cui troviamo che
+	$$\dim \text{Ind}_H^GW=\abs{G:H}\dim W.$$
+	\begin{example}[Un $C_2$ dentro a $S_3$]
+		Sia $G=S_3$ e $H:=\langle(1,2)\rangle$. Se $W$ è la rappresentazione del segno di $H$, allora $\dim \text{Ind}_H^GW=\abs{G:H}\cdot 1=3$.
+	\end{example}
+	Quello che ci preme capire ora è come è fatto il carattere. Denotiamo con $\text{Ind}_H^G\chi_W$ il carattere della rappresentazione indotta, allora
+	\begin{remark}
+		Per ogni $g\in G$, l'azione $g\circ W_i$ permuta i blocchi $W_i$, ovvero i blocchi
+		$$W_i:=\left\{f\in \text{Ind}_H^GW:f(g)=0\,\, \text{se $g\not\in Hg_i$}\right\}$$
+		questo segue dal fatto che se $f\in W_i$ allora
+		$$(g\circ f)(g')=f(g'g)$$
+		e se $g'g\not\in Hg_i$ allora $g'\not\in Hg_ig^{-1}$.
+	\end{remark}
+	Allora abbiamo che
+	$$\text{Ind}_H^G\chi_W=\sum_{i\in I,g_igg_i^{-1}\in H}\chi_{W_i}(g)$$
+	QUALCOSA QUALCOSA NON HO CAPITO e da questa abbiamo la prima versione della formula di MacKay:\footnote{Anche nota come formula di Frobenius.}
+	\begin{theorem}[Formula di MacKay I]
+		Per ogni $G$ finito e rappresentazione $W$ finitamente generata di $H\le G$ abbiamo che
+		$$\text{Ind}_H^G\chi_W(g)=\sum_{Hx\in \faktor{G}{H}: xgx^{-1}\in H}\chi_W(xgx^{-1}).$$
+		Si noti che $\chi_W(xgx^{-1})$ non è necessariamente uguale $\chi_W(g)$, perché $\chi_V$ non è definita se $g\not\in G$! Insomma $xgx^{-1}$ e $g$ possono non essere coniugati in $H$, nonostante siano coniugati in $G$.
+	\end{theorem}
+	\begin{proof}
+		contenuto...
+	\end{proof}
+	Un'altra versione di questa formula si otteiene notando che 
+	$$hxgx^{-1}h^{-1}\in H \iff xgx^{-1}\in H$$
+	e in questo caso sì il carattere rimane invariante, perché stiamo coniugando dentro ad $H$. Ma visto che, al variare di $h$ e $x$ il prodotto $hx$ assume tutti i valori di $G$ abbiamo propri
+	\begin{theorem}[Formula di MacKay II]
+		Per $G$ finito e $H\le G$ abbiamo
+		$$\text{Ind}_H^G\chi_W(g)=\frac{1}{\abs{H}}\sum_{l\in G:lgl^{-1}\in H}\chi_W\left(lgl^{-1}\right)$$
+	\end{theorem}
+	\begin{proof}
+		Segue dall'osservazione fatta sopra grazie al fatto che il numero di $h$ per cui possiamo coniugare è esattamente $\abs{H}$, ma visto che nella formula originale ogni $xgx^{-1}$ appariva solo una volta, sommando su tutto $G$ dobbiamo dividere per $\abs{H}$.
+	\end{proof}
+	Questa è finalmente usabile e ci permette di fare alcune cose carine, tipo mostrare che 
+	$$\text{Ind}_H^G\chi_\text{reg $H$}=\chi_{\text{reg $H$}}.$$
+	La formula importante per l'induzione tuttavia è la seguente:
+	\begin{theorem}[Frobenius Reciprocity]
+		Sia $H\le G$ e $W,V$ rispettivamente rappresentazioni di $H$ e $G$. Allora 
+		$$\text{Hom}_H(\text{Res}_{H}^G V,W)\cong \text{Hom}_G(V,\text{Ind}_H^G W)$$
+		e questo isomorfismo è canonico.
+	\end{theorem}
+	\begin{proof}
+		Il morifsmo che stiamo cercando è $F:\text{Hom}_H(\text{Res}_H^GV,W)\to \text{Hom}_G\left(V,\text{Ind}_H^G W\right)$ tale che ogni $v\in V$ viene mandato nella funzione che ad ogni $g\in G$ associa
+		$$F(\varphi)(v)(g):=\varphi\left(gv\right)\in W.$$
+		Visto che vogliamo che questo sia un isomorfismo abbiamo bisogno di un'inversa, e questa è $F'$ tale che
+		$$F'(\psi)(v):=\psi(v)(1_G)$$
+		dove $1_G$ è l'identità in $G$. Il fatto che $F$ e $F'$ siano l'una l'inversa dell'altra si vede, così come il fatto che sono entrambe lineari. Rimane da mostrare che le funzioni $F(\psi)(v)$ sono effettivamente $H$ equivarianti
+		$$F(\varphi)(v)(hg):=\varphi(hg\circ v)=h\circ \varphi(g\circ v)=h\circ \left(F(\varphi)(v)(g)\right)$$
+		da cui abbiamo effettivamente che l'immagine di $F(\psi)$ è proprio $\text{Ind}_H^GW$. Dobbiamo anche mostrare che $F(\varphi)$ è una funzione $G$-equivariante, d'altra parte
+		$$F(\varphi)(g'\circ_V v)(g)=\varphi(g\circ_V\left(g'\circ_V v\right))=\varphi(gg'\circ_Vv)=F(\varphi)(v)(gg')$$
+		ma d'altra parte $F(\varphi)(v)$ appartiene all'indotta, e quindi possiamo portare davanti $g'$ (è semplicemente l'azione di $g'$ sugli elementi dell'indotta) come volevamo. Per l'inversa $F'$ l'unica verifica da fare davvero è che sia $H$-equivariante, e questo segue dal fatto che
+		$$F'(\psi)(h\circ_V v)=\psi(h\circ_V v)(1_G)=\left(h\circ_\text{Ind} \psi(v)\right)(1_G)=\psi(v)(h)=(h\circ_W \psi) (v)(1_G)$$
+		e quindi abbiamo finito. 
+	\end{proof}
+	E come conseguenza
+	\begin{corollary}[Frobenius reciprocity through characters]
+		Sia $H\le G$ e $W,V$ rispettivamente rappresentazioni di $H$ e $G$, allora
+		$$\left(\text{Res}_H^G\chi_V,\chi_W\right)=\left(\chi_V,\text{Ind}_H^G\chi_W\right).$$
+	\end{corollary}
+	\begin{proof}
+		Follows from first orthogonality relations.
+	\end{proof}
+	Infine l'ultimo risultato che mostriamo è
+	\begin{proposition}[Decomposizione canonica]
+		Sia $G$ un gruppo finito con $r$ rappresentazioni irriducibili. Lavoriamo sul campo $\CC$, allora se $U_i$ sono le rappresentazioni irriducibili di $G$, ciascuna con molteplicità $m_i$ e definiamo
+		$$V_i:=\sum_{j=1}^{m_i}U_i$$
+		allora la decomposizione 
+		$$V=\bigoplus_{i=1}^r V_i$$
+		è canonica, ed è canonicamente isomorfa a
+		$$V=\bigoplus_{i=1}^r\left(\CC^{m_i}\otimes V_i\right)$$
+		dove l'azione su $\CC^{m_i}$ è banale.
+	\end{proposition}
+	\begin{proof}
+		consideriamo lo spazio $U_i$, per ogni $1\le i\le r$ definito come
+		$$\sum_{W\le V:W\cong V_i}W$$
+		dove $V_i$ è l'$i$-esima irriducibile. Definendo
+		$$U_i\cap \left(\sum_{j\ne i}U_j\right)$$
+		cerchiamo le proiezione di $V$ su ciascun $U_i$, usando i proiettori che avevamo tirato in ballo per frobenius
+		$$p_i:=s_{f_i}$$
+		con $f_i:=\frac{\chi_{V^*_i}}{\dim V_i}$, ovvero
+		$$p_i=\frac{1}{\dim V_i}\sum_{g\in G}\chi_{V^*_i}\rho_V(g)$$
+		d'altra parte sappiamo che $p_i$ appartiene a $\text{End}_G(W)$
+		quindi per ogni $W_j$
+	\end{proof}
 	\subsection{Representations of the symmetric group}
 	We'll denote as $\underline{n}$ the set $(n+1)^{(n+1)}$ of the permutations of $n$ numbers. \\
 	For any element $\sigma\in S_n$ we define a vector 
@@ -1082,6 +1196,12 @@
 		$$S^\lambda \cong S^\mu$$
 		then we would have a non trivial $S_n$-equivariant morphism $\text{Hom}_{S_n}(S^\lambda,M^\mu)\ne 0$ and hence $\lambda$ dominates $\mu$. But also the opposite is true. These are hence pairwise non isomorphic, are all irreducible and are exactly the number of conjugacy classes of $S_n$, which implies that they are the full set of irreducible representations of $S_n$. 
 	\end{proof}
+	
+	\newpage
+	
+	\section{Wilder Groups}
+	
+	Some have said that in a music course one should not only learn how to solfège, but should also at least hear what music there is out there. The aim of this section is exactly this.
 	
 	\subsection{Non linear groups}
 	
@@ -1275,52 +1395,148 @@
 		$$f_{\mid H}=\rho_{\mid H}.$$
 	\end{theorem}
 	
-	\section{More wild groups}
+	\newpage
 	
-	\subsection{Induction and restriction}
+	\subsection{Compact groups}
 	
-	  % !TeX spellcheck = it_IT
-	
-	\begin{definition}[Restriction]
-		Data una rappresentazione $\rho:G\to\GL(V)$ e un sottogruppo $H\le G$ possiamo considerare la rappresentazione ristretta ad $H$ come
-		$$\text{Res}_H^G(V):=\rho_{\mid H}$$
-		sullo spazio $V$.
+	\begin{definition}[Gruppo topologico]
+		Un gruppo $G$ si dice un \textit{gruppo topologico} se è sia un gruppo che uno spazio topologico, e le due mappe
+		\begin{gather*}
+			(g,h)\mapsto gh \\
+			g \mapsto g^{-1}
+		\end{gather*}
+		sono entrambe continue. Per due gruppi topologici un \textit{omomorfismo} $\varphi:G\to H$ è un morfismo di gruppi che sia anche continuo.
 	\end{definition}
-	L'idea dell'induzione è che vogliamo fare il processo inverso: vogliamo andare da rappresentazioni su sottogruppi a rappresentazioni su gruppi più grandi.
-	\begin{definition}[Induction]
-		Dato un $H\le G$ e una rappresentazione $W$ di $H$ definiamo la \textit{rappresentazione indotta} di $H$ rispetto a $G$ come
-		$$\text{Ind}_H^GW:=\left\{f:G\to W:f(hg)=hf(g),\forall h\in H,\forall g\in G\right\}$$
-		questa è uguale in effetti a $\text{Hom}_H(kG_{\mid H}W)$, cioè sono le funzioni equivarianti da $kH$ a $W$. Vogliamo equipaggiare questo spazio vettoriale con un'azione, e questa è
-		$$(g\circ f)(g'):=f(g'g)$$
-		che si verifica facilmente essere un'azione.
-	\end{definition}
-	La prima cosa che possiamo osservare è che su tutti i laterali destri di $H$ la rappresentazione indotta si comporta bene: scrivendo
-	$$G=\bigsqcup_{g\in T}Hg$$
-	dove $T$ è un certo trasversale di $H$, allora per ogni $f\in \text{Ind}_H^GW$ ci basta conoscere $f(g)$ per ogni $g\in T$ (oltre all'azione su $H$) per determinare univocamente $f$. Un altro modo per determinare univocamente $f$ è prendere una certa base $(w_j)_{j\in I}$ di $W$, se indicizziamo allora gli elementi del trasversale come $(g_i)_{i\in I}$ definiamo
-	$$f_{ij}(g):=
-	\begin{cases}
-		0 & \text{se $g\in Hg_i$} \\
-		h\circ w_j & \text{se $g=hg_i$ per qualche $h\in H$}
-	\end{cases}
-	$$
-	allora queste funzioni costituiscono una \textbf{base} di $\text{Ind}_H^G(W)$, da cui troviamo che
-	$$\dim \text{Ind}_H^GW=\abs{G:H}\dim W$$
-	\begin{example}
-		Sia $G=S_3$ e $H:=\langle(1,2)\rangle$. Se $W$ è la rappresentazione del segno di $H$, allora $\dim \text{Ind}_H^GW=\abs{G:H}\cdot 1=3$.
+	\begin{example}[Gruppi topologici]
+		Il gruppo $(\RR,+)$ è topologico rispetto alla topologia normale su $\RR$. Anche $\GL_n(\RR)$ è topologico, con la topologia indotta dalla metrica di $\RR^{n^2}$. 
 	\end{example}
-	Quello che ci preme capire ora è come è fatto il carattere. Denotiamo con $\text{Ind}_H^G\chi_W$ il carattere della rappresentazione indotta, allora
-	\begin{remark}
-		Per ogni $g\in G$, l'azione $g\circ W_i$ permuta i blocchi $W_i$, ovvero i blocchi
-		$$W_i:=\left\{f\in \text{Ind}_H^GW:f(g)=0 \text{se $g\not\in Hg_i$}\right\}$$
-		questo segue dal fatto che se $f\in W_i$ allora
-		$$(g\circ f)(g')=f(g'g)$$
-		e se $g'g\not\in Hg_i$ allora $g'\not\in Hg_ig^{-1}$.
-	\end{remark}
-	Allora abbiamo che
-	$$\text{Ind}_H^G\chi_W=\sum_{i\in I,g_igg_i^{-1}\in H}\tr{g}_{W_i}$$
-	QUALCOSA QUALCOSA NON HO CAPITO e da questa abbiamo la prima versione della formula di McKay:
-	\begin{theorem}[Formula di McKay]
-		Abbiamo che
-		$$\text{Ind}_H^G\chi_W(g)=\sum_{i\in I g_igg_i^{-1}\in H}\chi_W(g_ig_i^{-1})$$
+	\begin{definition}[Gruppo compatto]
+		Un gruppo compatto è un gruppo topologico che è compatto come spazio topologico.
+	\end{definition}
+	\begin{example}[Gruppo ortogonale]
+		Il gruppo ortogonale $\text{O}_n(\RR)$ è compatto, in quanto ogni matrice soddisfa
+		$$A^\intercal A=I$$
+		ma dato che la topologia è quella indotta dalla metrica di $\RR^{n^2}$ ci basta mostrare che è chiuso e limitato. Questo è vero, perché ogni colonna deve avere norma minore o uguale di $1$, e quindi $\abs{a_{ij}}\le 1$ per ogni $i,j$. Inoltre dato che la funzione
+		$$A\mapsto A^\intercal A$$
+		è continua abbiamo che il gruppo ortogonale è la preimmagine di $\left\{I\right\}$ rispetto a questa funzione.  Dato che $\left\{I\right\}$ è chiuso dunque abbiamo che $\text{O}_n(\RR)$ è chiuso.
+	\end{example}
+	Una conseguenza di ciò è il risultato seguente:
+	\begin{proposition}[Compattezza di gruppi classici]
+		I gruppi $\O_n(\RR)$, $\SO_n(\RR)$, $\text{U}_n(\RR)$ e $\SU_n(\RR)$ sono tutti compatti.
+	\end{proposition}
+	\begin{proof}
+		Come sopra essenzialmente.
+	\end{proof}
+	\begin{proposition}[Gruppi finiti]
+		Ogni gruppo finito è compatto con la topologia discreta.
+	\end{proposition}
+	\begin{definition}[Misura di Haar]
+		Una \textit{misura di Haar} su un gruppo topologico $G$ è una misura $\mu:G\to [0,\infty]$ tale che per ogni $h\in G$ e per ogni $f:G\to \RR$ si abbia
+		$$\int_Gf(gh)\dif \mu(g)=\int_Gf(g)\dif \mu(g)$$
+		dove $\dif \mu(g)$ vuol dire che stiamo integrando rispetto a $\mu$ e rispetto alla variabile $g$. 
+	\end{definition}
+	\begin{proposition}[La misura di Haar normalizzata è unica]
+		C'è un'unica misura di Haar tale che
+		$$\int_G\dif \mu = 1.$$
+	\end{proposition}
+	\begin{proof}
+		Omessa.
+	\end{proof}
+	Quello di cui ci vogliamo occupare in questa sezione quindi è di studiare le rappresentazioni di gruppi compatti su cui abbiamo messo una misura di Haar:
+	\begin{definition}[Rappresentazione di un gruppo compatto]
+		Una \textit{rappresentazione} di un gruppo compatto $G$ è un morfismo di gruppi topologici $\rho:G\to \GL(V)$.
+	\end{definition}
+	\begin{definition}[Prodotto hermitiano su una rappresentazione]
+		Data un rappresentazione $(V,\rho)$ di un gruppo finito $G$ su uno spazio hermitiano $V$ con prodotto hermitiano $(-,-)$ possiamo definire un prodotto hermitiano \textit{sulla rappresentazione} come
+		$$(v,w)_G:=\sum_{g\in G}\left(gv,gw\right)$$
+		allora ogni matrice $\rho_V(g)$ è unitaria rispetto a questo prodotto! Se siamo su un gruppo compatto con una misura di Haar possiamo semplicemente scambiare quella sommatoria con un'integrale sulla misura di Haar, e abbiamo di nuovo che la matrice $\rho_V(g)$ è unitaria rispetto a quel prodotto.
+	\end{definition}
+	Riportiamo quanto detto sopra nella proposizione successiva:
+	\begin{proposition}[Il prodotto hermitiano della rappresentazione è equivariante]
+		Per ogni $h\in G$ e rappresentazione $(V,\rho)$ abbiamo che per ogni coppia di vettori $v,w\in V$ vale 
+		$$(h\circ_\rho v,h\circ_\rho w)_G=(v,w)_G.$$
+	\end{proposition}
+	Con questa struttura possiamo dimostrare una generalizzazione del teorema di Maschke:
+	\begin{theorem}[Maschke infinito]
+		Se $G$ è compatto e $V$ è una rappresentazione di dimensione finita hermitiana allora $V$ è completamente riducibile (semisemplice).
 	\end{theorem}
+	\begin{proof}
+		Se $U\le V$ è $G$-stabile allora possiamo considerare $U^\perp$ il complementare rispetto al prodotto hermitiano della rappresentazione $(-,-)_G$ e questo sarà $G$-stabile, infatti se $v\in U^\perp$ per ogni $u\in U$ abbiamo 
+		$$(h\circ v,u)_G=\left(v,h^{-1}\circ u\right)_G=0$$
+		cioè $h^{-1}\circ u$ rimane in $u$ per ogni $h$.
+	\end{proof}
+	Chiaramente inoltre varrà ancora il lemma di Schur, nella sua forma forte. Su gruppi infiniti in realtà ha senso fare di più se permettiamo le rappresentazioni infinito dimensionali (su spazi di Hilbert, perché abbiamo bisogno del prodotto per far andare Maschke):
+	\begin{lemma}[Rappresentazioni irriducibili]
+		Ogni rappresentazione irriducibile di un gruppo compatto $G$ è di dimensione finita. 
+	\end{lemma}
+	\begin{proof}
+		Omessa.
+	\end{proof}
+	Dato che tutte le rappresentazioni irriducibili sono finito dimensionali allora ha ancora senso parlare di \textbf{carattere}, e continuano a valere tutte le proprietà che avevamo mostrato nel caso finito.
+	\begin{definition}[Prodotto hermitiano sui funzionali del gruppo]
+		Dato un gruppo compatto con misura di Haar, definiamo sullo spazio $F(G,\CC)$ un prodotto hermitiano, tale che
+		$$\langle\varphi,\psi \rangle_G:=\int_G\varphi(g)\overline{\psi(g)}\dif \mu(g)$$
+		e questo rende ortonormali i caratteri.
+	\end{definition}
+	Infine l'ultima cosa che dobbiamo generalizzare è l'algebra di gruppo: negli esercizi abbiamo visto che $\CC[G]$ e $F(G,\CC)$ erano canonicamente isomorfi, usiamo questo fatto per generalizzare il concetto di algebra di gruppo allora:
+	\begin{definition}[Algebra di gruppo]
+		Dato un gruppo compatto con misura di Haar, definiamo la sua \textit{algebra di gruppo} il sottoinsieme di $F(G,\CC)$ per cui abbiamo un prodotto ben definito, ovvero $L^2(G,\mu,\CC)$ con il prodotto di convoluzione. Far agire $G$ sull'algebra di gruppo ci dà nuovamente la rappresentazione regolare.
+	\end{definition}
+	\begin{proposition}[Decomposizione della rappresentazione regolare]
+		La rappresentazione regolare di un gruppo compatto con misura di Haar $G$ si decompone sempre come somma di Hilbert di rappresentazioni irriducibili, ognuna con molteplicità uguale alla sua dimensione.
+	\end{proposition}
+	
+	\subsection{Representations of $\SU_2$}
+	
+	Abbiamo visto che $\SU_2$ è compatto. Facendo un po' di conti vediamo che $\SU_2$ è formato dalle matrici della forma
+	$$\SU_2=\left\{\begin{pmatrix}
+		a & b \\
+		-\overline{b} & \overline{a}
+	\end{pmatrix}:a\overline{a}+b\overline{b}=1\right\}$$
+	abbiamo quindi meno di $4$ gradi di libertà, cioè possiamo immergerlo in $\RR^4$. Non solo, grazie alla condizione sul determinante possiamo scrivere
+	\begin{align*}
+		\SU_2& \inj \mathbb{S}^3 \\
+		\begin{pmatrix}
+			x_1+ix_2 & x_3 + i x_4 \\
+			-x_3+ix_4 & x_1 - i x_2
+		\end{pmatrix}&\mapsto (x_1,x_2,x_3,x_4)
+	\end{align*}
+	cioè $\SU_2$ è omeomorfo a $\mathbb{S}^3$. Un teorema dovuto a un sacco di gente dice che le uniche sfere $\mathbb{S}^n$ ad avere una struttura di gruppo topologico sono $\mathbb{S}^1$ ed $\mathbb{S}^3$. Non è difficile vedere inoltre che
+	$$Z\left(\SU_2\right)=\left\{\pm I\right\}.$$
+	\begin{proposition}[Classi di coniugio di $\SU_2$]
+		Due elementi $A,B\in \SU_2$ sono coniugati se e solo se hanno la stessa traccia. 
+	\end{proposition}
+	\begin{proof}
+		Se sono coniugati hanno chiaramente la stessa traccia. Viceversa se hanno la stessa traccia, dato che il polinomio caratteristico è sempre uguale a 
+		$$p(x)=X^2-2x_1X+1$$
+		abbiamo che avere la stessa traccia implica che hanno lo stesso polinomio caratteristico. D'altra parte dato che tutte le matrici unitarie sono normali saranno anche diagonalizzabili per il teorema spettrale, e quindi sia $A$ che $B$ si diagonalizzano alla stessa matrice, ovvero sono simili, che era la tesi.  
+	\end{proof}
+	Questo ci insegna che esiste un insieme di rappresentanti speciale delle classi di coniugio: le matrici diagonali della forma
+	$$T:=
+	\left\{\begin{pmatrix}
+		\lambda & 0 \\
+		0 & \overline{\lambda}
+	\end{pmatrix}:\lambda\in \CC\right\}\cong U_1.
+	$$
+	Come bonus questo ci dà un modo per visualizzare geometricamente le classi di coniugio di $\SU_2$: sono i sottoinsiemi di $\mathbb{S}^3$ con $x_1$ costante, ovvero sono delle sfere bidimensionali ottenute "affettando" la sfera tridimensionale.
+	\begin{proposition}[Rappresentazioni di $T$]
+		Data una rappresentazione $\rho:\SU_2\to\GL_n(\CC)$ abbiamo che
+		$$\rho_{\mid T}:T\to \GL_n(\CC)$$
+		è somma di rappresentazioni irriducibili monodimensionali, 
+		dove $T$ è il trasversale delle classi di coniugio formato dalle matrici diagonali.
+	\end{proposition}
+	\begin{proof}
+		Segue dal fatto che $T$ è abeliano.
+	\end{proof}
+	\begin{proposition}[Equazione di Cauchy]
+		Gli omomorfismi continui di gruppo $(\RR,+)\to(\RR,+)$ sono tutti e soli della forma 
+		$$x\mapsto cx$$
+		per qualche $c\in \RR$.
+	\end{proposition}
+	\begin{proof}
+		Sia $\psi:\RR\to\RR$ una funzione additiva e continua da $\RR$ in $\RR$, allora questa soddisfa la famosa equazione funzionale di Cauchy
+		$$f(x+y)=f(x)+f(y)$$
+		si dimostra facilmente per induzione che sui razionali questo corrisponde alle funzioni $f(x)=cx$, e per continuità questo dovrà valere anche sui reali.
+	\end{proof}
+	
 \end{document}

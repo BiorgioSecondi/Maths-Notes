@@ -2090,7 +2090,7 @@
 	$$
 	Insomma il teorema del differenziale composto giustifica tutti i conti che facevamo di solito in fisica quando facevamo cambi di variabili.
 	
-	\subsection{Teoremi di valor medio}
+	\subsection{Teoremi di valor medio e del differenziale totale}
 	
 	\begin{theorem}[Teorema del valor medio]
 		Sia $A\subseteq \RR^n$ una funzione $f:A\to\RR$ differenziabile, definito il segmento tra $x,y\in A$ come
@@ -2293,7 +2293,7 @@
 		$$D_iD_jf=D_jD_1f.$$
 	\end{theorem}
 	\begin{remark}
-		Se $f\in C^2$ allora $f$ e $\nabla f $sonon differenziabili (per il teorema del differenziale totale).
+		Se $f\in C^2$ allora $f$ e $\nabla f$ sono differenziabili (per il teorema del differenziale totale).
 	\end{remark}
 	\begin{definition}[Funzioni lisce]
 		Per ogni $k\in \NN$ e aperto $A\subseteq\RR^n$ definiamo l'insieme 
@@ -3171,6 +3171,143 @@
 		che sono reali, e linearmente indipendenti, e quindi abbiamo di nuovo finito. Rimane solo $\Delta=0$, in questo caso $\lambda=-\frac{a}{2}$ è una radice doppia e si ha
 		$$y_1(x)=e^{\lambda x} \qquad y_2(x)=xe^{\lambda x}$$
 		sono indipendenti e sono soluzioni dell'equazione, quindi abbiamo finito.
+	\end{proof}
+	Data una qualunque equazione $y''+ay'+by=f$ dunque, siamo in grado di risolvere l'omogenea: ci manca solo da trovare una soluzione della non omogenea. L'ingrediente che ci manca è quello della \textit{variazione delle costanti} ovvero
+	\begin{example}[Variazione delle costanti]
+		Risolviamo l'equazione
+		$$y''-y=\frac{2e^x}{e^x+1}.$$
+	\end{example}
+	\begin{proof}[Soluzione]
+		L'omogenea ha soluzioni della forma $c_1e^x+c_2e^{-x}$, facciamo variare le costanti e cerchiamo quindi soluzioni all'equazione originale della forma
+		$$y=c_1(x)e^x+c_2(x)e^x$$
+		calcolando la derivata prima abbiamo
+		$$y'=c_1'e^x+c_2'e^{-x}+c_1e^x-c_2e^{-x}$$
+		a questo punto imponiamo, più o meno arbitrariamente, che i termini con le derivate di $c_i$ siano complessivamente nulli, ovvero imponiamo
+		$$c_1'e^x+c_2'e^{-x}=0$$
+		in questo modo calcoliamo l'espressione
+		$$y''-y=c_1'e^x-c_2'e^{-x}+c_1e^x+c_2e^{-x}-c_1e^x-c_2e^{-x}=c_1'e^x-c_2'e^{-x}$$
+		una cancellazione molto conveniente. A questo punto abbiamo il sistema "lineare"
+		$$
+		\begin{cases}
+			c_1'e^x+c_2'e^{-x}=0 \\
+			c_1'e^x-c_2'e^{-x}=\frac{2e^x}{e^x+1}
+		\end{cases}
+		$$
+		che risulta facile da risolvere sommando e sottraendo. 
+	\end{proof}
+	\begin{example}[Equazioni lineari di alto ordine]
+		Risolviamo l'equazione
+		$$y'''+3y''+9y'-13y=0.$$
+	\end{example}
+	\begin{proof}[Soluzione]
+		Come sempre cerchiamo soluzioni del tipo $e^{\lambda x}$, notiamo che $\lambda$ deve soddisfare
+		$$\lambda^3+3\lambda^2+9\lambda-13=0$$
+		da cui abbiamo che una base dell'insieme delle soluzioni è costituito da $e^{\lambda_1x},e^{\lambda_2x},e^{\lambda_3x}$.
+	\end{proof}
+	Se avessimo avuto molteplicità più alte avremmo dovuto aggiungere delle $x$ davanti alle soluzioni, per esempio se avessimo avuto $(\lambda-2)^3$ avremmo avuto soluzioni
+	$$e^{2x}\quad xe^{2x}\quad x^2e^{2x}.$$
+	Perché questa cosa funziona? Dimostriamo il nostro primo teorema a riguardo
+	\begin{theorem}[Soluzioni di omogenee a coefficienti costanti]
+		Consideriamo un'equazione differenziale lineare a coefficienti costanti di ordine $n$ del tipo
+		$$\sum_{i=0}^n a_iy^{(i)}=0$$
+		con termine noto nullo. Lo spazio vettoriale delle soluzioni allora ha come base l'insieme delle funzioni del tipo
+		$$y_{ij}=x^je^{\lambda_ix}$$
+		con $\lambda_i$ soluzione dell'equazione
+		$$\sum_{i=0}^n a_ix^i=0$$ 
+		e $j$ un certo intero non negativo minore strettamente della molteplicità di $\lambda_i$ come zero di quell'equazione. 
+	\end{theorem}
+	Ma possiamo fare di meglio:
+	\begin{definition}[Matrice Wronskiana]
+		Consideriamo un'equazione differenziale lineare del tipo
+		$$\sum_{i=0}^n a_i(x)y^{(i)}=f(x).$$
+		Siano $y_1,\dots,y_n$ elementi di $S_0$, lo spazio delle soluzioni dell'omogenea. La \textit{matrice wronskiana} di questa equazione è la funzione a valori matrici
+		$$W(x):=
+		\begin{pmatrix}
+			y_1(x) & y_2(x) & \dots & y_n(x) \\
+			y_1'(x) & y_2'(x) & \dots & y_n'(x) \\
+			\vdots & \vdots & \ddots & \vdots \\
+			y_1^{(n)} & y_2^{(n)} & \dots & y_n^{(n)}(x) 
+		\end{pmatrix}.
+		$$
+	\end{definition}
+	\begin{proposition}[Invertibilità del Wronskiano]
+		Consideriamo un'equazione differenziale lineare del tipo
+		$$\sum_{i=0}^n a_i(x)y^{(i)}=f(x).$$
+		Siano $y_1,\dots,y_n$ elementi di $S_0$, lo spazio delle soluzioni dell'omogenea.
+		Sono equivalenti le seguenti condizioni
+		\begin{itemize}
+			\item[(a)] Un certo insieme di soluzioni $y_1,\dots,y_n$ di un'equazione lineare omogenea è linearmente dipendente.
+			\item[(b)] Per ogni $x\in I$ l'intervallo su cui è definito il problema di Cauchy abbiamo che $\det W(x)=0$.
+			\item[(c)] Esiste un $x_0\in I$ tale che $\det W(x)=0$.
+		\end{itemize}
+	\end{proposition}
+	\begin{proof}
+		Supponiamo che sia vero (a), allora abbiamo coefficienti non nulli tali che
+		$$\sum_{i=1}^n \lambda_iy_i=0$$
+		ma allora derivando questa cosa da entrambi i lati $n$ volte otteniamo $n$ equazioni, che mettendole a sistema ci danno la seguente equazione matriciale
+		$$
+		\begin{pmatrix}
+			y_1(x) & y_2(x) & \dots & y_n(x) \\
+			y_1'(x) & y_2'(x) & \dots & y_n'(x) \\
+			\vdots & \vdots & \ddots & \vdots \\
+			y_1^{(n)} & y_2^{(n)} & \dots & y_n^{(n)}(x) 
+		\end{pmatrix}
+		\begin{pmatrix}
+			\lambda_1 \\
+			\lambda_2 \\
+			\vdots \\
+			\lambda_n
+		\end{pmatrix}
+		=
+		\begin{pmatrix}
+			0 \\
+			0 \\
+			\vdots \\
+			0
+		\end{pmatrix}
+		$$
+		cioè $W(x)$ ha kernel non banale per tutti gli $x$, ovvero abbiamo sia la condizione (b) che la condizione (c). Supponiamo allora che valga (c), allora esisteranno $\lambda_i$ e $x_0$ tali che
+		$$W(x_0)\begin{pmatrix}
+			\lambda_1 \\
+			\lambda_2 \\
+			\vdots \\
+			\lambda_n
+		\end{pmatrix}=
+		\begin{pmatrix}
+			0 \\
+			0 \\
+			\vdots \\
+			0
+		\end{pmatrix}
+		$$
+		se chiamiamo allora 
+		$$z(x):=\lambda_1y_1(x)+\dots+\lambda_ny_n(x)\in S_0$$
+		abbiamo che $z'(x_0)=z''(x_0)=\dots=z^{(n)}(x_0)=0$. Ma allora $z$ è soluzione per il problema di Cauchy costituito dall'equazione omogenea con la condizione inziale $y(0)=0$, che ha soluzione $0$! Per unicità allora dobbiamo avere $z$ identicamente uguale a $0$, ovvero abbiamo trovato una combinazione lineare non banale degli $y_i$ che si annulla in tutti i punti: le $y_i$ sono linearmente dipendenti, come volevamo.
+	\end{proof}
+	Da questo possiamo finalmente mostrare
+	\begin{theorem}[Metodo della variazione delle costanti]
+		Supponiamo di avere una base $y_1,\dots,y_n$ di $S_0$, allora esisterà sempre una soluzione dell'equazione non omogenea associata, della forma
+		$$y_p=c_1(x)y_1(x)+\dots+c_n(x)y_n(x)$$
+		con $c_i(x)$ delle certe funzioni di $x$ tali che
+		$$
+		W(x)
+		\begin{pmatrix}
+			c_1'(x) \\
+			c_2'(x) \\
+			\vdots \\
+			c_n'(x)
+		\end{pmatrix}
+		=
+		\begin{pmatrix}
+			0 \\
+			0 \\
+			\vdots \\
+			f(x)
+		\end{pmatrix}.
+		$$
+	\end{theorem}
+	\begin{proof}
+		Dato che $y_i$ sono linearmente indipendenti abbiamo che $W(x)$ è invertibile per ogni $x\in I$, e dunque esisterà necessariamente il vettore delle $c_i'$ in funzione delle sole $y_i$ e $f(x)$, che poi possiamo integrare per trovare le $c_i$. Rimane 
 	\end{proof}
 	
 	\newpage
