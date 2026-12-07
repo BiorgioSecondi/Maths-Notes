@@ -2222,7 +2222,7 @@
 		La caratteristica di un campo è sempre o infinita o prima.
 	\end{proposition}
 	\begin{proof}
-		contenuto...
+		Se la caratteristica è finita dobbiamo avere che
 	\end{proof}
 	Possiamo sicuramente costruire campi con potenza di un primo $p$ per ogni $p$, basti pensare al noto fatto che, dato un qualunque campo $F$, definendo
 	$$E:=\faktor{F[x]}{(f(x))}$$
@@ -2346,7 +2346,7 @@
 		ma allora anche $\alpha^2$ e $\alpha^4$ sono radici, ma dato che
 	\end{proof}
 	
-	\subsection{Il lemma di Hensel}
+	\subsection{Derivate formali e campi finiti}
 	
 	\begin{lemma}[Estensione della coprimalità]
 		Siano $f_1(x),f_2(x)\in F[x]$ e sia $E$ un'estensione di $F$. Se $f_1(x)$ e $f_2(x)$ sono coprimi in $F[x]$ allora sono coprimi anche in $E[x]$.
@@ -2427,6 +2427,63 @@
 	ma dato che sia $g_1$ che $g_2$ hanno grado minore o uguale di $n$ abbiamo che $g_1(x)+g_2(x)$ deve essere il polinomio identicamente nullo, ovvero
 	$$f(x)=-[g_1(x)]^2$$
 	ma allora il coefficiente direttore del lato sinistro è $1$, e quello del lato destro è negativo, e dunque abbiamo un assurdo.
+	\begin{proposition}[Le radici di un polinomio irriducibile non si possono separare]
+		Sia $f(x)\in F[x]$ un polinomio irriducibile di grado $r$ sul campo con $p$ elementi $F$. Se $E=F(\alpha)$, dove $\alpha$ è una radice di $f$, allora $E$ contiene tutte le radici di $f(x)$ e $f(x)$ divide $x^{p^r}-x$.
+	\end{proposition}
+	\begin{proof}
+		Dato che $f$ è irriducibile abbiamo $\abs{E:F}=r$, perché $f$ è il polinomio minimo. Questo vuol dire che $\abs{E}=p^r$, cioè $E$ è l'insieme delle radici di $x^{p^r}-x$. In particolare abbiamo che $\alpha$ è una radice in comune tra $x^{p^r}-x$, e quindi dato che $f$ è irriducibile in $E[x]$ dobbiamo avere che $f\mid x^{p^r}-x$. 
+	\end{proof}
+	In realtà possiamo mostrare di più:
+	\begin{proposition}[Appartenenza di $f$ al campo con $p^n$ elementi]
+		Su un campo $F$ con $p$ elementi, se $f\in F[x]$ è irriducibile di grado $r$ abbiamo che
+		$$f\mid x^{p^n}-x \iff r\mid n$$
+	\end{proposition}
+	\begin{proof}
+		Consideriamo $E$ il campo con $p^n$ elementi. Se $f\mid x^{p^n}-a$ allora abbiamo
+		$$\abs{E:F(\alpha)}\abs{F(\alpha):F}=\abs{E:F}$$
+		ma dato che il grado della terza estensione è $n$ e il grado della seconda è $r$ dobbiamo avere $r\mid n$. Il viceversa è un conto:
+		
+	\end{proof}
+	\begin{corollary}[Fattorizzare il polinomio minimo del campo con $p^n$ elementi]
+		Per ogni $n\in\NN$ abbiamo che la seguente uguaglianza vale in $\mathbb{F}_p[x]$:
+		$$x^{p^n}-x=\prod_{\deg f \mid n}f(x)$$
+		dove i polinomi di $f$ sono tutti irriducibili.
+	\end{corollary}
+	\begin{exercise}
+		Quanti sono i polinomi irriducibili di terzo grado a coefficienti in $\faktor{\ZZ}{p\ZZ}$?
+	\end{exercise}
+	\begin{proof}[Soluzione]
+		Fattorizziamo il polinomio $x^{p^3}-x$ in irriducibili. Per quanto mostrato sopra gli unici polinomi irriducibili che appariranno sono esattamente quelli di grado $3$ e quelli di grado $1$. Questi sono \textbf{tutti}, quindi ci basta contare i fattori che appaiono qui. I polinomi irriducibili di grado $1$ in $\mathbb{F}_p$ sono facili da contare, ovvero denotato con $\Omega$ l'insieme che stiamo cercando abbiamo
+		$$x^{p^3}-x=\prod_{i\le p}(x-i)\prod_{f\in \Omega}f$$
+		da cui concludiamo eguagliando i gradi che 
+		$$\abs{\Omega}=\frac{p^3-p}{3}$$
+		come volevamo.
+	\end{proof}
+	\begin{exercise}
+		Calcolare il campo di spezzamento di $\Phi_{18}(x)=x^6-x^3+1$ in $\FF_p$.
+	\end{exercise}
+	\begin{proof}
+		Dato che le radici di $\Phi_{18}$ generano l'insieme delle radici di $x^{18}-1$ il campo di spezzamento di $\Phi_{18}$ deve essere lo stesso di quello di $x^{18}-1$. Sicuramente il campo di spezzamento $E$ che stiamo cercando avrà cardinalità $p^n$, e vogliamo che contenga un elemento di ordine $18$, quindi condizione necessaria e sufficiente affinché avvenga ciò è che $E^\times$ sia divisibile per $18$, ovvero vogliamo trovare il più piccolo $n$ tale che
+		$$18\mid p^n-1$$
+		cioè stiamo cercando $\ordine{18}{p}$. Da qui dobbiamo fare un bel po' di casi, e fare un bel po' di conti, però a parte questo abbiamo finito.
+	\end{proof}
+	\begin{exercise}
+		Supponiamo che $f\in \FF_p[x]$. Prendiamo $\alpha\le \beta$, supponiamo che $f$ sia riducibile nel campo con $p^\alpha$ elementi, è vero che $f$ è riducibile anche nel campo con $p^\beta$ elementi?
+	\end{exercise}
+	\begin{proof}[Soluzione]
+		No, infatti $x^2+1$ è riducibile in $\FF_9$ ma non in $\FF_{27}$, infatti il sottogruppo moltiplicativo di $\FF_9$ è $C_8$, ovvero esistono due elementi di ordine $4$, che spezzano il polinomio sopra. D'altra parte su $\FF_{27}$ il sottogruppo moltiplicativo è $C_{26}\cong C_2\times C_{13}$ che non ha elementi di ordine $4$. 
+	\end{proof}
+	\begin{exercise}
+		Prendiamo un $E\ge F$ un'estensione algebrica di $F$, ovvero un'estensione che abbia solo elementi algebrici su $F$. Dimostrare che se $u$ è algebrico su $E$ allora è anche algebrico su $F$.
+	\end{exercise}
+	\begin{proof}[Soluzione]
+		Preso un $u$ algebrico su $E$ esisterà un 
+		$$x^n+a_{n-1}x^{n-1}+\dots+a_0=f(x)\in E[x]$$
+		tale che $f(u)=0$. Introducendo allora $K:=F\left(a_0,a_1,\dots,a_{n-1}\right)$ abbiamo chiaramente $E\ge K \ge F$, e allora dato che $u$ è algebrico anche su $K$ abbiamo
+		$$\abs{K(u):F}=\abs{K(u):K}\abs{K:F}$$
+		ma dato che tutti i gradi a sinistra sono finiti, lo sarà anche il grado a destra, da cui otteniamo che $u$ è algebrico in $F$.
+	\end{proof}
+	
 	
 	
 \end{document}

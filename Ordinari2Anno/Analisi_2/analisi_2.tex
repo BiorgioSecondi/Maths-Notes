@@ -1909,7 +1909,7 @@
 		dove il limite va inteso in $\RR^n$ (le due definizione sono equivalenti per quanto mostrato sui limiti in $\RR^m$ in generale).
 	\end{definition}
 	\begin{definition}[Matrice Jacobiana]
-		La \textit{matrice Jacobiana} di $f$ in $x$ è 
+		La \textit{matrice Jacobiana} di $f:\RR^n\to\RR^n$ in $x$ è 
 		$$Jf(x):=J_f(x):=\begin{pmatrix}
 			\frac{\partial f_1}{\partial x_1}(x) & \frac{\partial f_1}{\partial x_2}(x) & \dots & \frac{\partial f_1}{\partial x_n}(x) \\
 			\frac{\partial f_2}{\partial x_1}(x) & \frac{\partial f_2}{\partial x_2}(x) & \dots & \frac{\partial f_2}{\partial x_n}(x) \\
@@ -3307,9 +3307,46 @@
 		$$
 	\end{theorem}
 	\begin{proof}
-		Dato che $y_i$ sono linearmente indipendenti abbiamo che $W(x)$ è invertibile per ogni $x\in I$, e dunque esisterà necessariamente il vettore delle $c_i'$ in funzione delle sole $y_i$ e $f(x)$, che poi possiamo integrare per trovare le $c_i$. Rimane 
+		Dato che $y_i$ sono linearmente indipendenti abbiamo che $W(x)$ è invertibile per ogni $x\in I$, e dunque esisterà necessariamente il vettore delle $c_i'$ in funzione delle sole $y_i$ e $f(x)$, che poi possiamo integrare per trovare le $c_i$. Rimane da mostrare che 
+	\end{proof}
+	\begin{example}[Equazione di Eulero]
+		Risolviamo l'equazione
+		$$x^2y''+xy'-y=0.$$
+	\end{example}
+	\begin{proof}[Soluzione]
+		Cerchiamo soluzioni della forma $x^\alpha$. Abbiamo
+		$$x^\alpha\left(\alpha(\alpha-1)+\alpha-1\right)=0$$
+		e quindi $\alpha=\pm 1$. Da questo possiamo risolvere per variazione delle costanti. Un altro modo era tramite la sostituzione $y=z(e^t)$.
 	\end{proof}
 	
+	\subsection{Dipendenza continua dai dati iniziali}
+	
+	Supponiamo di avere un problema di Cauchy
+	$$
+	\begin{cases}
+		y'(x)=f\left(x,y(x)\right) \\
+		y(x_0)=y_0
+	\end{cases}
+	$$
+	vogliamo capire se e quando è vero che, facendo varia di poco la condizione iniziale $(x_0,y_0)$ allora anche la soluzione in quel punto $y$ cambia di poco. Perché questo abbia senso dobbiamo avere almeno unicità locale delle soluzioni, quindi mettiamoci nelle ipotesi di Cauchy Lipschitz. Denotiamo con $y_{x_0,y_0}$ la soluzione con dati iniziali $(x_0,y_0)$ 
+	\begin{theorem}[Kamke]
+		Sotto le ipotesi di Cauchy Lipschitz si ha che 
+		$$\lim_{(\xi,\eta)\to(x_0,y_0)}\max_{x\in I}\abs{y_{\xi,\eta}(x)-y_{x_0,y_0}(x)}=0$$
+		ovvero $y_{\xi,\eta}\to y_{x_0,y_0}$ uniformemente.
+	\end{theorem}
+	\begin{definition}[Flusso di un'equazione vettoriale]
+		Definiamo il \textit{flusso} di un'equazione differenziale ordinaria come la quantità $\Phi:I\times I\times B_r(x_0,y_0)\to \Omega$ tale che
+		$$\Phi(x,\xi,\eta):=y_{\xi,\eta}(x)$$
+		questo si può vedere come la divergenza di $f$ nel punto $x$.
+	\end{definition}
+	Da kamke segue che
+	\begin{proposition}
+		Per ogni problema di Cauchy $y'=f(x,y)$ il flusso del campo vettoriale $\Phi(x,\xi,\eta)$ è continuo.
+	\end{proposition}
+	\begin{proof}
+		Segue da kamke in qualche modo che non mi interessa.
+	\end{proof}
+	In realtà si può fare molto di meglio: abbiamo che se $f$ è $C^k$ allora anche il flusso $\Phi$ è $C^k$.
 	\newpage
 	
 	\part{Modulo B}

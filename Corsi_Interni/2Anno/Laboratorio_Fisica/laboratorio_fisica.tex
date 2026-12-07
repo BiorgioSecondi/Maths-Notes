@@ -120,11 +120,27 @@
 	\subtitle{Giampaolo Mistura - SGSS}
 	\date{Gennaio - Marzo 2026}
 	
-	
 	\maketitle
 	
 	\tableofcontents
 	
 	\newpage
+	
+	\section{Introduzione}
+	Cos'è un fluido? Possiamo usare lo stress di taglio e il tasso di taglio per misurarlo: applichiamo una forza $F$ su un piano del nostro corpo. Sia $\hat{y}$ il versore normale al piano del corpo che stiamo considerando, allora
+	$$\tau_{xy}:=\frac{F_x}{A}$$
+	è definito come lo \textit{stress} della forza $F$ in direzione $x$ sulla faccia $A$. L'altra quantità importante è lo \textit{shear rate} ovvero
+	$$\dot{\theta}:=\frac{\abs{v}}{h}$$
+	dove $h$ è l'altezza del corpo considerato a quel momento (la formula viene essenzialmente dalla trigonometria).
+	\begin{definition}[Classificazione di alcuni corpi]
+		Un corpo in cui lo shear rate è sempre nullo si dice \textit{corpo rigido}. Un \textit{fluido newtoniano} è un corpo che soddisfa
+		$$\mu=\frac{\tau_{xy}}{\dot{\theta}}$$
+		dove $\mu$ è una certa costante di proporzionalità che dipende dal corpo, detta \textit{viscosità}.
+	\end{definition} 
+	Chiaro è che nel mondo reale non esistono corpi rigidi o fluidi newtoniani, ma sono una buona prima approssimazione. I fluidi non newtoniani sono caratterizzati principalmente da due comportamenti:
+	\begin{description}
+		\item[Shear thinning:] All'aumentare dello stress il coefficiente di proporzionalità diminuisce: il fluido diventa più Water-like.
+		\item[Shear thickening:] All'aumentare dello stress il coefficiente di proporzionalità aumenta: il fluido diventa più solid-like. 
+	\end{description}
 	
 \end{document}
