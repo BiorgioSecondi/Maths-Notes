@@ -917,8 +917,8 @@
 	dove $T$ è un certo trasversale di $H$, allora per ogni $f\in \text{Ind}_H^GW$ ci basta conoscere $f(g)$ per ogni $g\in T$ (oltre all'azione su $H$) per determinare univocamente $f$. Un altro modo per determinare univocamente $f$ è prendere una certa base $(w_j)_{j\in I}$ di $W$, se indicizziamo allora gli elementi del trasversale come $(g_i)_{i\in I}$ definiamo
 	$$f_{ij}(g):=
 	\begin{cases}
-		0 & \text{se $g\in Hg_i$} \\
-		h\circ w_j & \text{se $g=hg_i$ per qualche $h\in H$}
+		0 & \text{se $g\not\in Hg_i$} \\
+		\rho_W(h) w_j & \text{se $g=hg_i$ per qualche $h\in H$}
 	\end{cases}
 	$$
 	allora queste funzioni costituiscono una \textbf{base} di $\text{Ind}_H^G(W)$, da cui troviamo che
@@ -949,7 +949,7 @@
 	$$hxgx^{-1}h^{-1}\in H \iff xgx^{-1}\in H$$
 	e in questo caso sì il carattere rimane invariante, perché stiamo coniugando dentro ad $H$. Ma visto che, al variare di $h$ e $x$ il prodotto $hx$ assume tutti i valori di $G$ abbiamo propri
 	\begin{theorem}[Formula di MacKay II]
-		Per $G$ finito e $H\le G$ abbiamo
+		Per $G$ finito e $H\le G$ abbiamo che, se $k$ è un campo well-behaved allora
 		$$\text{Ind}_H^G\chi_W(g)=\frac{1}{\abs{H}}\sum_{l\in G:lgl^{-1}\in H}\chi_W\left(lgl^{-1}\right)$$
 	\end{theorem}
 	\begin{proof}

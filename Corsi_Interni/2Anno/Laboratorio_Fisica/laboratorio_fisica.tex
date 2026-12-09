@@ -127,6 +127,9 @@
 	\newpage
 	
 	\section{Introduzione}
+	
+	\subsection{Viscosità}
+	
 	Cos'è un fluido? Possiamo usare lo stress di taglio e il tasso di taglio per misurarlo: applichiamo una forza $F$ su un piano del nostro corpo. Sia $\hat{y}$ il versore normale al piano del corpo che stiamo considerando, allora
 	$$\tau_{xy}:=\frac{F_x}{A}$$
 	è definito come lo \textit{stress} della forza $F$ in direzione $x$ sulla faccia $A$. L'altra quantità importante è lo \textit{shear rate} ovvero
@@ -143,4 +146,38 @@
 		\item[Shear thickening:] All'aumentare dello stress il coefficiente di proporzionalità aumenta: il fluido diventa più solid-like. 
 	\end{description}
 	
+	\subsection{Tensione superficiale}
+	
+	\begin{definition}[Angolo di contatto]
+		Depositando una goccia di liquido su una certa interfaccia, l'angolo che fa la superficie alla base della goccia con l'interfaccia si dice \textit{angolo di contatto}. Un'interfaccia con grande angolo di contatto si dice \textit{idrofoba} rispetto a quel liquido, viceversa con angolo di contatto piccolo si parla di interfaccia \textit{idrofila}. 
+	\end{definition}
+	\begin{definition}[Tensione superficiale]
+		Dato un liquido che forma una certa superficie libera, normalmente l'energia di una molecola sulla superficie è più alta di quella all'interno del liquido. Chiamata $U_\text{sup}$ l'energia di una molecola in superficie, se $a$ è la dimensione caratteristica di tale molecola allora definiamo la \textit{tensione superficiale} come
+		$$\gamma:=\frac{U_\text{sup}}{a^2}$$
+		e da questo dunque segue che il lavoro necessario per creare una superficie $\dif A$ corrisponde a 
+		$$\dif W=-\gamma \dif A.$$
+	\end{definition}
+	La tensione superficiale è la causa di un sacco di fenomeni divertenti che conosciamo sin da quando siamo piccoli. Per esempio sappiamo che aprendo poco un rubinetto il getto tende ad uscire discontinuo e a gocce più che continuo in un unica colonna d'acqua. Questo si giustifica Notando che un cilindro ha volume e superficie pari a
+	$$\Omega = \pi R^2L \qquad S_{\text{cil}}=2\pi RL$$
+	viceversa se spezziamo questo in $N$ goccioline di raggio $r$, dato che la massa è sempre la stessa dobbiamo avere
+	$$N=\frac{\pi R^2L}{\frac{4}{3}\pi r^3} \qquad S_{N}=N4\pi r^3$$
+	e dunque notiamo che 
+	$$\frac{S_N}{S_{\text{cil}}}=\frac{3R}{2r}<1$$
+	in quanto $\frac{3}{2}R<r$. Per quantificare la curvatura in un menisco ci serve
+	\begin{definition}[Curvatura]
+		Data una superficie con versore normale uscente $\hat{n}$ definiamo la \textit{curvatura} in quel punto come
+		$$C:=\frac{1}{R'}+\frac{1}{R''}$$
+		dove $R'$ ed $R''$ sono due raggi di curvatura rispetto a due versori ortogonali appartenenti al complemento ortogonale di $\hat{n}$.
+	\end{definition}
+	\begin{fact}[Equazione di Laplace]
+		La differenza di pressione $\Delta P$ tra l'interno e l'esterno di un liquido con tensione superficiale $\gamma$, se $C$ è la curvatura in un punto vicino dell'interfaccia vale 
+		$$\Delta P=\gamma C$$ 
+		questa è detta \textit{equazione di Laplace}.
+	\end{fact}
+	\begin{definition}[Lunghezza capillare]
+		Per un certo liquido definiamo la \textit{lunghezza capillare} come
+		$$\ell_c:=\sqrt{\frac{\gamma}{\rho g}}$$
+		questa è la "lunghezza caratteristica" sotto la quale la forza gravitazionale di una goccia con quella dimensione è vinta dalla tensione superficiale. Ai fatti quindi questo significa che un goccia con dimensione inferiore a quella della lunghezza capillare assumerà una forma simile a quella che assumerebbe in gravità $0$, ovvero sarà circa sferica.
+	\end{definition}
+	Per l'acqua la lunghezza capillare è circa $2\UDiMisura{mm}$.
 \end{document}

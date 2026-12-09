@@ -2484,6 +2484,35 @@
 		ma dato che tutti i gradi a sinistra sono finiti, lo sarà anche il grado a destra, da cui otteniamo che $u$ è algebrico in $F$.
 	\end{proof}
 	
+	\subsubsection{Tutti i polinomi ciclotomici sono irriducibili}
+	
+	\begin{theorem}[I polinomi ciclotomici sono irriducibili]
+		Ogni polinomio ciclotomico $\Phi_n(x)$ è irriducibile in $\QQ[x]$.
+	\end{theorem}
+	\begin{proof}
+		Supponiamo che esistano due polinomi $h,k\in \ZZ[x]$ tali che
+		$$\Phi_n(x)=h(x)k(x)$$
+		con $h$ irriducibile. Sia $\alpha$ una radice di $h(x)$, allora questa sarà primitiva di ordine $n$. Prendiamo un primo $p$, coprimo con $n$. Allora abbiamo
+		$$\abs{\alpha}=\abs{\alpha^p}=n$$
+		ovvero $\Phi_n(\alpha^p)=0$, perché questa è ancora una radice primitiva di $n$.
+		\begin{claim}
+			$\alpha^p$ è una radice di $h$.
+		\end{claim}
+		\begin{subproof}[Sottodimostrazione]
+			Supponiamo per assurdo che $\alpha^p$ sia una radice di $k$. Ma allora abbiamo che $k(x^p)$ e $h(x)$ hanno la radice $\alpha$ in comune, cioè dato che $h$ è irriducibile dobbiamo avere
+			$$h(x)\mid k(x^p)$$
+			ma questo vuol dire che esiste un $g\in \ZZ[x]$ tale che 
+			$$k(x^p)=h(x)g(x)$$
+			d'altra parte modulo $p$, per il freshman's dream abbiamo sempre
+			$$k(x^p)=\left[k(x)\right]^p$$
+			cioè modulo $p$ $\alpha$ è una radice anche di $k$! Quindi modulo $p$ abbiamo
+			$$\Phi_n(x)\equiv h(x)k(x)$$
+			cioè $\Phi_n$ ha una radice doppia! Ma questo è assurdo, perché modulo $p$ il polinomio $x^n-1$ non ha radici doppie, infatti per il criterio della derivata dovremmo avere
+			$$(nx^{n-1},x^n-1)\ne 1$$
+			il che è falso perché $n$ è coprimo con $p$. Dunque $\alpha^p$ può essere solo una radice di $h$.
+		\end{subproof}
+		Da questo chiudiamo facilmente, infatti se $\alpha$ è radice di $h$ allora anche per ogni $m\in\NN$ coprimo con $n$ abbiamo che anche $\alpha^m$ è una radice di $h$. Dato che tutte le radici primitive si scrivono come $\alpha^m$ per qualche $m$ coprimo con $n$ abbiamo che $h$ ha tutte le radici di $\Phi$, e quindi abbiamo finito.
+	\end{proof}
 	
 	
 \end{document}
