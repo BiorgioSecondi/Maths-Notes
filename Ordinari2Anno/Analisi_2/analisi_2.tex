@@ -3349,6 +3349,109 @@
 	In realtà si può fare molto di meglio: abbiamo che se $f$ è $C^k$ allora anche il flusso $\Phi$ è $C^k$.
 	\newpage
 	
+	\section{Invertibilità Locale}
+	
+	L'osservazione da cui nasce il teorema di invertbilità locale è circa la seguente: consideriamo $A\in M^{n\times n}$ e $f$ una funzione affine $f:\RR^n\to\RR^n$ della forma
+	$$f(x)=Ax+b$$
+	allora $f$ è invertibile se e solo se $\det A\ne 0$ e $A$ in questo caso coincide proprio con la Jacobiana di $f$. Generalizzando, se $f$ è differenziabile in $x_0$ allora 
+	$$f(x_0+h)\approx f(x_0)+J_f(x_0)h$$
+	e ci chiediamo, sarà vero che se $\det J_f\ne 0$ allora $f$ è invertibile? (almeno localmente?) In generale no:
+	\begin{example}[Una funzione non invertibile localmente]
+		Consideriamo la funzione
+		$$f(x):=x+x^2\sin \frac{1}{x}$$
+		e tale che $f(0)=0$. Allora la derivata in $0$ è $1$, e quindi la Jacobiana è invertibile in $0$. Tuttavia chiaramente $f$ non è invertibile in un intorno di $0$.
+	\end{example}
+	Il problema di questa cosa è che la derivata che abbia preso non era continua. 
+	
+	\subsection{Teorema di Invertibilità locale}
+	\begin{definition}[Mappa aperta]
+		Una funzione $f:\Omega\to \RR^n$ si dice \textit{aperta} se manda aperti in aperti.
+	\end{definition}
+	\begin{definition}[Diffeomorfismo e omeomorfismo]
+		Sia $A\subseteq\RR^n$ aperto e $k\ge 1$ un intero, allora una $f\in C^k(A,\RR^n)$ si dice un \textit{diffeomorfismo di classe $C^k$} se soddisfa le seguenti:
+		\begin{itemize}
+			\item \'E iniettiva (cioè è invertibile se la restringiamo alla sua immagine).
+			\item L'immagine $f(A)$ è un aperto.
+			\item L'inversa $f^{-1}:f(A)\to A$ è di classe $C^k$.
+		\end{itemize}
+		Se $k=0$ allora $f$ si dice un \textit{omeomorfismo}.
+	\end{definition}
+	\begin{definition}[Omeomorfismo topologico]
+		Dati due spazi topologici $A$ e $B$, una funzione $f:A\to B$ si dice un \textit{omeomorfismo} se è continua biettiva e con inversa continua.
+	\end{definition}
+	\begin{remark}
+		Il fatto che $f$ abbia inversa continua è sufficiente per dire che $f^{-1}$ è continua, ovvero per ogni aperto $E\subseteq A$ abbiamo che $(f^{-1})^{-1}(E)=f(E)$ è aperto, \textit{attenzione, in $f(A)$, non in $\RR^n$}. La condizione $2$ in questo caso è necessaria perché se $f(A)$ non fosse aperto potremmo avere che $f(E)$ è aperto in $f(A)$, ma non in $\RR^n$.
+	\end{remark}
+	\begin{definition}[Diffeomorfismo locale]
+		Sia $A\subseteq\RR^n$ un aperto, e sia $k\ge 1$ un intero. Una funzione $f\in C^k(A,\RR^n)$ si dice \textit{diffeomorfismo locale di classe $C^k$} se:
+		\begin{itemize}
+			\item $f$ è aperta.
+			\item Per ogni $x\in A$ esiste un $\delta>0$ tale che $f_{\mid B(x,\delta)}$ è un diffeomorfismo di classe $C^k$.
+		\end{itemize}
+	\end{definition}
+	\begin{theorem}[Invertibilità locale]
+		Sia $A\subseteq\RR^n$ un aperto e $f\in C^k(A,\RR^n)$, allora sono equivalenti le seguenti due affermazioni:
+		\begin{itemize}
+			\item $f$ è un diffeomorfismo locale di classe $C^k$.
+			\item Per ogni $x_0\in A$ abbiamo che $\det J_f(x_0)\ne 0$.
+		\end{itemize}
+	\end{theorem}
+	\begin{example}[Una funzione che è un diffeomorfismo locale e non globale]
+		Il teorema purtroppo non si può migliorare dicendo che il diffeomorfismo può essere globale, prendiamo ad esempio la funzione
+		$$f(x,y)=(e^x\cos y,e^y\sin y)$$
+		ovvero $z\mapsto e^z$ nel piano complesso. Allora la Jacobiana di questa roba è invertibile ovunque, ma d'altra parte questa funzione è periodica con periodo $2\pi$ e quindi non è globalmente invertibile.
+	\end{example}
+	\begin{proof}
+		Un verso è molto facile da mostrare: se $f$ è un diffeomorfismo locale di classe $C^k$ allora per ogni $x_0$ abbiamo che esiste un $\delta>0$ tale che $f_{\mid B(x_0,\delta)}$ è un diffeomorfismo ma allora in quella palla abbiamo
+		$$f^{-1}(f(x))=x$$
+		e quindi prendendo la jacobiana da entrambi i lati
+		$$J_{f^-1}(f(x))J_f(x)=I_n$$
+		ovvero $J_f(x)\ne 0$ per ogni $x$ nella palla, che è la tesi. Il verso opposto è quello difficile. Prendiamo un $x_0\in A$ e fissiamo un $\varepsilon>0$ tale che $B(x_0,2\varepsilon)\subseteq A$.
+		\begin{description}
+			\item[(Passo 1)] Dimostriamo che esiste un $\delta>0$ tale che $B(f(x_0),\delta)\subseteq f\left(B(x_0,2\varepsilon)\right)$
+			da cio seguirà che $f$ è aperta. Per dimostrare ciò abbiamo bisogno di dimostrare che esiste un $\delta>0$ tale che per ogni $y\in B(f(x_0),\delta)$ esiste un $x\in B(x_0,2\varepsilon)$ tale che $f(x)=y$. Chiamiamo $T$ il differenziale $\dif f(x_0)$. Definiamo allora, fissato $y$, la funzione
+			$$K(x):=x-T^{-1}(f(x)-y)$$
+			usiamo di nuovo Banach-Caccioppoli, se troviamo un $\delta>0$ tale che per ogni $y\in B(f(x_0),\delta)$ la funzione $K$ sia una contrazione da $\overline{B(x_0,\varepsilon)}$ in sè stessa, abbiamo trovato proprio che $f(x)=y$.
+			\begin{description}
+				\item[(Passo 1a)] Mostriamo che $K$ manda $\overline{B(x_0,\varepsilon)}$ in sè: definiamo
+				$$g(x):=x-T^{-1}(f(x))=K(x)-T^{-1}(x)$$
+				ma allora notiamo che differenziando entrambi i lati abbiamo in $x_0$ che
+				$$\dif g(x_0)=I-T^{-1}\circ \dif f(x_0)=0.$$
+				Il fatto che $g$ sia in $C^1$ allora $\abs{\abs{\dif g(x)}}\le \half$ come operatore per ogni $x\in B(x_0,\varepsilon)$, infatti
+				$$\abs{\abs{\dif g(x)(v)}}=\abs{\abs{\left(\sum_i \frac{\partial g_1}{\partial x_i}(x)v_i,\dots,\sum_i \frac{\partial g_n}{\partial x_i}(x)v_i\right)}}$$
+				e quindi dato che le derivate parziali sono continue (qui si usa il fatto che $f$ è $C^1$), prendendo $\varepsilon$ sufficientemente piccolo queste diventano sufficientemente piccole, possiamo applicare la disuguaglianza triangolare, e abbiamo proprio la disuguaglianza che cerchiamo. Allora abbiamo
+				$$\abs{K(x)-x_0}\le\abs{g(x)-g(x_0)}+\abs{T^{-1}(f(x_0))-y}$$ 
+				ma allora per il teorema del valor medio esisterà un $z\in [x_0,x]\subseteq \overline{B(x_0,\varepsilon)}$ tale che
+				$$\abs{g(x)-g(x_0)}\le \abs{\abs{\dif g(z)}}\abs{x-x_0}$$
+				e quindi usando questa disuguaglianza e la stima operatoriale trovata sopra abbiamo finito.
+				\item[(Passo 1b)] Analogo a sopra essenzialmente, abbiamo
+				$$\abs{K(x_0)-K(x)}=\abs{g(x_0)-g(x)}\le \abs{\abs{\dif g(\xi)}}\abs{x-x_0}$$
+				e concludiamo nuovamente per la disuguaglianza operatoriale.
+			\end{description} 
+			\item[(Passo 2)] Mostriamo che esiste un $M>0$ tale che
+			$$\abs{f(x)-f(x')}\ge M\abs{x-x'}$$
+			per ogni $x,x'\in B(x_0,\varepsilon)$. In particolare questo vuol dire che $f$ è iniettiva, e la sua inversa è continua, anzi, Lipschitziana. Abbiamo allora
+			$$\abs{x-x'}\le \abs{g(x)-g(x')}+\abs{\abs{T^{-1}}}\abs{f(x)-f(x')}\le \half \abs{x-x'}+\abs{\abs{T^{-1}}}\abs{f(x)-f(x')}$$
+			che rigirandola ci dà proprio la tesi.
+			\item[(Passo 3)] Dimostriamo finalmente che $f^{-1}:f(B(x_0,\varepsilon))\to B(x_0,\varepsilon)$ è differenziabile di classe $C^k$. Sappiamo che 
+			$$f(x)-f(x_0)=\dif f(x_0)\left(x-x_0\right)+R_{x_0}(x)$$
+			dove $R_{x_0}(x)$ è il solito $o$-piccolo di $\abs{x-x_0}$. Ma allora spostando tutto a destra e applicando l'inverso del differenziale (che esiste perché la jacobiana è invertibile!) abbiamo
+			$$x-x_0=\dif f(x_0)^{-1}\left[y-y_0-R_{x_0}(x)\right]$$
+			dove $f(x_0)=y_0$ e $f(x)=y$. Rigirando ancora quell'espressione abbiamo
+			$$f^{-1}(y)-f^{-1}(y_0)=\dif f(x_0)^{-1}\left(y-y_0\right)-\dif f(x_0)^{-1}(R_{x_0}(x))$$
+			ma allora se dimostrassimo che quel termine alla fine è $o(\abs{y-y_0})$ avremmo proprio che la trasformazione lineare $\dif f(x_0)^{-1}$ è il differenziale di $f^{-1}$, ovvero $f$ è differenziabile una volta e in particolare si ha
+			$$J_{f^{-1}}(y)=\left(Jf\right)^{-1}(f^{-1}(y))$$
+			rimane solo da mostrare allora che quello è un $o$-piccolo, ovvero
+			$$\frac{\abs{\left(\dif f(x_0)^{-1}\left(R_{x_0}(f^{-1}(y))\right)\right)}}{\abs{y-y_0}}\le \abs{\abs{\dif f(x_0)^{{-1}}}}\frac{\abs{R_{x_0}(x)}}{\abs{x-x_0}}\frac{\abs{f^{-1}(y)-f^{-1}(y_0)}}{\abs{y-y_0}}$$
+			e il primo termine è una costante, il secondo termine va a zero per definizione di $R$ e il terzo termine è boundato da $1/M$ per quanto fatto al passo $2$. Allora abbiamo mostrato che 
+			$$J_{f^{-1}}(y)=$$
+		\end{description}
+	\end{proof}
+	
+	
+	
+	\newpage
+	
 	\part{Modulo B}
 	
 \end{document}

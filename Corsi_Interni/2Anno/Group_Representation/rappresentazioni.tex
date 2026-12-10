@@ -1541,16 +1541,118 @@
 	Se i paralleli allora sono le classi di coniugio, cosa sono i meridiani? Beh sono \textbf{i coniugati di $T$}. Se vogliamo studiare le rappresentazioni di $T$ abbiamo che 
 	$$U_1\cong T\to \GL_1(\CC)\cong \CC^*$$
 	e introducendo un prodotto hermitiano su $\CC$ abbiamo praticamente che $\CC^*$ è isomorfo a $U_1$. Stiamo dicendo in pratica che quello che ci interessa sono gli endomorfismi di $\text{U}_1$.
+	\begin{proposition*}[Endomorfismi di $\text{U}_1$]
+		Tutti e soli gli endomorfismo di $\text{U}_1$ sono della forma
+		$$x \mapsto x^n$$
+		per qualche $n\in\ZZ$ costante. 
+	\end{proposition*} 
+	Per mostrare questo avremo bisogno prima di:
+	\begin{lemma}[Omomorfismi continui da $\RR$ a $\text{U}_1$]
+		Gli omomorfismi continui da $(\RR,+)$ ad $\text{U}_1$ sono tutti e soli della forma 
+		$$x\mapsto e^{icx}$$
+		per qualche $c\in \RR$ costante.
+	\end{lemma}
+	\begin{proof}
+		Sicuramente tutte le mappe di quella forma sono morfismi di gruppi topologici.
+		\begin{definition}[Rivestimento]
+			Una mappa $p:\RR\to U_1$ è detta un \textit{rivestimento} di $U_1$ con $\RR$ se è continua e per ogni $y\in U_1$ esiste un intorno aperto $V_y$ tale che 
+			$$p^{-1}(V_y):=\bigsqcup_{i\in I}V_i'$$
+			dove i $V_i'$ sono intorni di punti in $\RR$ tali che $p_{\mid V_i'}:U_1\to V_y$ è un omeomorfismo (cioè è continuo con inversa continua).
+		\end{definition}
+		Consideriamo il rivestimento $x\mapsto e^{ix}$ per $x\in \RR$.
+		Un rivestimento ha sempre una certa \textit{proprietà di sollevamento}, ovvero:
+		\begin{claim}[Proprietà di sollevamento]
+			per ogni rivestimento $p$ e mappa $\varphi$, esisterà una $\tilde{\varphi}$ continua tale che il seguente diagramma commuta:
+			\begin{center}
+				\begin{tikzcd}
+					\RR\arrow[d,"p"] & \RR\arrow[l,swap,dashed,"\tilde{\varphi}"]\arrow[dl,"\varphi"] \\
+					U_1 & 
+				\end{tikzcd}
+			\end{center}
+			Inoltre se $\varphi(0)=1$ abbiamo che $\tilde{\varphi}$ è unica. Se $\varphi$ è continua, così sarà anche il suo sollevamento, e se $\varphi$ è un morfismo di gruppi così sarà anche il suo sollevamento.
+		\end{claim}
+		\begin{subproof}
+			Per dimostrare questa cosa consideriamo il \textit{logaritmo complesso}, cioè la mappa $\log:U_1\setminus\left\{1\right\}\to \RR$ che associa ad ogni elemento di $U_1$ il suo argomento in $(-\pi,\pi)$. Ora per ogni $n\in\NN$ definiamo la funzione
+			$$\tilde{\varphi}:[-n,n]\to \RR$$
+			nel seguente modo: su $[0,n]$, dividiamo l'intervallo in intervallini di lunghezza $\delta_n>0$, dove quest'ultimo è il delta che fa funzionare la definizione di continuità uniforme per $\varphi$ (ricordiamo che $\varphi$ essendo continua è uniformemente continua su $[-n,n]$) scegliendo $\varepsilon=2$. Dunque dividiamo
+			$$[0,n]=\bigcup_{l\in\NN}\left[ l \delta_n,(l+1)\delta_n\right]$$
+			quindi all'inizio, su $[0,\delta]$ definiamo $\tilde{\varphi}_n:=\log \circ \varphi$ 
+			e poi agli intervalli dopo definiamo
+			$$\tilde{\varphi}_n(x)=\tilde{\varphi}_n(l\delta_n)+\log\left(\frac{\varphi(x)}{\varphi(l\delta_n)}\right)$$
+			si verifica facilmente che incollare tutte queste mappe insieme ci dà una mappa continua, e quindi abbiamo che $\tilde{\varphi}_n$ è ben definita e continua. Rimane solo da mostrare che per $n\to\infty$ la mappa rimane la stessa dove siamo già passati. D'altra parte se $n<m$ abbiamo semplicemente che, dato che su $[0,n]$ il triangolo sopra commuta abbiamo
+			$$p\circ \tilde{\varphi}_n=p\circ \tilde{\varphi}_m=\varphi$$
+			ovvero esplicitando entrambe le cose abbiamo 
+			$$e^{i\tilde{\varphi}_n(x)}=e^{i\tilde{\varphi}_m(x)}$$
+			cioè la differenza di queste due è sempre un multiplo di $2\pi$, ma essendo la differenza continua l'unica possibilità è che questa rimanga costante, ovvero $\varphi_n=\varphi_m$ su $[0,n]$, come richiesto. \\
+			L'ultima cosa che rimane da mostrare è che se $\varphi$ è un morfismo di gruppi anche $\tilde{\varphi}$ lo è. D'altra parte se
+			$$\varphi(x+y)=\varphi(x)\varphi(y)$$
+			allora
+			$$\varphi(x+y)\varphi(y)^{-1}\varphi(x)^{-1}=1$$
+			ma dato che $\varphi(x)=e^{i \tilde{\varphi}(x)}$ sostituendo sopra abbiamo
+			$$e^{i\left[\tilde{\varphi}(x+y)-\tilde{\varphi}(x)-\tilde{\varphi}(y)\right]}=1$$
+			e concludendo come sopra per continuità e discretezza di $2\pi\ZZ$ abbiamo proprio che $\tilde{\varphi}$ è un morfismo di gruppi.
+		\end{subproof}
+		Una volta fatto questo la tesi segue facilmente: infatti dato un morfismo di gruppi topologici $\varphi$ abbiamo che il suo sollevamento deve essere un automorfismo di gruppi topologici di $\RR$, e quindi per quanto mostrato sopra sarà semplicemente della forma $x\mapsto cx$ per qualche $c\in\RR$, e dunque abbiamo proprio la tesi.
+	\end{proof}
+	Siamo dunque finalmente pronti per mostrare la proposizione sopra:
 	\begin{proposition}[Endomorfismi di $\text{U}_1$]
 		Tutti e soli gli endomorfismo di $\text{U}_1$ sono della forma
 		$$x \mapsto x^n$$
 		per qualche $n\in\ZZ$ costante. 
 	\end{proposition} 
-	Per mostrare questo avremo bisogno prima di:
-	\begin{proposition}[Omomorfismi continui da $\RR$ a $\text{U}_1$]
-		Gli omomorfismi continui da $(\RR,+)$ ad $\text{U}_1$ sono tutti e soli della forma 
-		$$x\mapsto e^{icx}.$$
-	\end{proposition}
+	\begin{proof}
+		Chiaramente tutte le mappe di quel tipo funzionano. D'altra parte presa una $\rho:U_1\to U_1$, possiamo precomporla con il rivestimento 
+		\begin{center}
+			\begin{tikzcd}
+				\RR\arrow[r,"p"] & U_1\arrow[r,"\rho"] & U_1
+			\end{tikzcd}
+		\end{center}
+		e allora dato che $\RR\to U_1$ deve essere un omomorfismo di $\RR$ dobbiamo avere
+		$$\rho \circ p=e^{icx}$$
+		ma valutando entrambi i lati in 
+	\end{proof}
+	Con questo siamo finalmente pronti a mostrare il risultato principale:
+	Consideriamo lo spazio delle funzioni polinomiali $\CC[x,y]$, allora questo si decompone come
+	$$\CC[x,y]=\bigoplus_{n\in\NN}\CC[x,y]_n$$
+	questo nel caso $\CC[x,y]_1$ non è altro che il duale di $\CC^2$. Dunque dato che $\SU_2\subseteq \SL_2$ agiscono naturalmente su $\CC^2$ possiamo considerare la rappresentazione duale su $\left(\CC^2\right)^*$, e la usiamo per equipaggiare $\CC[x,y]_1$ con una struttura di $\SU_2$ modulo. 
+	\begin{theorem}[Rappresentazioni di $\SU_2$]
+		Le rappresentazioni $V_n$ irriducibili di $\SU_2$ sono tutte e sole quelle della forma
+		$$V_n\cong \CC[x,y]_n$$
+		equipaggiate con l'azione duale di $\CC^2$ su $\CC[x,y]_1$ e con un'estensione moltiplicativa a tutto il resto per gli altri $n$.
+	\end{theorem}
+	\begin{proof}
+		Sia $T$ il toro centrale, ovvero
+		$$T:=
+		\left\{\begin{pmatrix}
+			e^{i\theta} & 0 \\
+			0 & e^{-i\theta}
+		\end{pmatrix}\middle| \theta \in (-\pi,\pi]\right\}$$
+		allora per ogni $a\le n$ abbiamo che $x^ay^{n-a}$ sono autovettori per $T$, è facile da controllare. In particolare si ottiene
+		$$
+		\begin{pmatrix}
+			e^{i\theta} & 0 \\
+			0 & e^{-i\theta}
+		\end{pmatrix}
+		x^{a}y^{n-a}=e^{i\theta(n-2l)}x^ly^{n-l}.
+		$$
+		\begin{claim}
+			Se $W\subseteq V_n$ è $\SU_2$ stabile allora è anche $T$ stabile.
+		\end{claim}
+		\begin{subproof}
+			Consideriamo $\bar{\theta}:=\frac{2\pi}{p}$ con $p$ un certo primo tale che $p>2n$. Allora il gruppo $\Gamma:=\langle t_{\bar{\theta}}\rangle$ è finito, e considerando le sue componenti isotipiche la proiezione su ciascuna di esse è
+			$$\sum_{k=0}^{p-1}\chi_{V^*}(t_{\bar{\theta}}^k)t_{\bar{\theta}^k}$$
+		\end{subproof}
+		NON HO CAPITO COME SI CONCLUDE DA QUI. Rimane da mostrare che queste sono tutte. Abbiamo mostrato che ogni classe di coniugio interseca il toro centrale $T$, dunque per conoscere i caratteri $\chi_{V_n}$ ci basta conoscere la loro restrizione a $T$. Il carattere di $t_\theta$ per un certo $V_n$ è uguale a
+		$$\chi_{V_n}(t_\theta)=\sum_{l=0}^ne^{i\theta\left(n-2l\right)}$$
+		e si vede facilmente che tutte queste sono linearmente indipendenti, in particolare abbiamo che per ogni $n$ il $\QQ$-span al variare di $n$ dei termini $\chi_{V_n}(t_\theta)$ è uguale al $\QQ$-span di $\cos(n\theta)$ al variare di $n\in\NN$. \\
+		Prendiamo ora un carattere irriducibile di $\SU_2$, allora $\chi_{\mid T}$ esiste una corrispondenza lineare di caratteri da $T$ a $U_1$, ma allora dato che il carattere monodimensionale è anche un automorfismo abbiamo (per quanto visto prima su $U_1$) che il carattere che stiamo cercando è qualcosa della forma
+		$$t_{\theta}\mapsto e^{ic\theta}$$
+		con un certo $c\in\ZZ$. Ma allora il carattere non ristretto sarà della forma
+		$$\chi(t_\theta)=e^{ic\theta}+e^{-ic\theta}=2\cos(c\theta)$$
+		ovvero è una qualche combinazione lineare dei caratteri di $V_n$! E da qui è molto facile finire.
+	\end{proof}
+	Questa cosa si può fare in modo carino anche spammando un sacco di integrali di Haar.
+	
 	
 	
 \end{document}
