@@ -180,4 +180,36 @@
 		questa è la "lunghezza caratteristica" sotto la quale la forza gravitazionale di una goccia con quella dimensione è vinta dalla tensione superficiale. Ai fatti quindi questo significa che un goccia con dimensione inferiore a quella della lunghezza capillare assumerà una forma simile a quella che assumerebbe in gravità $0$, ovvero sarà circa sferica.
 	\end{definition}
 	Per l'acqua la lunghezza capillare è circa $2\UDiMisura{mm}$.
+	
+	\subsection{Navier-Stokes e amici}
+	
+	\begin{definition}[Campo]
+		Un \textit{campo} in fisica è una grandezza che dipende sia dal tempo $t$ che dal vettore posizione $\posit$. In particolare a noi interessa il campo delle velocità di un fluido, che è un \textit{campo vettoriale}.
+	\end{definition}
+	In realtà il modello continuo è solo un'approssimazione in cui in ogni punto si considera la velocità media delle molecole (discrete) presenti in una certa scatola di diametro piccolo centrata nel punto che stiamo considerando. Consideriamo una sferetta $\dif \tau$ dentro al liquido che stiamo considerando. Sia $\rho(\posit,t)$ il campo scalare della densità allora
+	$$\dif m=\rho\dif V$$
+	e quindi su $\dif\tau$ il secondo principio della dinamica si scrive come
+	$$\rho\dif V \frac{\dif \veloc}{\dif t}=\vec{F}$$
+	quella è una derivata totale, quindi va scritta con la chain rule come
+	$$\frac{\dif \veloc}{\dif t}=\frac{\partial \veloc}{\partial t}+\nabla(\veloc\cdot \posit)=\frac{\partial \veloc}{\partial t}+\left(\veloc\cdot\nabla\right)\veloc$$
+	cambiamo notazione per essere più concisi: sia $\mathbf{u}$ il campo vettoriale della velocità, allora il termine di sinistra del secondo principio di newton si scrive come
+	$$\rho\dif V\left(\frac{\partial \mathbf{u}}{\partial t}+\left(\mathbf{u}\cdot\nabla\right)\mathbf{u}\right)=\vec{F}$$
+	d'altra parte la forza si scrive come
+	$$\vec{F}=\dif V \left(-\nabla P + \mu\nabla^2\mathbf{u}\right)$$
+	dove nel primo termine compare $P$ il campo scalare della pressione, e nel secondo la viscosità $\mu$. Uguagliando queste cose abbiamo proprio l'equazione di Navier Stokes
+	$$\rho\left(\frac{\partial \mathbf{u}}{\partial t}+\left(\mathbf{u}\cdot\nabla\right)\mathbf{u}\right)=-\nabla P + \mu\nabla^2\mathbf{u}$$
+	Funziona solo per fluidi newtoniani e incomprimibili.
+	Questa è una PDE, e quindi ha bisogno di delle condizioni al contorno. Queste sono di solito espresse attraverso una superficie $\Sigma$ che rappresenta le "pareti" del contenitore in cui si muove il fluido. In ogni punto di $\Sigma$ dobbiamo avere
+	$$\hat{n}\cdot\mathbf{u}=0$$
+	cioè la parete è \textit{impermeabile}. Inoltre questo deve soddisfare la condizione \textbf{che è puramente sperimentale} di \textit{no slip} ovvero
+	$$\mathbf{u}\times\hat{n}=0.$$
+	Un modo per convincersi di ciò è osservare le pale di un ventilatore di casa: c'è della polvere, e se ci soffiamo sopra questa vola via. Per il momento l'equazione dipende da quattro parametri: la lunghezza caratteristica, la velocità caratteristica, $\mu$ e $\rho$. Riscalando un po' tutto in realtà possiamo sostituire
+	$$\mathbf{u}'=\frac{\mathbf{u}}{U} \quad \posit'=\frac{\posit}{L} \quad t'=\frac{tU}{L}\quad P'=\frac{P}{\rho U^2}$$
+	e quindi combinando tutti i parametri nel \textit{numero di Reynolds}
+	$$Re:=\frac{\rho UL}{\mu}$$
+	possiamo riscrivere Navier Stokes come
+	$$\frac{\partial \mathbf{u}'}{\partial t}+\left(\mathbf{u}'\cdot\nabla\right)\mathbf{u}'=-\nabla P' + \frac{1}{Re}\nabla^2\mathbf{u}'$$
+	e quindi vediamo che l'unico parametro che determina davvero il comportamento del nostro sistema è $Re$. Per numeri di Reynolds molto alti abbiamo che il termine viscoso è trascurabile, e troviamo l'equazione di Eulero. Per numeri di Reynolds molto bassi abbiamo che tutti i termini inerziali sono trascurabili, e quindi otteniamo l'equazione di Stokes
+	$$Re\nabla P'=\nabla^2\mathbf{u}'.$$
+	Il numero di Reynolds è stato determinato sperimentalmente da Reynolds, che stava facendo esperimenti sulla turbolenza nell'800. Essenzialmente reynolds prende vari fluidi con varie velocità densità lunghezze e viscosità, e osserva che se la combinazione $\frac{\rho UL}{\mu}$ diventava troppo grande (e questa quantità era costante per tutti i fluidi) allora il moto del fluido diventava turbolento. Da questo deduce che deve esistere una certa costante, che chiama "Numero di Reynolds" tale che, se quella combinazione di parametri la eccede, allora il fluido si comporta in modo viscoso. Oggi abbiamo una teoria più solida dietro che ci dice che non è precisa l'affermazione fatta da Reynolds (non c'è davvero un "numero magico": la turbolenza è uno spettro), però comunque l'intuizione che la dinamica del fluido dipendesse da un solo parametro è un importante apporto di Reynolds alla scienza.
 \end{document}

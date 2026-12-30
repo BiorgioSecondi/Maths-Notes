@@ -1353,11 +1353,23 @@
 	Il diagramma riassuntivo di queste nozioni di convergenza allora è 
 	\begin{center}
 		\begin{tikzcd}
-			CV\, \mu \,\text{q.o.} & CV\,\text{q. uniforme}\arrow[l] \\
-			CV \,\text{in $L^1$} & CV\, \text{in misura}
+			CV\, \mu \,\text{q.o.}\arrow[d,dashed,"\text{Vitali}",swap,<->] & CV\,\text{q. uniforme}\arrow[l,<->,dashed,"\text{Egorov}",swap]\arrow[d] \\
+			CV \,\text{in $L^1$}\arrow[r] & CV\, \text{in misura}\arrow[ul,"\text{Sottosucc.}",swap]
 		\end{tikzcd}
 	\end{center}
-	Dimostrare le varie relazioni è lasciato come esercizio al lettore, per dimostrare il caso che faremo noi però ci servirà:
+	Chiaramente questo diagramma è commutativo, quindi varie implicazioni sono omesse. \'E chiaro che la convergenza quasi uniforme sia più forte di quella in misura, mostriamo le due implicazioni non ovvie:
+	\begin{proposition}[Conv. in $L^1$ è più forte di in misura]
+		Per ogni successione di funzioni $f_n\in L^1(X,\mathcal{A},\mu)$ abbiamo che $f_n\overset{L^1}{\to}f$ implica $f_n\overset{\mu}{\to}f$.
+	\end{proposition}
+	\begin{proof}
+		Per definizione abbiamo che
+		$$\int_X\abs{f_n-f}\dif \mu \to 0$$
+		ma allora dato che, per ogni $\varepsilon>0$ vale la seguente disuguaglianza 
+		$$\int_X\abs{f_n-f}\dif \mu\ge \varepsilon\mu\left(\left\{\abs{f_n-f}\ge \varepsilon\right\}\right)$$
+		per il teorema dei carabinieri abbiamo che 
+		$$\lim_{n\to\infty}\mu\left(\left\{\abs{f_n-f}\ge \varepsilon\right\}\right)=0$$
+		la definizione di convergenza in misura.
+	\end{proof}
 	\begin{lemma}[Borel-Cantelli]
 		Consideriamo una successione $A_n\in\mathcal{A}$ in uno spazio di misura, allora se 
 		$$\sum_{n=1}^\infty \mu(A_n)<\infty$$
@@ -1383,7 +1395,7 @@
 		$$A_k:=\left\{\abs{f_{n_k}-f}>\frac{1}{2^k}\right\}$$
 		questa successione soddisfa le ipotesi di Borel-Cantelli, capiamo allora chi è 
 		$$A:=\limsup_{k\to\infty}A_k$$
-		in realtà si ha che $\mu(A)=0$, e preso un $x\in A^\complement$ avremo che esiste un $\bar{k}\in \NN$ tale che se $k\ge \bar{k}$ si ha che 
+		che dunque per quanto appena detto soddisfa $\mu(A)=0$. Preso un $x\in A^\complement$ avremo che esiste un $\bar{k}\in \NN$ tale che se $k\ge \bar{k}$ si ha che 
 		$$\abs{f_{n_k}(x)-f(x)}\le \frac{1}{2^k}$$
 		cioè $f_n$ converge ovunque tranne che in $A$, che ha misura nulla, e quindi la tesi. 
 	\end{proof}
@@ -1619,7 +1631,7 @@
 	\end{exercise}
 	\begin{proof}[Soluzione]
 		L'idea è usare Tonelli, scrivendo prima di tutto $f$ come
-		$$f(x)=\int_0^f(x)1\dif \mathscr{L}^1(t)=\int_{[0,\infty]}\mathbbm{1}_{[n,f(x)]}(t)\dif \mathscr{L}^1(t)$$
+		$$f(x)=\int_0^{f(x)}1\dif \mathscr{L}^1(t)=\int_{[0,\infty]}\mathbbm{1}_{[n,f(x)]}(t)\dif \mathscr{L}^1(t)$$
 		ma allora integrando da entrambi i lati rispetto a $x$ e usando Tonelli:
 		$$\int_X f(x)\dif \mu = \int_X\int_{[0,\infty]}\mathbbm{1}_{[n,f(x)]}(t)\dif \mathscr{L}^1(t)\dif \mu=\int_{[0,\infty]}\mu\left(\left\{f>t\right\}\right)\dif \mathscr{L}^1(t) $$
 		da cui abbiamo finito. \textbf{In realtà qui non serviva $\mu$ completa}, perché Tonelli applicato alle funzioni caratteristiche nel caso particolare che la funzioni caratteristiche siano misurabili (come in questo caso), non richiede la completezza della misura (nella dim originale l'avevamo usato per dimostrare che $E$ è misurabile se ha misura nulla, ma d'altra parte se $E_x$ era una funzione caratteristica tale che $E_x$ è misurabile per ogni $x$, ovvero è misurabile come funzione, questo ci viene gratis). 
@@ -1661,7 +1673,7 @@
 		\end{cases}
 		$$
 		questa successione soddisfa
-		$$\abs{\abs{f-f_n}}_\infty<\varepsilon$$
+		$$\abs{\abs{f_m-f_n}}_\infty<\varepsilon$$
 		definitivamente, inoltre dato che ogni $f_n$ è continua, anche il limite dovrà essere continuo, e quindi il limite dovrà effettivamente esistere in $\mathcal{C}([0,1])$, questa $f\in \mathcal{C}([0,1])$ si chiama \textit{funzione di Cantor}, o \textit{scala del diavolo} (vedi la figura \ref{fig:scala di cantor}). La scala del diavolo ha la proprietà non ovvia che
 		\begin{gather*}
 			f(0)=0 \\
@@ -1705,7 +1717,7 @@
 		e questo contraddice l'ipotesi che $\nu$ fosse assolutamente continua rispetto a $\mu$.
 	\end{proof}
 	Il risultato che vogliamo dimostrare in questa sezione è il seguente: 
-	\begin{theorem*}[Lebegue-Radon-Nikodym]
+	\begin{theorem*}[Lebesgue-Radon-Nikodym]
 		Prese due misure $\mu$ e $\nu$ che siano $\sigma$-finite su $(X,\mathcal{A})$ abbiamo che esistono e sono uniche due $\nu^{ac}$ e $\nu^s$ che siano a loro volta $\sigma$-finite e tali che
 		$$\nu=\nu^{ac}+\nu^s$$
 		e per cui si abbia
@@ -1875,7 +1887,7 @@
 		e tale che $f_{\mid K}$ è continua.
 	\end{theorem}
 	\begin{proof}
-		La strategia è usare Egorov: vogliamo mostrare che $f$ è limite puntuale di funzioni continue $f_j$, e poi usando egorov ci restringiamo a $K$ ottenendo che $f_{\mid K}$ è limite uniforme di funzioni $f_j:K\to\RR$, e che successione scegliere se non le approssimanti semplici che abbiamo usato per definire gli integrali di Lebesgue? Vediamo la dimostrazione: \\
+		La strategia è usare Egorov: vogliamo mostrare che $f$ è limite puntuale di funzioni continue $f_j$, e poi usando egorov ci restringiamo a $K$ ottenendo che $f_{\mid K}$ è limite uniforme di funzioni $f_j:K\to\RR$ continue, dunque è continuo. Che successione scegliere se non le approssimanti semplici che abbiamo usato per definire gli integrali di Lebesgue? Vediamo la dimostrazione: \\
 		Possiamo restringerci solo alla parte positiva di $f$, ovvero assumiamo che $f\ge 0$. Prendiamo allora un $A$ di misura finita, definendo
 		$$A_n:=\left\{x\in A:f(x)<n\right\}$$
 		notiamo chiaramente che $\bigcup A_n=A$, dunque per ogni $\varepsilon>0$ possiamo trovare un $\bar{n}$ tale che
@@ -1902,7 +1914,7 @@
 	\end{definition}
 	Sia allora $\mu$ una misura di Borel \textbf{finita} su $\RR^n$, abbiamo definito la misura $f\mu$ come
 	$$\int_{\RR^n}f\dif \mu \qquad \forall f \in \mathcal{C}_b(\RR^n)$$
-	e quell'integrale esiste sempre in quanto $f$ è sempre integrabile, infatti
+	e quell'integrale esiste sempre in quanto $f\in \mathcal{C}_c(\RR^n)$ è sempre integrabile, infatti
 	$$\int_{\RR^n}\abs{f}\dif \mu \le \sup_{x\in\RR^n}f(x)\mu\left(\RR^n\right)$$
 	che sono entrambi numeri finiti. Allora il funzionale
 	$$f\mapsto \int_{\RR^n}f\dif \mu$$
@@ -2020,7 +2032,7 @@
 	\end{example}
 	Per arrivare al prossimo teorema abbiamo bisogno prima di 
 	\begin{lemma}[Separabilità di $\mathcal{C}_c(\RR^n)$]
-		Esiste un insieme numerabile $\left\{f_i\right\}_{i\in\NN}\subseteq \mathcal{C}_c(\RR^n)$ tal che per ogni $\varepsilon>0$ esista un $i$ tale che
+		Esiste un insieme numerabile $\left\{f_i\right\}_{i\in\NN}\subseteq \mathcal{C}_c(\RR^n)$ tale che per ogni $\varepsilon>0$ esiste un $i$ tale che
 		$$\abs{\abs{f_i-f}}_\infty<\varepsilon.$$
 	\end{lemma}
 	\begin{proof}

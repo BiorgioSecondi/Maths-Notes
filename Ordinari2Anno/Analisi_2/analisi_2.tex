@@ -1188,6 +1188,19 @@
 	ma d'altra parte quell'oggetto dentro al $T$ ha proprio norma $1$, quindi usando la norma
 	$$\abs{\abs{T\left(\frac{x}{\abs{\abs{x}}_X}\right)}}_Y\abs{\abs{x}}_X\le \abs{\abs{T}}\abs{\abs{x}}$$
 	cioè la norma è quella quantità che stima linearmente quanto può diventare grande la norma di $Tx$, in funzione della norma di $x$.
+	\begin{proposition}[Definizione alternativa di norma]
+		Per ogni operatore lineare $T:X\to Y$ tra spazi normati $X$ e $Y$ abbiamo
+		$$\sup_{x\in X}\frac{\abs{\abs{Tx}}_Y}{\abs{\abs{x}}_X}=\sup_{\abs{\abs{x}}_X\le 1}\abs{\abs{Tx}}.$$
+	\end{proposition}
+	\begin{proof}
+		Se $x\in X$ è tale che $\abs{\abs{x}}_X\le 1$ allora
+		$$\frac{\abs{\abs{Tx}}_Y}{\abs{\abs{x}}_X}\ge \abs{\abs{Tx}}_Y$$
+		dunque abbiamo
+		$$\sup_{x\in X}\frac{\abs{\abs{Tx}}_Y}{\abs{\abs{x}}_X}\ge \sup_{\abs{\abs{x}}_X\le 1}\abs{\abs{Tx}}_Y.$$
+		Per mostrare l'altro verso della disuguaglianza basta osservare che per omogeneità si ha
+		$$\sup_{x\in X}\frac{\abs{\abs{Tx}}_Y}{\abs{\abs{x}}_X}=\sup_{x\in X}\abs{\abs{T\left(\frac{x}{\abs{\abs{x}}_X}\right)}}_Y=\sup_{\abs{\abs{x}}_X=1}\abs{\abs{Tx}}_Y\le \sup_{\abs{\abs{x}}_X\le 1}\abs{\abs{Tx}}_Y$$
+		e quindi abbiamo finito.
+	\end{proof}
 	\begin{proposition}[Caratterizzazione della continuità di operatori lineari]
 		Sia $T:X\to Y$ un operatore lineare, allora le tre seguenti sono equivalenti:
 		\begin{itemize}
@@ -1252,7 +1265,7 @@
 		$$\lambda d(x,y)\ge d\left(Tx,Ty\right)=d(x,y)$$
 		cioè dato che $0<\lambda<1$ abbiamo un assurdo.
 	\end{proof}
-	\`E chiaro che il teorema appena mostrato usa in modo determinante entrambe le ipotesi. Una traslazione (cioè una "contrazione" con $\lambda=1$) evidentemente non ammette punti fissi, così come in uno spazio non completo la successione che abbiamo trovato (unica in uno spazio completo) potrebbe non convergere. Abbiamo tuttavia un fatto più interessante:
+	\`E chiaro che il teorema appena mostrato usa in modo determinante entrambe le ipotesi. Una traslazione (cioè una "contrazione" con $\lambda=1$) evidentemente non ammette punti fissi, così come in uno spazio non completo la successione che abbiamo trovato (unica in uno spazio completo) potrebbe non convergere. Una generalizzazione immediata del teorema di Banach è la seguente:
 	\begin{corollary}[Teorema delle contrazioni forte]
 		Se $X$ è uno spazio metrico completo e $T:X\to X$ è un operatore, allora se esiste un $n$ tale che $T^n$ è una contrazione, esisterà un $x\in X$ unico tale che
 		$$Tx=x.$$
@@ -1274,7 +1287,7 @@
 	\begin{proof}
 		Abbiamo 
 		$$\abs{Tf_1(x)-Tf_2(x)}\le \int_0^1 t\abs{\abs{f_1-f_2}}_\infty \dif t=\half \abs{\abs{f_1-f_2}}_\infty$$
-		per ogni $x$, dunque avremo la disuguaglianza anche per il sup, cioè $T$ è lipschitziana con costante minore di $1$, cioè è una contrazione. Per Banach Caccioppoli allora abbiamo ch esisterà una funzione $f$ tale che
+		per ogni $x$, dunque avremo la disuguaglianza anche per il sup, cioè $T$ è lipschitziana con costante minore di $1$, cioè è una contrazione. Per Banach Caccioppoli allora abbiamo che esisterà una funzione $f$ tale che
 		$$f(x)=\frac{x^2}{2}+\int_0^x tf(t)\dif t$$
 		ovvero esiste una soluzione al \textit{problema di cauchy}:
 		$$\begin{cases}
@@ -1935,7 +1948,7 @@
 	$$f(x)=f(x_0)+T(x-x_0)+o\left(\abs{x-x_0}\right)$$
 	e questo si vede essere equivalente alla definizione semplicemente per linearità del limite.
 	\begin{proposition}[Proprietà del differenziale]
-		Per ogni $f:A\to \RR^m$ con differenziale $\dif f(x_0)$ in $x_0$ si ha che il differenziale soddisfa:
+		Per ogni $f:A\subseteq\RR^n\to \RR^m$ con differenziale $\dif f(x_0)$ in $x_0$ si ha che il differenziale soddisfa:
 		\begin{enumerate}
 			\item Il differenziale, se esiste, è unico.
 			\item In dimensione $n=1$ il differenziale è la derivata
@@ -2005,7 +2018,7 @@
 	$$Jf(x_0)(x-x_0)$$
 	e cercando di capire se quel limite va effettivamente a $0$. METTI UN DIAGRAMMA FATTO IN JULIA CON IL SIGNIFICATO GEOMETRICO DELLA DIFFERENZIABILIT\'A.
 	\begin{proposition}[differenziale nullo]
-		Se $f(x)=o(\abs{\abs{x}})$ per $x=0$ abbiamo che $f(0)=0$, $f$ è differenziabile in $0$ e si ha $\dif f(0)=0$.
+		Se $f(x)=o(\abs{\abs{x}})$ e per $x=0$ abbiamo che $f(0)=0$, $f$ è differenziabile in $0$ e si ha $\dif f(0)=0$.
 	\end{proposition}
 	Infine dimostriamo un paio di teoremi sull'algebra delle funzioni differenziabili:
 	\begin{proposition}[Algebra delle funzioni differenziabili]
@@ -2041,7 +2054,7 @@
 		e dunque abbiamo proprio finito.
 	\end{proof}
 	\begin{exercise}
-		Prendiamo una curva $\gamma:\RR\to\RR^n$ derivabile. Consideriamo anche una $f:\RR^\to\RR$ differenziabile, allora investighiamo il differenziale di $f\circ \gamma$, i suoi massimi e i suoi minimi.
+		Prendiamo una curva $\gamma:\RR\to\RR^n$ derivabile. Consideriamo anche una $f:\RR^n\to\RR$ differenziabile, allora investighiamo il differenziale di $f\circ \gamma$, i suoi massimi e i suoi minimi.
 	\end{exercise}
 	\begin{proof}[Soluzione]
 		Per il teorema del differenziale composto abbiamo che la derivata è
@@ -3402,18 +3415,18 @@
 		ovvero $z\mapsto e^z$ nel piano complesso. Allora la Jacobiana di questa roba è invertibile ovunque, ma d'altra parte questa funzione è periodica con periodo $2\pi$ e quindi non è globalmente invertibile.
 	\end{example}
 	\begin{proof}
-		Un verso è molto facile da mostrare: se $f$ è un diffeomorfismo locale di classe $C^k$ allora per ogni $x_0$ abbiamo che esiste un $\delta>0$ tale che $f_{\mid B(x_0,\delta)}$ è un diffeomorfismo ma allora in quella palla abbiamo
+		Un verso è molto facile da mostrare: se $f$ è un diffeomorfismo locale di classe $C^k$ allora per ogni $x_0$ abbiamo che esiste un $\delta>0$ tale che $f_{\mid B(x_0,\delta)}$ è un diffeomorfismo, ma allora in quella palla abbiamo
 		$$f^{-1}(f(x))=x$$
 		e quindi prendendo la jacobiana da entrambi i lati
 		$$J_{f^-1}(f(x))J_f(x)=I_n$$
-		ovvero $J_f(x)\ne 0$ per ogni $x$ nella palla, che è la tesi. Il verso opposto è quello difficile. Prendiamo un $x_0\in A$ e fissiamo un $\varepsilon>0$ tale che $B(x_0,2\varepsilon)\subseteq A$.
+		ovvero $\det J_f(x)\ne 0$ per ogni $x$ nella palla, che è la tesi. Il verso opposto è quello difficile. Prendiamo un $x_0\in A$ e fissiamo un $\varepsilon>0$ tale che $B(x_0,2\varepsilon)\subseteq A$.
 		\begin{description}
-			\item[(Passo 1)] Dimostriamo che esiste un $\delta>0$ tale che $B(f(x_0),\delta)\subseteq f\left(B(x_0,2\varepsilon)\right)$
-			da cio seguirà che $f$ è aperta. Per dimostrare ciò abbiamo bisogno di dimostrare che esiste un $\delta>0$ tale che per ogni $y\in B(f(x_0),\delta)$ esiste un $x\in B(x_0,2\varepsilon)$ tale che $f(x)=y$. Chiamiamo $T$ il differenziale $\dif f(x_0)$. Definiamo allora, fissato $y$, la funzione
+			\item[Mappa aperta:] Dimostriamo che esiste un $\delta>0$ tale che $B(f(x_0),\delta)\subseteq f\left(B(x_0,2\varepsilon)\right)$
+			da ciò seguirà che $f$ è aperta. Per dimostrare ciò abbiamo bisogno di dimostrare che esiste un $\delta>0$ tale che per ogni $y\in B(f(x_0),\delta)$ esiste un $x\in B(x_0,2\varepsilon)$ tale che $f(x)=y$. Chiamiamo $T$ il differenziale $\dif f(x_0)$. Definiamo allora, fissato $y$, la funzione
 			$$K(x):=x-T^{-1}(f(x)-y)$$
 			usiamo di nuovo Banach-Caccioppoli, se troviamo un $\delta>0$ tale che per ogni $y\in B(f(x_0),\delta)$ la funzione $K$ sia una contrazione da $\overline{B(x_0,\varepsilon)}$ in sè stessa, abbiamo trovato proprio che $f(x)=y$.
 			\begin{description}
-				\item[(Passo 1a)] Mostriamo che $K$ manda $\overline{B(x_0,\varepsilon)}$ in sè: definiamo
+				\item[$K$ è ben definita:] Mostriamo che $K$ manda $\overline{B(x_0,\varepsilon)}$ in sè: definiamo
 				$$g(x):=x-T^{-1}(f(x))=K(x)-T^{-1}(x)$$
 				ma allora notiamo che differenziando entrambi i lati abbiamo in $x_0$ che
 				$$\dif g(x_0)=I-T^{-1}\circ \dif f(x_0)=0.$$
@@ -3424,16 +3437,16 @@
 				ma allora per il teorema del valor medio esisterà un $z\in [x_0,x]\subseteq \overline{B(x_0,\varepsilon)}$ tale che
 				$$\abs{g(x)-g(x_0)}\le \abs{\abs{\dif g(z)}}\abs{x-x_0}$$
 				e quindi usando questa disuguaglianza e la stima operatoriale trovata sopra abbiamo finito.
-				\item[(Passo 1b)] Analogo a sopra essenzialmente, abbiamo
+				\item[$K$ è una contrazione:] Mostriamo che $K$ è una contrazione. La dimostrazione è analoga a sopra essenzialmente, abbiamo
 				$$\abs{K(x_0)-K(x)}=\abs{g(x_0)-g(x)}\le \abs{\abs{\dif g(\xi)}}\abs{x-x_0}$$
 				e concludiamo nuovamente per la disuguaglianza operatoriale.
 			\end{description} 
-			\item[(Passo 2)] Mostriamo che esiste un $M>0$ tale che
+			\item[Invertibilità di $f$:] Mostriamo che esiste un $M>0$ tale che
 			$$\abs{f(x)-f(x')}\ge M\abs{x-x'}$$
 			per ogni $x,x'\in B(x_0,\varepsilon)$. In particolare questo vuol dire che $f$ è iniettiva, e la sua inversa è continua, anzi, Lipschitziana. Abbiamo allora
 			$$\abs{x-x'}\le \abs{g(x)-g(x')}+\abs{\abs{T^{-1}}}\abs{f(x)-f(x')}\le \half \abs{x-x'}+\abs{\abs{T^{-1}}}\abs{f(x)-f(x')}$$
 			che rigirandola ci dà proprio la tesi.
-			\item[(Passo 3)] Dimostriamo finalmente che $f^{-1}:f(B(x_0,\varepsilon))\to B(x_0,\varepsilon)$ è differenziabile di classe $C^k$. Sappiamo che 
+			\item[Differenziabilità dell'inversa:] Dimostriamo finalmente che $f^{-1}:f(B(x_0,\varepsilon))\to B(x_0,\varepsilon)$ è differenziabile di classe $C^k$. Sappiamo che 
 			$$f(x)-f(x_0)=\dif f(x_0)\left(x-x_0\right)+R_{x_0}(x)$$
 			dove $R_{x_0}(x)$ è il solito $o$-piccolo di $\abs{x-x_0}$. Ma allora spostando tutto a destra e applicando l'inverso del differenziale (che esiste perché la jacobiana è invertibile!) abbiamo
 			$$x-x_0=\dif f(x_0)^{-1}\left[y-y_0-R_{x_0}(x)\right]$$
@@ -3443,12 +3456,51 @@
 			$$J_{f^{-1}}(y)=\left(Jf\right)^{-1}(f^{-1}(y))$$
 			rimane solo da mostrare allora che quello è un $o$-piccolo, ovvero
 			$$\frac{\abs{\left(\dif f(x_0)^{-1}\left(R_{x_0}(f^{-1}(y))\right)\right)}}{\abs{y-y_0}}\le \abs{\abs{\dif f(x_0)^{{-1}}}}\frac{\abs{R_{x_0}(x)}}{\abs{x-x_0}}\frac{\abs{f^{-1}(y)-f^{-1}(y_0)}}{\abs{y-y_0}}$$
-			e il primo termine è una costante, il secondo termine va a zero per definizione di $R$ e il terzo termine è boundato da $1/M$ per quanto fatto al passo $2$. Allora abbiamo mostrato che 
-			$$J_{f^{-1}}(y)=$$
+			e il primo termine è una costante, il secondo termine va a zero per definizione di $R$ e il terzo termine è boundato da $1/M$ per quanto fatto quando abbiamo mostrato l'invertibilità di $f$. Allora abbiamo mostrato che 
+			$$J_{f^{-1}}(y)=J_f(f^{-1}(y))^{-1}$$
+			ma dato che il membro a destra è composizione di funzioni continue (per l'eliminazione di gauss, la matrice inversa ha componenti che sono funzioni continue della matrice di partenza) anche il membro a sinistra deve essere continuo, e quindi $f$ è di classe $C^1$. Per arrivare a derivate di ordine superiore dobbiamo ricorrere ad un tipico argomento di \textit{Bootstrap}: se $f^{-1}$ è di classe $C^p$ con $p<k$ allora il lato destro sopra è composizione di funzioni $C^p$, e quindi anche $J_{f^{-1}}$ è $C^p$, ovvero $f^{-1}$ è $C^{p+1}$. Per induzione questo mostra che $f^{-1}\in C^k(f(B(x_0,\varepsilon)),B(x_0,\varepsilon))$.
 		\end{description}
+		Abbiamo mostrato entrambe le implicazioni, e quindi abbiamo finito.
 	\end{proof}
 	
+	Una formulazione (la cui dimostrazione è totalmente analoga a quella sopra) del teorema di invertibilità locale in spazi di Banach arbitrari è la seguente:
+	\begin{theorem}[Teorema di invertibilità locale generale]
+		Siano $X$ e $Y$ due spazi di Banach e $f:X\to Y$ una funzione di classe $C^1(A)$, con $A$ un certo aperto di $X$ (cioè $\dif f(x)$ è una ben definita trasformazione lineare limitata e continua per ogni $x$). Allora $f$ è un diffeomorfismo locale di classe $C^1$ su $A$ se e solo se $\dif f(x)$ è invertibile per ogni $x\in A$.
+	\end{theorem}
+	\begin{proof}
+		Come sopra.
+	\end{proof}
+	Generalizzare questo teorema a $C^k$ è più problematico perché il bootstrap finale richiede che l'inversione del differenziale sia $C^\infty$, il che è abbastanza difficile da mostrare senza avere l'eliminazione Gaussiana.
+
+	\subsection{Teorema del Dini}
 	
+	Un'applicazione importante del teorema di invertibilità locale è quello che va sotto il nome di teorema del Dini, o della funzione implicita.
+	\begin{definition}[Jacobiana parziale]
+		Data una funzione $f:\RR^p\times\RR^q\to \RR^m$ se denotiamo con $x$ il vettore in $\RR^p$ e con $y$ il vettore in $\RR^q$, cosicchè la funzione $f$ si possa scrivere come $f(x,y)$, allora le \textit{Jacobiane parziali} di $f$ sono definite come le matrici:
+		$$
+		\frac{\partial f(x,y)}{\partial x}:=
+		\begin{pmatrix}
+			\frac{\partial f_1}{\partial x_1} & \frac{\partial f_1}{\partial x_2} & \dots & \frac{\partial f_1}{\partial x_p} \\
+			\frac{\partial f_2}{\partial x_1} & \frac{\partial f_2}{\partial x_2} & \dots & \frac{\partial f_2}{\partial x_p} \\
+			\vdots & \vdots & \ddots & \vdots \\
+			\frac{\partial f_m}{\partial x_1} & \frac{\partial f_m}{\partial x_2} & \dots & \frac{\partial f_m}{\partial x_p}
+		\end{pmatrix} \qquad
+		\frac{\partial f(x,y)}{\partial y}:=
+		\begin{pmatrix}
+			\frac{\partial f_1}{\partial y_1} & \frac{\partial f_1}{\partial y_2} & \dots & \frac{\partial f_1}{\partial y_q} \\
+			\frac{\partial f_2}{\partial y_1} & \frac{\partial f_2}{\partial y_2} & \dots & \frac{\partial f_2}{\partial y_q} \\
+			\vdots & \vdots & \ddots & \vdots \\
+			\frac{\partial f_m}{\partial y_1} & \frac{\partial f_m}{\partial y_2} & \dots & \frac{\partial f_m}{\partial y_q}
+		\end{pmatrix}
+		$$
+		dove $f_i$ è la componente $i$-esima dell'output di $f$, e $x_i,y_i$ sono le componenti $i$-esime dell'input in $x$ e in $y$.
+	\end{definition}
+	\begin{theorem}[Dini]
+		Siano $A\subseteq\RR^p\times\RR^q$ un aperto, $(x_0,y_0)\in A$ un suo punto e $f\in C^k\left(A;\RR^q\right)$ con $k\ge 1$. Se $f$ soddisfa $f(x_0,y_0)=0$ e 
+		$$\det\left(\frac{\partial f(x_0,y_0)}{\partial y}\right)\ne 0$$
+		allora esistono due numeri $\eta,\delta>0$ e una funzione $\varphi\in C^k\left(B(x_0,\delta),B(y_0,\eta)\right)$ tali che $B(x_0,\delta)\times B(y_0,\eta)\subseteq A$ e il supporto della curva $f(x,y)=0$ nell'insieme 
+		
+	\end{theorem}
 	
 	\newpage
 	

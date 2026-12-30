@@ -528,7 +528,7 @@
 		$$1=\left(\chi_V,\chi_V\right)=\overline{\left(\chi_V,\chi_V\right)}=\left(\overline{\chi_V},\overline{\chi_V}\right)=\left(\chi_{V^*},\chi_{V^*}\right)$$
 		hence we have proven that $V^*$ is irreducible by the previous result. The converse follows from identifying $V^{**}$ with $V$ and invoking the finite dimensionality of $V$.
 	\end{proof}
-	\begin{lemma}[Action of the regular representation]
+	\begin{lemma}[Character of the regular representation]
 		For any finite $G$ acting on $\CC G$ through the regular representation we have that
 		$$\chi_{\text{reg}}(g)=\abs{G}\delta_{e g}$$
 		where $e$ is the identity.
@@ -1638,6 +1638,7 @@
 		\begin{claim}
 			Se $W\subseteq V_n$ è $\SU_2$ stabile allora è anche $T$ stabile.
 		\end{claim}
+		Quello che vogliamo scrivere ora è che se $W\subseteq V_n$ è stabile rispetto a $SU_2$, allora è la somma di autospazi rispetto a $t_{\bar{\theta}}$.
 		\begin{subproof}
 			Consideriamo $\bar{\theta}:=\frac{2\pi}{p}$ con $p$ un certo primo tale che $p>2n$. Allora il gruppo $\Gamma:=\langle t_{\bar{\theta}}\rangle$ è finito, e considerando le sue componenti isotipiche la proiezione su ciascuna di esse è
 			$$\sum_{k=0}^{p-1}\chi_{V^*}(t_{\bar{\theta}}^k)t_{\bar{\theta}^k}$$
@@ -1653,6 +1654,176 @@
 	\end{proof}
 	Questa cosa si può fare in modo carino anche spammando un sacco di integrali di Haar.
 	
+	\subsection{Fourier su gruppi}
 	
+	In tutta questa sezione consideriamo $G$ come un gruppo finito, e lavoriamo sempre su $k=\CC$. Abbiamo mostrato per homework che 
+	$$F(G,\CC)\cong \CC[G]$$
+	dove a sinistra il prodotto è la \textit{convoluzione} delle due funzioni, mentre a destra è il prodotto dell'algebra di gruppo standard.
+	\begin{definition}[Trasformata di Fourier]
+		Data una $f\in F[G,\CC]$ e una rappresentazione $\rho$ di $G$, definiamo la \textit{trasformata di Fourier} di $f$ come
+		$$\hat{f}(\rho):=\sum_{g\in G} f(g)\rho(g)\in \text{End}(V).$$
+	\end{definition}
+	Come nel caso reale che conosciamo, la trasformata di Fourier è la proprietà di mandare le convoluzioni nel prodotto puntuale
+	\begin{theorem}[Seconda relazione di ortogonalità]
+		Dati $g,h\in G$ costanti, allora
+		$$\sum_{V\in \text{Irr}(G)}\chi_V(g)\chi_V(h)
+		=
+		\begin{cases}
+			\abs{C_G(g)} & \text{se $g,h$ sono coniugati} \\
+			0 & \text{se $g,h$ non sono conugati.}
+		\end{cases}
+		$$
+	\end{theorem}
+	\begin{proof}
+		Possiamo dimostrarlo ricorrendo ai coefficienti di fourier
+		$$\delta_{\rho(g)}(h)=\sum_{V\in \text{Irr}(G)}\left(\delta_{\rho(g)},\chi_V\right)_G\chi_V(h)$$
+		ma d'altra parte espandendo quel prodotto scalare abbiamo
+		$$\dots=\sum_{V\in \text{Irr}(G)}\frac{\abs{Cl_g}}{\abs{G}}\overline{\chi_{V}(g)}\chi_V(h)$$
+		da cui troviamo proprio la tesi usando orbite stabilizzatori sui centralizzanti.
+	\end{proof}
+	E come corollario da questo troviamo che in effetti due elementi sono coniugati se e solo se sono uguali su tutti i caratteri irriducibili. \\
+	MA TORNIAMO A FOURIER \\
+	\begin{theorem}[Formula di Inversione]
+		Per $f\in F(G,\CC)$ abbiamo che 
+		$$f(g)=\frac{1}{\abs{G}}\sum_{V\in \text{Irr}(G)}\chi_V(1)\tr{\rho_V(g^{-1})\hat{f}(\rho_V)}$$
+		ovvero possiamo ricostruire $f$ sapendo i valori di tutte le trasformate irriducibili.
+	\end{theorem}
+	\begin{proof}
+		Se $f=\delta_g$ la cosa è facile, infatti si nota subito che
+		$$\hat{\delta}_g(\rho_V)=\rho_V(g)$$
+		e quindi
+		$$\dots=\sum_{V\in \text{Irr}(G)}\chi_V(1)\tr{\rho_V(h^{-1})\rho_V(g)}$$
+		da cui troviamo dalla seconda relazione di ortogonalità che $f$ vale $1$ se e solo se $h=g$ (e altrimenti vale $0$), ovvero è proprio una delta. Visto che le delta sono una base di $\CC[G]$ abbiamo finito.
+	\end{proof}
 	
+	\begin{theorem}[Formula di Plancherel]
+		Per $f,f'\in F(G,\CC)$ abbiamo che
+		$$\sum_{g\in G}f(g)f'(g^{-1})=\frac{1}{\abs{G}}\sum_{V\in \text{Irr}(G)}\chi_V(1)\tr{\hat{f}(\rho_V)\hat{f}'(\rho_V)}$$
+		cioè munendo $F(G,\CC)$ di un prodotto Hermitiano (il coniugato salta fuori solo quando esplicitiamo che $f(g^{-1})=\overline{f(g)}$ sulle funzioni di classe) la trasformata di Fourier è un'isometria rispetto a quel prodotto hermitiano.
+	\end{theorem}
+	\begin{proof}
+		Sia $f'=\delta_h$ per $h\in G$  allora la formula si traduce in 
+		$$\sum_{g\in G}f(g)\delta_h(g^{-1})=f(h^{-1})$$
+		ma d'altra parte è facile mostrare che il RHS è effettivamente uguale a quello che vogliamo, e segue dalla formula di inversione.
+	\end{proof}
+	
+	\subsubsection{Gruppi abeliani}
+	
+	Ok questo è bello e tutto. Perché si chiama trasformata di fourier però? Proviamo a vedere cosa succede nel caso di $G$ abeliano:
+	\begin{definition}[Gruppo Duale]
+		Dato un $G$ abeliano, l'insieme dei suoi caratteri irriducibili costituisce un gruppo, detto il \textit{gruppo duale} di $G$, e denotato con $\hat{G}$. Il prodotto di quest'ultimo è ancora abeliano, ed è il prodotto tensoriale di rappresentazioni.
+	\end{definition}
+	Con questa nozione alle spalle possiamo notare che la trasformata di Fourier per un gruppi abeliano non è altro che una corrispondenza che manda funzioni $G\to\CC$ in funzioni $\hat{G}\to \text{End}(V)\cong \CC$, insomma è un modo per prendere il duale delle funzioni di classe. \\
+	\begin{proposition}[Gruppo Biduale]
+		Per ogni $G$ abeliano abbiamo che
+		$$G\cong \hat{\hat{G}}$$
+		e questo isomorfismo è canonico.
+	\end{proposition} 
+	\begin{proof}
+		Segue dalla formula di Inversione.
+	\end{proof}
+	In generale se il gruppo è finito (o finitamente generato) possiamo scomporre $G$ in cicli, e ciascun ciclo è isomorfo (non canonicamente) al suo duale, da cui troviamo che $G$ e $\hat{G}$ sono isomorfi, non canonicamente, se $G$ è finitamente generato.
+	 
+	\subsubsection{Probabilità}
+	
+	Poniamo una misura di probabilità $p:G\to \RR$ sul gruppo finito $G$. Questo è chiaramente un sottoinsieme dell'algebra di gruppo $F(G,\CC)\cong \CC[G]$.
+	\begin{proposition}[Convoluzione di probabilità è una probabilità]
+		Se $p$ e $q$ sono misura di probabilità allora $p*q$ è una probabilità.
+	\end{proposition}
+	\begin{proof}
+		Segue dal fatto che, per definizione
+		$$(p*q)(g)=\sum_{l\in G}p(l)q(l^{-1}g)$$
+		e quindi sommando per ogni $g$ otteniamo semplicemente la somma di $p(l)q(h)$ su ogni coppia di elementi $l,h\in G$, che è esattamente $1\cdot1 =1$.
+	\end{proof}
+	Da questo possiamo capire un sacco di informazioni interessanti sul gruppo in realtà:
+	\begin{example}[Prodotto di due elementi]
+		Data una misura di probabilità uniforme $p$, vogliamo capire quanto vale
+		$$\left(p*p\right)(1)$$
+		ovvero vogliamo capire qual è la probabilità che, presi due elementi a caso $g$ e $h$, questi siano tali che $gh=1$.
+	\end{example}
+	Facendo un po' di esperimenti facendo convoluzioni con se stessa della probabilità, vediamo che $p^{*n}$ tende ad avere supporto sempre più spalmato sul gruppo. Succede sempre questa cosa?
+	\begin{proposition}[Il supporto non si spalma]
+		Nei seguenti casi il supporto di $p^{*n}$ non si avvicina mai ad essere uniforme su tutto $G$:
+		\begin{itemize}
+			\item Se $\text{supp}(p)\subseteq H <G$.
+			\item Se esiste un $N\normal G$ e un $l\in G$ tali che
+			$$\text{supp}(p)\subseteq Nl.$$
+		\end{itemize}
+	\end{proposition}
+	\begin{proof}
+		Nel primo caso chiaramente abbiamo che il supporto rimane concentrato in $H$, mentre nel secondo troviamo che si sposta ciclicamente su tutti i laterali di $N$.
+	\end{proof}
+	Per definire meglio cosa intendiamo con "avvicinarsi" introduciamo una norma
+	\begin{definition}[Distanza di variazione]
+		Date due probabilità $p$ e $q$ su un gruppo finito $G$ definiamo la \textit{distanza di variazione} come
+		$$\abs{\abs{p-q}}=\max_{A\subseteq G}\abs{\sum_{a\in A}p(a)-q(a)}.$$
+	\end{definition}
+	Si dimostra agilmente che
+	\begin{proposition}[Caratterizzazione della distanza di variazione]
+		Per ogni $p,q$ probabilità su un $G$ finito abbiamo
+		$$\abs{\abs{p-q}}:=\half \sum_{g\in G}\abs{p(g)-q(g)}.$$
+	\end{proposition}
+	\begin{proof}
+		Segue dal fatto che BHO
+	\end{proof}
+	Inoltre abbiamo che
+	\begin{proposition}[La distanza si comporta bene rispetto alla convoluzione]
+		Per ogni $p_1,p_2,q$ probabilità su $G$ finito abbiamo che
+		$$\abs{\abs{(p_1-p_2)*q}}\le \abs{\abs{p_1-p_2}}.$$
+	\end{proposition}
+	\begin{proof}
+		Un conto, anche abbastanza brutto.
+	\end{proof}
+	
+	Con questo oggetto possiamo riformulare la domanda che ci eravamo fatti nel seguente modo: data una $p$ è vero che per ogni $\varepsilon>0$ esiste un $k_\varepsilon$ tale che per ogni $k\ge k_\varepsilon$ si abbia
+	$$\abs{\abs{p^{*k}-U}}<\varepsilon$$
+	e come cambia $k_\varepsilon$ al variare di $\varepsilon$?
+	\begin{theorem}[Probabilità che si spalmano come Binomiali]
+		Sia $G$ un gruppo finito e $p$ una misura di probabilità su di esso, allora esistono un $d\in \NN_{\ge 1}$ e un $c\in (0,1)$ tali che
+		$$p^{*d}(A)\ge cU(A)$$
+		per ogni $A\subseteq G$, e inoltre per ogni $k\ge d$ si abbia
+		$$\abs{\abs{p^{*k}-U}}\le (1-c)^{\floor{\frac{k}{d}}}.$$
+	\end{theorem}
+	\begin{proof}
+		Supponiamo che valga quella condizione, allora definendo
+		$$R:=\frac{1}{1-c}\left(p^{*d}-cU\right)$$
+		abbiamo per ipotesi che $R(g)\ge 0$ per ogni $g\in G$, e facendo la somma su tutto $g$ notiamo che è ancora una misura di probabilità. Usiamo il teorema binomiale allora: riscrivendo
+		$$p^{*d}=(1-c)R+cU$$
+		abbiamo che $R$ ed $U$ commutano (rispetto alla convoluzione), perché corrisponde al proiettore $P$ del gruppo, che sappiamo essere idempotente e centrale; facendo quindi la convoluzione $m$ volte da entrambi i lati abbiamo
+		$$\left(p^{*d}\right)^{*m}=\sum_{j=0}^m\binom{m}{j}\left(1-c\right)^jR^{*j}c^{(m-j)}U^{*(m-j)}$$
+		ma ora dato che $R*U=U$ e $U*U=U$ facendo un po' di conti troviamo
+		$$\dots=\left(1-(1-c)^m\right)U+\left(1-c\right)^mR^{*m}=U+\left(1-c\right)^m\left(R^{*m}-U\right)$$
+		il setting è già essenzialmente quello della tesi: abbiamo $md=:k$ e quindi ci interessa stimare la distanza
+		$$\abs{\abs{p^{*k}-U}}\le \abs{\abs{(1-c)^m(R^{*m}-U)}}$$
+		e quindi portando fuori la costante e usando il fatto che $\abs{\abs{p-q}}\le 1$ per ogni $p,q$ probabilità su $G$ abbiamo finito. In realtà abbiamo mostrato solo il caso in cui $d$ divide $k$, ma il caso in cui non lo divide è completamente analogo facendo la divisione con resto.
+	\end{proof}
+	\begin{remark}
+		Notiamo che quella condizione sull'uniforme è equivalente a chiedere che $\text{supp}(p^{*d})=G$. Chiaramente se quella condizione vale allora per ogni $g\in G$ avremo
+		$$p^{*d}(g)\ge cU(g)>0$$
+		e quindi questo implica che il supporto è tutto $G$. Viceversa se è vero anche il contrario, visto che stiamo lavorando su un gruppo finito $p$ avrà un minimo, e quindi per $c$ abbastanza piccolo avremo quella condizione.
+	\end{remark}
+	In realtà abbiamo anche
+	\begin{proposition}[Caratterizzazione del supporto di una misura su $G$]
+		Data una misura $p$ su un gruppo $G$ abbiamo che il supporto di $p^{*k}$ diventa tutto $G$ per un certo $K$ finito se e solo se:
+		\begin{itemize}
+			\item $\langle \text{supp}(p)\rangle=G$.
+			\item $\text{supp}(p)\not\subseteq Nl$ per ogni $N\normal G$ e $l\in G$.
+		\end{itemize} 
+	\end{proposition}
+	\begin{proof}
+		Denotiamo con $S^k$ il supporto della potenza $k$-esima di $p$, allora definendo
+		$$T_k:=S^ks^{-k}$$
+		con $s\in S$ un certo elemento. Ma allora abbiamo 
+		$$T_k=S^ks^{-k}=S^kss^{-1}s^{-k}\subseteq S^{k+1}s^{-k-1}=T_{k+1}$$
+		e quindi avremo che a un certo punto $T$ è un sottogruppo di $G$ (non è ovvio, ma si dimostra). Da questo segue dalle ipotesi che $T$ deve essere tutto $G$.
+	\end{proof}
+	Il seguente risultato è dovuto a Diaconis:
+	\begin{proposition}[Upper Bound lemma]
+		Sia $p$ una misura di probabilità su $G$ finito, allora
+		$$\abs{\abs{p-U}}\le \frac{1}{4}\sum_{V\in \text{Irr}(G),\chi_V\ne \chi_0}\chi_V(1)\tr{\hat{p}(\rho_V)\hat{p}(\rho_V)^*}$$
+		dove l'asterisco al RHS indica la trasposta coniugata.
+	\end{proposition}
+	\begin{proof}
+		Segue partendo dal LHS applicando prima Cauchy-Schwarz e poi Plancherel.
+	\end{proof}
 \end{document}
