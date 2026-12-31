@@ -2317,7 +2317,7 @@
 	\end{definition}
 	Come corollario del teorema di Schwarz troviamo facilmente per induzione che, per ogni $\sigma\in S_k$ abbiamo che se $f\in C^k$ si ha
 	$$D_1D_2\dots D_k f=D_{\sigma(1)}D_{\sigma(2)}\dots D_{\sigma(k)}f.$$
-	\begin{example}[Una funzione molto brutta]
+	\begin{example}[Una funzione liscia ovunque e discontinua in un punto]
 		Consideriamo la funzione
 		$$f(x,y):=
 		\begin{cases}
@@ -2366,12 +2366,13 @@
 		Dato un $\alpha\in \NN^n$ definiamo 
 		$$\alpha ! := \alpha_1!\dots \alpha_n!$$
 		e inoltre
-		$$(x-x_0)^\alpha:=\left(x-x_0\right)_1^{\alpha_1}\dots $$
+		$$(x-x_0)^\alpha:=\left(x-x_0\right)_1^{\alpha_1}\dots \left(x-x_0\right)_n^{\alpha_n}$$
+		ovvero è il prodotto di tutte le componenti del vettore $x-x_0$, ciascuna elevata all'esponente $\alpha_i$.
 	\end{definition}
 	\begin{theorem}[Formula di Taylor arbitraria]
 		Sia $A\subseteq\RR^n$ un aperto e sia $x_0\in A$. Data una $f\in C^k(A)$ se $x\in A$ è tale che $[x,x_0]\subseteq A$ allora esisterà un $\xi\in [x,x_0]$ tale che
 		$$f(x)=\sum_{\abs{\alpha}\le k-1}\frac{D^\alpha f(x_0)}{\alpha !}(x-x_0)^\alpha +\sum_{\abs{\alpha}=k}\frac{D^\alpha f(\xi)}{\alpha !}(x-x_0)^\alpha.$$
-		E chiamata $P_{x_0,k}(x)$ la prima parte (quella senza $\xi$) di quell'espressione (il \textit{polinomio di taylor}) abbiamo la formula di Peano che è analoga
+		E chiamata $P_{x_0,k}(x)$ la prima parte (quella senza $\xi$) di quell'espressione (il \textit{polinomio di taylor}) abbiamo l'analoga formula di Peano:
 		$$f(x)=P_{x_0,k}(x)+o\left(\abs{x-x_0}^k\right).$$
 	\end{theorem}
 	\begin{proof}
@@ -2391,7 +2392,7 @@
 	In termini di autovalori essere definiti positivi o negativi vuol dire che se gli autovalori sono ordinati come
 	$$\lambda_n\ge \lambda_{n-1}\ge \dots \ge \lambda_1$$
 	allora $B$ è definita positiva sse $\lambda_1>0$, e in particolare il coefficiente $m$ del punto precedente coincide proprio con $\lambda_1$.
-	\begin{definition}[Minimi e locali e minimi locali stretti]
+	\begin{definition}[Minimi locali e minimi locali stretti]
 		Per una funzione $f:A\to\RR$ un punto $x_0\in A$ si dice un punto di \textit{minimo locale} di $f$ se esiste un $r>0$ tale che
 		$$f(x)\ge f(x_0)$$
 		per ogni $x\in B(x_0,r)\cap A$. Tale punto si dice di minimo locale \textit{stretto} se quella disuguaglianza è stretta. Analogamente si definisce il punto di massimo. 
@@ -3498,9 +3499,71 @@
 	\begin{theorem}[Dini]
 		Siano $A\subseteq\RR^p\times\RR^q$ un aperto, $(x_0,y_0)\in A$ un suo punto e $f\in C^k\left(A;\RR^q\right)$ con $k\ge 1$. Se $f$ soddisfa $f(x_0,y_0)=0$ e 
 		$$\det\left(\frac{\partial f(x_0,y_0)}{\partial y}\right)\ne 0$$
-		allora esistono due numeri $\eta,\delta>0$ e una funzione $\varphi\in C^k\left(B(x_0,\delta),B(y_0,\eta)\right)$ tali che $B(x_0,\delta)\times B(y_0,\eta)\subseteq A$ e il supporto della curva $f(x,y)=0$ nell'insieme 
-		
+		allora esistono due numeri $\eta,\delta>0$ e una funzione $\varphi\in C^k\left(B(x_0,\delta),B(y_0,\eta)\right)$ tali che $B(x_0,\delta)\times B(y_0,\eta)\subseteq A$ e inoltre si ha:
+		\begin{description}
+			\item[Il supporto di $f=0$ è il grafico di $\varphi$:] Si ha che
+			$$\left\{\left(x,\varphi(x)\right):x\in B(x_0,\delta)\right\}=\left\{(x,y)\in B(x_0,\delta)\times B(y_0,\eta):f(x,y)=0\right\}.$$
+			\item[Jacobiana di $\varphi$:] La Jacobiana di $\varphi$ soddisfa
+				$$\frac{\dif \varphi}{\dif x}(x)=-\left(\frac{\partial f(x,\varphi(x))}{\partial y}\right)^{-1}\frac{\partial f(x,\varphi(x))}{\partial x}$$
+				dove le derivate parziali sono da intendersi come Jacobiane parziali, e $x\in B(x_0,\delta)$.
+		\end{description} 
 	\end{theorem}
+	\begin{proof}
+		Definiamo la funzione $F:A\to \RR^p\times \RR^q$ tale che
+		$$F(x,y)=(x,f(x,y))$$
+		allora la sua Jacobiana sarà
+		$$J_F(x,y):=
+		\begin{pmatrix}
+			I_p & 0 \\
+			\frac{\partial f(x,y)}{\partial x} & \frac{\partial f(x,y)}{\partial y}
+		\end{pmatrix}
+		$$
+		che per le ipotesi sulla Jacobiana parziale in $y$ di $f$ risulta invertibile. Dato che $f\in C^k(A;\RR^q)$ abbiamo che $F\in C^k(A;\RR^p\times \RR^q)$. Le ipotesi del teorema di invertibilità locale sono soddisfatte, quindi esisterà un $\eta>0$ tale che $F$ su 
+		$$B:=B(x_0,\eta)\times B(y_0,\eta)$$
+		sia un diffeomorfismo di classe $C^k$. Questo vuol dire che esiste una funzione $G\in C^k(B;A)$ tale che
+		$$F\circ G=\text{Id}_B$$
+		quindi per ogni $(x,y)\in B$ avremo, denotando con $G_1,G_2$ la componente in $\RR^p$ e $\RR^q$ di $G$ (questi conti ha senso farli a mano da soli):
+		$$(x,y)=F(G(x,y))=F(G_1(x,y),G_2(x,y))=(G_1(x,y),f\left(G_1(x,y),G_2(x,y)\right))$$
+		dalla prima componente deduciamo che 
+		$$G_1(x,y)=x$$
+		e dalla seconda, usando questa informazione, deduciamo
+		$$f\left(x,G_2(x,y)\right)=y.$$
+		Imponendo $y=0$ nell'equazione sopra troviamo che $G_2(x,0)$ ha proprio la forma che cerchiamo, quindi possiamo provare a indovinare che $\varphi:=G_2(x,0)$;
+		per fare ciò tuttavia dobbiamo assicurarci che quella scrittura abbia senso, ovvero abbiamo bisogno di un sottoinsieme aperto di $B$ contenente punti della forma $(x,0)$. Questo non è difficile considerando che $F(x_0,y_0)=(x_0,0)$ e $F_{\mid B}$ è aperta, da cui segue che esisterà sicuramente un $\delta>0$ tale che
+		$$B(x_0,\delta)\times B(0,\delta)\subseteq B$$
+		quindi ci basta definire 
+		$$\varphi(x):=G_2(x,0) \qquad \forall x\in B(x_0,\delta)$$
+		chiaramente dal fatto che $F$ è un $k$-diffeomorfismo segue che $\varphi\in C^k(B(x_0,\delta);B(y_0,\eta))$. Dimostriamo ora le due proprietà interessanti di $\varphi$:
+		\begin{description}
+			\item[Il grafico è quello giusto:] Dimostriamo le due inclusioni insiemistiche: una è facile, se $(x,\varphi(x))\in \text{gr}(\varphi)$ allora per definizione di $\varphi$ si avrà
+			$$f(x,\varphi(x))=0$$
+			cioè $(x,\varphi(x))$ appartiene all'insieme $\left\{f(x,y)=0\right\}\cap \left(B(x_0,\delta)\times B(y_0,\eta)\right)$ come desiderato. Viceversa, sia 
+			$$(x,y)\in \left\{(x,y)\in B(x_0,\delta)\times B(y_0,\eta):f(x,y)=0\right\}$$
+			ricaviamo informazioni dall'altra identità per $G$, ovvero $G\circ F = \text{Id}$: per ogni $(x,y)$ della forma sopra abbiamo
+			$$(x,y)=G(F(x,y))=\left(G_1(x,f(x,y)),G_2(x,f(x,y))\right)$$
+			e quindi dalla seconda componente otteniamo  
+			$$G_2(x,f(x,y))=y$$
+			ricordando che per $(x,y)$ come sopra si ha $f(x,y)=0$, al lato sinistro riconosciamo $\varphi(x)$, e quindi abbiamo trovato proprio che $\varphi(x)=y$, cioè
+			$$(x,y)=(x,\varphi(x))$$
+			con $x\in B(x_0,\delta)$, da cui otteniamo l'altra inclusione, come richiesto.
+			\item[Jacobiana di $\varphi$:] Si tratta solo di un conto: per ogni $x\in B(x_0,\delta)$ sappiamo che
+			$$f(x,\varphi(x))=0$$
+			quindi derivando da entrambi i lati (ovvero prendendo le Jacobiane) otteniamo per il teorema del differenziale composto:
+			$$
+			\begin{pmatrix}
+				\frac{\partial f(x,\varphi(x))}{\partial x} & \frac{\partial f(x,\varphi(x))}{\partial y}
+			\end{pmatrix}
+			\begin{pmatrix}
+				I_p & 0 \\
+				\frac{\dif \varphi(x)}{\dif x } & 0
+			\end{pmatrix}=0
+			$$
+			facendo il prodotto, nella seconda componente otteniamo $0=0$, che non è molto illuminante, ma nella prima abbiamo
+			$$\frac{\partial f(x,\varphi(x))}{\partial x}+\frac{\partial f(x,\varphi(x))}{\partial y}\frac{\dif \varphi(x)}{\dif x}=0$$
+			che riordinando i termini è proprio la tesi.
+		\end{description}
+		Abbiamo dimostrato tutte le tesi, quindi abbiamo finito.
+	\end{proof}
 	
 	\newpage
 	
